@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArumaPro · Panel de Control</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></div>
+                <div class="brand-text">
+                    <span class="brand-name">ARUMA PRO</span>
+                    <span class="brand-sub">Gestión Belleza</span>
+                </div>
+                <button class="btn-collapse d-none d-lg-inline-flex" id="btnCollapse" aria-label="Contraer menú">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-label">Principal</p>
+                <a href="#" class="nav-link active">
+                    <i class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
+                </a>
+
+                <p class="nav-label">Sistema Aruma</p>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-building"></i><span>Aruma</span><i class="bi bi-chevron-down chev"></i>
+                </a>
+                <a href="{{ url_for('main.clientes') }}" class="nav-link sub">
+                    <i class="bi bi-people-fill"></i><span>Clientes</span>
+                </a>
+                <a href="#" class="nav-link sub">
+                    <i class="bi bi-calendar2-heart-fill"></i><span>Citas card Aruma</span>
+                </a>
+                <a href="#" class="nav-link sub">
+                    <i class="bi bi-diagram-3-fill"></i><span>Odontograma</span>
+                </a>
+
+                <p class="nav-label">Administración</p>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-cash-coin"></i><span>Pagos</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-bag-check-fill"></i><span>Servicios</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-box-seam-fill"></i><span>Kardex / Inventario</span>
+                </a>
+
+                <p class="nav-label">Cuenta</p>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-person-badge-fill"></i><span>Usuarios</span><i class="bi bi-chevron-down chev"></i>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="storage-card">
+                    <i class="bi bi-stars"></i>
+                    <div>
+                        <p class="mb-0 fw-semibold">Plan Profesional</p>
+                        <p class="mb-0 small opacity-75">Todas las funciones activas</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="overlay" id="overlay"></div>
+
+        <!-- ===================== CONTENIDO ===================== -->
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="btn-burger d-lg-none" id="btnBurger"><i class="bi bi-list"></i></button>
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Buscar cliente, cita, ID…">
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-btn" title="Notificaciones">
+                        <i class="bi bi-bell-fill"></i>
+                        <span class="dot"></span>
+                    </button>
+                    <button class="icon-btn" title="Configuración">
+                        <i class="bi bi-gear-fill"></i>
+                    </button>
+                    <div class="vsep d-none d-sm-block"></div>
+                    <div class="user-chip">
+                        <img src="{{ url_for('static', filename='img/descarga.jpg') }}" alt="Logo Aruma"
+                            class="icono-flor-marca">
+                        <div class="d-none d-sm-block">
+                            <p class="mb-0 fw-semibold">{{ nombre_usuario }}</p>
+                            <p class="mb-0 small text-muted">Administrador</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="page">
+
+                <!-- ===== Tarjetas resumen ===== -->
+                <section class="row g-3 mb-3">
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card stat-magenta">
+                            <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
+                            <p class="stat-title">Usuarios registrados</p>
+                            <h3 class="stat-value">{{ usuarios_count }}</h3>
+                            <div class="stat-foot">
+                                <span><i class="bi bi-arrow-up-short"></i> 14 activados</span>
+                                <span>08 actuales</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card stat-amber">
+                            <div class="stat-icon"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+                            <p class="stat-title">Clientes registrados</p>
+                            <h3 class="stat-value">{{ clientes_count }}</h3>
+                            <div class="stat-foot">
+                                <span><i class="bi bi-arrow-up-short"></i> 09 activados</span>
+                                <span>03 actuales</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card stat-mint">
+                            <div class="stat-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+                            <p class="stat-title">Citas atendidas</p>
+                            <h3 class="stat-value">{{ citas_count }}</h3>
+                            <div class="stat-foot">
+                                <span>2026-8</span>
+                                <span>2026-9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card stat-violet">
+                            <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                            <p class="stat-title">Ingresos a la plataforma</p>
+                            <h3 class="stat-value">2 648</h3>
+                            <div class="stat-foot">
+                                <span>2025-2986</span>
+                                <span>2026-3096</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Bienvenida + Reporte semanal ===== -->
+                <section class="row g-3 mb-3">
+                    <div class="col-12 col-xl-8">
+                        <div class="panel welcome-panel">
+                            <div class="welcome-text">
+                                <h4>Bienvenido nuevamente, <span>{{ nombre_usuario }}</span> 👋</h4>
+                                <p class="text-muted mb-0">Sistema de trazabilidad: <strong>Aruma</strong> · Todo está
+                                    funcionando con normalidad</p>
+                            </div>
+
+                            <div class="welcome-metrics">
+
+                                <div class="wm-item">
+                                    <div class="wm-icon bg-magenta-soft text-magenta"><i class="bi bi-wallet2"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small text-muted">Caja chica</p>
+                                        <p class="mb-0 fw-bold">S/ {{ ingresos_totales }}</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="wm-item">
+                                    <div class="wm-icon bg-amber-soft text-amber"><i class="bi bi-clipboard-check"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small text-muted">Atenciones</p>
+                                        <p class="mb-0 fw-bold">{{ citas_count }} Total</p>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Productos (ya tenías esta variable lista) -->
+                                <div class="wm-item">
+                                    <div class="wm-icon bg-mint-soft text-mint"><i class="bi bi-box2-heart"></i></div>
+                                    <div>
+                                        <p class="mb-0 small text-muted">Productos</p>
+                                        <p class="mb-0 fw-bold">{{ total_productos }} Total</p>
+                                    </div>
+                                </div>
+
+                                <!-- 4. Ventas / Ingresos Totales -->
+                                <div class="wm-item">
+                                    <div class="wm-icon bg-violet-soft text-violet"><i class="bi bi-cash-stack"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 small text-muted">Ventas</p>
+                                        <p class="mb-0 fw-bold">{{ ingresos_totales }} Soles</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-xl-4">
+                        <div class="panel weekly-panel">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <h6 class="mb-0">Reporte semanal</h6>
+                                <a href="#" class="link-see-all">Ver más</a>
+                            </div>
+                            <h2 class="weekly-value">0</h2>
+                            <p class="text-muted small mb-3">citas registradas esta semana</p>
+                            <div class="week-bars">
+                                <div class="wb"><span style="--h:18%"></span><label>L</label></div>
+                                <div class="wb"><span style="--h:34%"></span><label>M</label></div>
+                                <div class="wb"><span style="--h:52%"></span><label>M</label></div>
+                                <div class="wb"><span style="--h:26%"></span><label>J</label></div>
+                                <div class="wb"><span style="--h:70%"></span><label>V</label></div>
+                                <div class="wb"><span style="--h:44%"></span><label>S</label></div>
+                                <div class="wb"><span style="--h:10%"></span><label>D</label></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== Calendario de citas ===== -->
+                <section class="panel calendar-panel">
+                    <div class="calendar-header">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-calendar2-week-fill text-magenta fs-5"></i>
+                            <h6 class="mb-0">Calendario de Aruma</h6>
+                        </div>
+
+                        <div class="calendar-controls">
+                            <div class="cal-nav">
+                                <button class="cal-btn"><i class="bi bi-chevron-left"></i></button>
+                                <span class="cal-month">Agosto del 2026</span>
+                                <button class="cal-btn"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                            <div class="cal-view-toggle">
+                                <button class="active">Mes</button>
+                                <button>Semana</button>
+                                <button>Día</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>lun</th>
+                                    <th>mar</th>
+                                    <th>mié</th>
+                                    <th>jue</th>
+                                    <th>vie</th>
+                                    <th>sáb</th>
+                                    <th>dom</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>6</td>
+                                    <td>7</td>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                                    <td>11</td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>13</td>
+                                    <td>14</td>
+                                    <td>15</td>
+                                    <td>16</td>
+                                    <td>17</td>
+                                    <td>18</td>
+                                </tr>
+                                <tr class="week-with-events">
+                                    <td>19</td>
+                                    <td>
+                                        20
+                                        <div class="event ev-magenta">09:00 Cita Alejandro Dylan</div>
+                                    </td>
+                                    <td>
+                                        15
+                                        <div class="event ev-amber">09:00 Cita Miguel</div>
+                                    </td>
+                                    <td>
+                                        50
+                                        <div class="event ev-mint">07:00 Cita Carlos</div>
+                                        <div class="event ev-mint">09:00 Cita Carlos</div>
+                                    </td>
+                                    <td>
+                                        23
+                                        <div class="event ev-violet">09:00 Cita Jorge</div>
+                                        <div class="event ev-violet">09:00 Cita Sofía</div>
+                                    </td>
+                                    <td>
+                                        24
+                                        <div class="event ev-magenta">09:00 Cita Miguel</div>
+                                        <div class="event ev-magenta">09:00 Cita Jorge</div>
+                                    </td>
+                                    <td>25</td>
+                                </tr>
+                                <tr>
+                                    <td>26</td>
+                                    <td>27</td>
+                                    <td>28</td>
+                                    <td>29</td>
+                                    <td>30</td>
+                                    <td>31</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <footer class="page-footer">
+                    <span>© 2026 ArumaPro · Panel de administración</span>
+                </footer>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const btnBurger = document.getElementById('btnBurger');
+        const btnCollapse = document.getElementById('btnCollapse');
+
+        btnBurger.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+        btnCollapse.addEventListener('click', () => {
+            document.body.classList.toggle('sidebar-collapsed');
+        });
+    </script>
+</body>
+
+</html>

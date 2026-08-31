@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Citas | Gestión</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- (Bootstrap Icons y Tabler Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/citas.css') }}">
+</head>
+
+<body>
+
+    <button class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="app">
+
+        <!-- ===== BARRA LATERAL ===== -->
+        <aside class="sidebar" id="siderbar">
+            <div class="sidebar-brand">
+                <div class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></div>
+                <div class="brand-text">
+                    <span class="brand-name">ARUMA PRO</span>
+                    <span class="brand-sub">Gestión Belleza</span>
+                </div>
+                <button class="btn-collapse d-none d-lg-inline-flex" id="btnCollapse" aria-label="Contraer menú">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-label">Principal</p>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
+                </a>
+
+                <p class="nav-label">Sistema Aruma</p>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-building"></i><span>Aruma</span><i class="bi bi-chevron-down chev"></i>
+                </a>
+                <a href="{{ url_for('main.clientes') }}" class="nav-link_label ">
+                    <i class="bi bi-people-fill"></i><span>Clientes</span>
+                </a>
+                <a href="{{ url_for('main.citas') }}" class="nav-link_label sub active">
+                    <i class="bi bi-calendar2-heart-fill"></i><span>Citas card Aruma</span>
+                </a>
+                <a href="#" class="nav-link_label sub">
+                    <i class="bi bi-diagram-3-fill"></i><span>Odontograma</span>
+                </a>
+
+                <p class="nav-label">Administración</p>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-cash-coin"></i><span>Pagos</span>
+                </a>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-bag-check-fill"></i><span>Servicios</span>
+                </a>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-box-seam-fill"></i><span>Kardex / Inventario</span>
+                </a>
+
+                <p class="nav-label">Cuenta</p>
+                <a href="#" class="nav-link_label">
+                    <i class="bi bi-person-badge-fill"></i><span>Usuarios</span><i class="bi bi-chevron-down chev"></i>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="storage-card">
+                    <i class="bi bi-stars"></i>
+                    <div>
+                        <p class="mb-0 fw-semibold">Plan Profesional</p>
+                        <p class="mb-0 small opacity-75">Todas las funciones activas</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== CONTENIDO ===== -->
+        <div class="contenido">
+
+            <header class="encabezado">
+                <div class="encabezado-titulo">
+                    <h1>Calendario de citas</h1>
+                    <p>Organiza y asigna las citas de tus clientes con el vendedor adecuado</p>
+                </div>
+                <div class="encabezado-acciones">
+                    <div class="buscador">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m21 21-4.3-4.3" /></svg>
+                        <input type="text" id="buscador" placeholder="Buscar cliente o vendedor…">
+                    </div>
+                    <button class="btn btn-primario" id="btnNuevaCita">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 5v14M5 12h14" /></svg>
+                        Nueva cita
+                    </button>
+                </div>
+            </header>
+
+            <!-- ===== CALENDARIO ===== -->
+            <section class="tarjeta tarjeta-calendario">
+                <div class="calendario-cabecera">
+                    <div class="calendario-nav">
+                        <button class="btn-icono" id="semanaAnterior" aria-label="Semana anterior">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m15 6-6 6 6 6" /></svg>
+                        </button>
+                        <h2 id="rangoSemana">Semana del 2 al 8 de noviembre</h2>
+                        <button class="btn-icono" id="semanaSiguiente" aria-label="Semana siguiente">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m9 6 6 6-6 6" /></svg>
+                        </button>
+                    </div>
+                    <div class="leyenda-vendedores" id="leyendaVendedores"></div>
+                </div>
+
+                <div class="calendario-scroll">
+                    <div class="calendario-grid" id="calendarioGrid"></div>
+                </div>
+            </section>
+
+            <!-- ===== TABLA DE CITAS ===== -->
+            <section class="tarjeta tarjeta-tabla">
+                <div class="tabla-cabecera">
+                    <h2>Últimas citas registradas</h2>
+                    <span class="chip-total" id="chipTotal">0 citas</span>
+                </div>
+
+                <div class="tabla-scroll">
+                    <table class="tabla-citas">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Vendedor</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                </div>
+
+                <!-- Vista de tarjetas para móvil -->
+                <div class="lista-movil" id="listaMovil"></div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ===== MODAL EDITAR CITA ===== -->
+    <div class="modal-fondo" id="modalFondo">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+            <div class="modal-cabecera">
+                <h3 id="tituloModal">Editar cita</h3>
+                <button class="btn-icono" id="cerrarModal" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 6l12 12M18 6 6 18" /></svg>
+                </button>
+            </div>
+
+            <form id="formCita" class="modal-cuerpo">
+                <input type="hidden" id="citaId">
+
+                <div class="campo">
+                    <label for="campoCliente">Cliente</label>
+                    <input type="text" id="campoCliente" required placeholder="Nombre del cliente">
+                </div>
+
+                <div class="campo">
+                    <label for="campoVendedor">Vendedor asignado</label>
+                    <select id="campoVendedor" required></select>
+                </div>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="campoFecha">Fecha</label>
+                        <input type="date" id="campoFecha" required>
+                    </div>
+                    <div class="campo">
+                        <label for="campoHoraInicio">Hora inicio</label>
+                        <input type="time" id="campoHoraInicio" required>
+                    </div>
+                    <div class="campo">
+                        <label for="campoHoraFin">Hora fin</label>
+                        <input type="time" id="campoHoraFin" required>
+                    </div>
+                </div>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="campoTotal">Total (S/)</label>
+                        <input type="number" id="campoTotal" min="0" step="0.01" required>
+                    </div>
+                    <div class="campo">
+                        <label for="campoEstado">Estado</label>
+                        <select id="campoEstado">
+                            <option value="confirmada">Confirmada</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="campoNotas">Notas</label>
+                    <textarea id="campoNotas" rows="3" placeholder="Motivo de la cita, observaciones…"></textarea>
+                </div>
+
+                <div class="modal-pie">
+                    <button type="button" class="btn btn-fantasma" id="btnEliminarCita">Eliminar cita</button>
+                    <div class="modal-pie-derecha">
+                        <button type="button" class="btn btn-secundario" id="btnCancelarModal">Cancelar</button>
+                        <button type="submit" class="btn btn-primario">Guardar cambios</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+<script>
+   
+    const VENDEDORES = [{
+            id: "v1",
+            nombre: "Diana Reyes",
+            color: "magenta"
+        },
+        {
+            id: "v2",
+            nombre: "Marco Salas",
+            color: "violeta"
+        },
+        {
+            id: "v3",
+            nombre: "Sofía Núñez",
+            color: "turquesa"
+        },
+        {
+            id: "v4",
+            nombre: "Renzo Paredes",
+            color: "ambar"
+        },
+        {
+            id: "v5",
+            nombre: "Carla Ibarra",
+            color: "azul"
+        },
+    ];
+
+    const HEX_COLOR = {
+        magenta: "#E6007A",
+        violeta: "#7C4DFF",
+        turquesa: "#00B8A9",
+        ambar: "#D68A00",
+        azul: "#3E7BFA",
+    };
+
+    const HORAS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+    const DIAS_SEMANA = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+    function fechaDeEstaSemana(offsetDia) {
+        const hoy = new Date();
+        const diaActual = (hoy.getDay() + 6) % 7; // lunes = 0
+        const lunes = new Date(hoy);
+        lunes.setDate(hoy.getDate() - diaActual);
+        const resultado = new Date(lunes);
+        resultado.setDate(lunes.getDate() + offsetDia);
+        return resultado.toISOString().slice(0, 10);
+    }
+
+    let citas = [{
+            id: 1,
+            cliente: "Rodrigo Salinas",
+            vendedorId: "v1",
+            fecha: fechaDeEstaSemana(0),
+            horaInicio: "09:00",
+            horaFin: "10:00",
+            total: 180,
+            estado: "confirmada",
+            notas: "Consulta inicial, seguimiento de propuesta."
+        },
+        {
+            id: 2,
+            cliente: "Fiorella Campos",
+            vendedorId: "v3",
+            fecha: fechaDeEstaSemana(0),
+            horaInicio: "11:00",
+            horaFin: "12:00",
+            total: 250,
+            estado: "pendiente",
+            notas: "Requiere cotización actualizada."
+        },
+        {
+            id: 3,
+            cliente: "Diego Huamán",
+            vendedorId: "v2",
+            fecha: fechaDeEstaSemana(1),
+            horaInicio: "10:00",
+            horaFin: "11:00",
+            total: 320,
+            estado: "confirmada",
+            notas: "Cliente frecuente, renovación anual."
+        },
+        {
+            id: 4,
+            cliente: "Valeria Ponce",
+            vendedorId: "v4",
+            fecha: fechaDeEstaSemana(2),
+            horaInicio: "09:00",
+            horaFin: "10:00",
+            total: 150,
+            estado: "confirmada",
+            notas: "Primera visita, referido por Diana."
+        },
+        {
+            id: 5,
+            cliente: "Jean Pierre Ríos",
+            vendedorId: "v5",
+            fecha: fechaDeEstaSemana(3),
+            horaInicio: "16:00",
+            horaFin: "17:00",
+            total: 410,
+            estado: "pendiente",
+            notas: "Pendiente confirmar forma de pago."
+        },
+        {
+            id: 6,
+            cliente: "Milagros Torres",
+            vendedorId: "v1",
+            fecha: fechaDeEstaSemana(4),
+            horaInicio: "14:00",
+            horaFin: "15:00",
+            total: 200,
+            estado: "cancelada",
+            notas: "Reprogramar para la próxima semana."
+        },
+        {
+            id: 7,
+            cliente: "Álvaro Chávez",
+            vendedorId: "v2",
+            fecha: fechaDeEstaSemana(1),
+            horaInicio: "15:00",
+            horaFin: "16:00",
+            total: 275,
+            estado: "confirmada",
+            notas: ""
+        },
+        {
+            id: 8,
+            cliente: "Nadia Espinoza",
+            vendedorId: "v3",
+            fecha: fechaDeEstaSemana(4),
+            horaInicio: "10:00",
+            horaFin: "11:00",
+            total: 190,
+            estado: "confirmada",
+            notas: ""
+        },
+    ];
+
+    let siguienteId = citas.length + 1;
+
+    /* ---------- Utilidades ---------- */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    function vendedorPorId(id) {
+        return VENDEDORES.find((v) => v.id === id);
+    }
+
+    function iniciales(nombre) {
+        return nombre.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+    }
+
+    function formatoFecha(iso) {
+        const f = new Date(iso + "T00:00:00");
+        return f.toLocaleDateString("es-PE", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function indiceDiaSemana(iso) {
+        const f = new Date(iso + "T00:00:00");
+        return (f.getDay() + 6) % 7; // lunes = 0
+    }
+
+    /* ---------- Leyenda de vendedores ---------- */
+    function pintarLeyenda() {
+        const cont = $("#leyendaVendedores");
+        cont.innerHTML = VENDEDORES.map(
+            (v) => `
+    <div class="leyenda-item">
+      <span class="leyenda-punto" style="background:${HEX_COLOR[v.color]}"></span>
+      ${v.nombre.split(" ")[0]}
+    </div>`
+        ).join("");
+    }
+
+    /* ---------- Encabezado del rango de semana ---------- */
+    function pintarRangoSemana() {
+        const lunes = new Date(fechaDeEstaSemana(0) + "T00:00:00");
+        const domingo = new Date(fechaDeEstaSemana(6) + "T00:00:00");
+        const opciones = {
+            day: "numeric",
+            month: "long"
+        };
+        $("#rangoSemana").textContent =
+            `Semana del ${lunes.toLocaleDateString("es-PE", { day: "numeric" })} al ${domingo.toLocaleDateString("es-PE", opciones)}`;
+    }
+
+    /* ---------- Calendario ---------- */
+    function pintarCalendario() {
+        const grid = $("#calendarioGrid");
+        grid.innerHTML = "";
+
+        const hoyISO = new Date().toISOString().slice(0, 10);
+
+        // Esquina superior izquierda
+        const esquina = document.createElement("div");
+        esquina.className = "celda-esquina";
+        grid.appendChild(esquina);
+
+        // Cabeceras de día
+        for (let d = 0; d < 7; d++) {
+            const fechaISO = fechaDeEstaSemana(d);
+            const fecha = new Date(fechaISO + "T00:00:00");
+            const celda = document.createElement("div");
+            celda.className = "celda-dia" + (fechaISO === hoyISO ? " es-hoy" : "");
+            celda.innerHTML = `<span>${DIAS_SEMANA[d]}</span><strong>${fecha.getDate()}</strong>`;
+            grid.appendChild(celda);
+        }
+
+        // Filas de horas + slots
+        HORAS.forEach((hora) => {
+            const etiquetaHora = document.createElement("div");
+            etiquetaHora.className = "celda-hora";
+            etiquetaHora.textContent = `${String(hora).padStart(2, "0")}:00`;
+            grid.appendChild(etiquetaHora);
+
+            for (let d = 0; d < 7; d++) {
+                const slot = document.createElement("div");
+                slot.className = "celda-slot";
+                slot.dataset.dia = d;
+                slot.dataset.hora = hora;
+                grid.appendChild(slot);
+            }
+        });
+
+        // Colocar citas dentro de su slot correspondiente
+        citas.forEach((cita) => {
+            const dia = indiceDiaSemana(cita.fecha);
+            const horaInicio = parseInt(cita.horaInicio.split(":")[0], 10);
+            if (dia < 0 || dia > 6 || !HORAS.includes(horaInicio)) return;
+
+            const slot = grid.querySelector(`.celda-slot[data-dia="${dia}"][data-hora="${horaInicio}"]`);
+            if (!slot) return;
+
+            const vendedor = vendedorPorId(cita.vendedorId);
+            const bloque = document.createElement("div");
+            bloque.className = `bloque-cita color-${vendedor ? vendedor.color : "magenta"}`;
+            bloque.innerHTML =
+                `<strong>${cita.cliente}</strong><small>${cita.horaInicio} · ${vendedor ? vendedor.nombre.split(" ")[0] : "—"}</small>`;
+            bloque.addEventListener("click", () => abrirModal(cita.id));
+            slot.appendChild(bloque);
+        });
+    }
+
+    /* ---------- Tabla y vista móvil ---------- */
+    function pintarTabla(filtro = "") {
+        const cuerpo = $("#cuerpoTabla");
+        const listaMovil = $("#listaMovil");
+        cuerpo.innerHTML = "";
+        listaMovil.innerHTML = "";
+
+        const texto = filtro.trim().toLowerCase();
+        const citasFiltradas = citas
+            .filter((c) => {
+                const vendedor = vendedorPorId(c.vendedorId);
+                return (
+                    c.cliente.toLowerCase().includes(texto) ||
+                    (vendedor && vendedor.nombre.toLowerCase().includes(texto))
+                );
+            })
+            .sort((a, b) => (a.fecha + a.horaInicio).localeCompare(b.fecha + b.horaInicio));
+
+        $("#chipTotal").textContent = `${citasFiltradas.length} cita${citasFiltradas.length === 1 ? "" : "s"}`;
+
+        citasFiltradas.forEach((cita) => {
+            const vendedor = vendedorPorId(cita.vendedorId);
+            const color = HEX_COLOR[vendedor ? vendedor.color : "magenta"];
+
+            // Fila de escritorio
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+      <td>
+        <div class="celda-cliente">
+          <span class="iniciales" style="background:${color}">${iniciales(cita.cliente)}</span>
+          ${cita.cliente}
+        </div>
+      </td>
+      <td><span class="pastilla-vendedor" style="color:${color}">${vendedor ? vendedor.nombre : "Sin asignar"}</span></td>
+      <td>${formatoFecha(cita.fecha)}</td>
+      <td>${cita.horaInicio} – ${cita.horaFin}</td>
+      <td>S/ ${Number(cita.total).toFixed(2)}</td>
+      <td><span class="estado estado-${cita.estado}">${cita.estado}</span></td>
+      <td>
+        <button class="btn-editar" data-id="${cita.id}">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 20h4L18 10l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+          Editar
+        </button>
+      </td>
+    `;
+            cuerpo.appendChild(fila);
+
+            // Tarjeta móvil
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "tarjeta-movil";
+            tarjeta.innerHTML = `
+      <div class="tarjeta-movil-cabecera">
+        <div class="celda-cliente">
+          <span class="iniciales" style="background:${color}">${iniciales(cita.cliente)}</span>
+          <strong>${cita.cliente}</strong>
+        </div>
+        <span class="estado estado-${cita.estado}">${cita.estado}</span>
+      </div>
+      <div class="tarjeta-movil-fila"><span>Vendedor</span><strong style="color:${color}">${vendedor ? vendedor.nombre : "Sin asignar"}</strong></div>
+      <div class="tarjeta-movil-fila"><span>Fecha</span><strong>${formatoFecha(cita.fecha)}</strong></div>
+      <div class="tarjeta-movil-fila"><span>Hora</span><strong>${cita.horaInicio} – ${cita.horaFin}</strong></div>
+      <div class="tarjeta-movil-fila"><span>Total</span><strong>S/ ${Number(cita.total).toFixed(2)}</strong></div>
+      <button class="btn-editar" style="width:100%;justify-content:center;margin-top:10px" data-id="${cita.id}">Editar cita</button>
+    `;
+            listaMovil.appendChild(tarjeta);
+        });
+
+        $$(".btn-editar").forEach((btn) =>
+            btn.addEventListener("click", () => abrirModal(Number(btn.dataset.id)))
+        );
+    }
+
+    /* ---------- Modal ---------- */
+    function llenarSelectVendedores() {
+        const select = $("#campoVendedor");
+        select.innerHTML = VENDEDORES.map((v) => `<option value="${v.id}">${v.nombre}</option>`).join("");
+    }
+
+    function abrirModal(idCita) {
+        const cita = citas.find((c) => c.id === idCita);
+        if (!cita) return;
+
+        $("#tituloModal").textContent = "Editar cita";
+        $("#citaId").value = cita.id;
+        $("#campoCliente").value = cita.cliente;
+        $("#campoVendedor").value = cita.vendedorId;
+        $("#campoFecha").value = cita.fecha;
+        $("#campoHoraInicio").value = cita.horaInicio;
+        $("#campoHoraFin").value = cita.horaFin;
+        $("#campoTotal").value = cita.total;
+        $("#campoEstado").value = cita.estado;
+        $("#campoNotas").value = cita.notas || "";
+        $("#btnEliminarCita").style.display = "inline-flex";
+
+        $("#modalFondo").classList.add("abierto");
+    }
+
+    function abrirModalNuevo() {
+        $("#tituloModal").textContent = "Nueva cita";
+        $("#formCita").reset();
+        $("#citaId").value = "";
+        $("#campoFecha").value = fechaDeEstaSemana(0);
+        $("#campoEstado").value = "pendiente";
+        $("#btnEliminarCita").style.display = "none";
+
+        $("#modalFondo").classList.add("abierto");
+    }
+
+    function cerrarModal() {
+        $("#modalFondo").classList.remove("abierto");
+    }
+
+    function guardarCita(evento) {
+        evento.preventDefault();
+        const id = $("#citaId").value;
+
+        const datos = {
+            cliente: $("#campoCliente").value.trim(),
+            vendedorId: $("#campoVendedor").value,
+            fecha: $("#campoFecha").value,
+            horaInicio: $("#campoHoraInicio").value,
+            horaFin: $("#campoHoraFin").value,
+            total: parseFloat($("#campoTotal").value) || 0,
+            estado: $("#campoEstado").value,
+            notas: $("#campoNotas").value.trim(),
+        };
+
+        if (id) {
+            const cita = citas.find((c) => c.id === Number(id));
+            Object.assign(cita, datos);
+        } else {
+            citas.push({
+                id: siguienteId++,
+                ...datos
+            });
+        }
+
+        cerrarModal();
+        pintarCalendario();
+        pintarTabla($("#buscador").value);
+    }
+
+    function eliminarCita() {
+        const id = Number($("#citaId").value);
+        citas = citas.filter((c) => c.id !== id);
+        cerrarModal();
+        pintarCalendario();
+        pintarTabla($("#buscador").value);
+    }
+
+    /* ---------- Menú lateral móvil ---------- */
+    function alternarMenuMovil() {
+        $("#barraLateral").classList.toggle("abierta");
+        $("#overlay").classList.toggle("visible");
+    }
+
+    /* ---------- Inicialización ---------- */
+    document.addEventListener("DOMContentLoaded", () => {
+        llenarSelectVendedores();
+        pintarLeyenda();
+        pintarRangoSemana();
+        pintarCalendario();
+        pintarTabla();
+
+        $("#btnNuevaCita").addEventListener("click", abrirModalNuevo);
+        $("#cerrarModal").addEventListener("click", cerrarModal);
+        $("#btnCancelarModal").addEventListener("click", cerrarModal);
+        $("#modalFondo").addEventListener("click", (e) => {
+            if (e.target.id === "modalFondo") cerrarModal();
+        });
+        $("#formCita").addEventListener("submit", guardarCita);
+        $("#btnEliminarCita").addEventListener("click", eliminarCita);
+
+        $("#buscador").addEventListener("input", (e) => pintarTabla(e.target.value));
+
+        $("#btnMenuMovil").addEventListener("click", alternarMenuMovil);
+        $("#overlay").addEventListener("click", alternarMenuMovil);
+
+        // Navegación de semana (demo visual — mantiene la semana actual)
+        $("#semanaAnterior").addEventListener("click", pintarRangoSemana);
+        $("#semanaSiguiente").addEventListener("click", pintarRangoSemana);
+    });
+      const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const btnBurger = document.getElementById('btnBurger');
+    const btnCollapse = document.getElementById('btnCollapse');
+
+    btnBurger.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    });
+    btnCollapse.addEventListener('click', () => {
+        document.body.classList.toggle('sidebar-collapsed');
+    });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>

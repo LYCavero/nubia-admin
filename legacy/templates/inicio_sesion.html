@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aruma · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio_sesion.css') }}">
+</head>
+
+<body>
+
+  <main class="contenedor-login">
+
+
+    <section class="panel-visual">
+      <div class="fondo-degradado"></div>
+      <div class="forma-decorativa forma-uno"></div>
+      <div class="forma-decorativa forma-dos"></div>
+
+      <svg class="liston-decorativo" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <path d="M -20 120 C 120 60, 180 220, 320 190 S 480 340, 380 430 S 200 560, 300 660"
+          stroke="url(#gradienteListón)" stroke-width="2.5" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="gradienteListón" x1="0" y1="0" x2="500" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6C9A0" />
+            <stop offset="55%" stop-color="#FF4FA0" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.6" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <header class="marca-visual">
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Aruma" class="icono-flor-marca">
+
+
+      </header>
+
+      <div class="tarjetas-flotantes">
+        <article class="tarjeta-flotante tarjeta-citas">
+          <p class="etiqueta-tarjeta">Citas Este Mes</p>
+          <div class="fila-valor-tarjeta">
+            <span class="valor-tarjeta">892</span>
+            <span class="variacion-tarjeta">+18.4%</span>
+          </div>
+          <svg class="mini-grafico" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,28 15,22 30,26 45,14 60,18 75,6 100,2" fill="none" stroke="#FF2D95" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </article>
+
+        <article class="tarjeta-flotante tarjeta-clientas">
+          <p class="etiqueta-tarjeta">Clientas Nuevas</p>
+          <div class="fila-valor-tarjeta">
+            <span class="valor-tarjeta">156</span>
+            <span class="variacion-tarjeta">+9.2%</span>
+          </div>
+          <div class="mini-barras">
+            <span style="height: 40%;"></span>
+            <span style="height: 65%;"></span>
+            <span style="height: 50%;"></span>
+            <span style="height: 85%;"></span>
+            <span style="height: 70%;"></span>
+            <span style="height: 100%;"></span>
+          </div>
+        </article>
+      </div>
+
+      <footer class="pie-visual">
+        <p class="eslogan">Belleza que se nota,<br>cuidado que se siente.</p>
+
+      </footer>
+    </section>
+
+    <!-- Panel derecho: formulario de acceso -->
+    <section class="panel-formulario">
+      <div class="contenido-formulario">
+
+        <div class="marca-formulario marca-visual">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Aruma" class="icono-flor-marca">
+        </div>
+        <p class="subtitulo">Por favor ingresa tu usuario y contraseña</p>
+
+        {% if error %}
+        <p class="mensaje-error">{{ error }}</p>
+        {% endif %}
+
+        <form class="formulario" method="POST" action="{{ url_for('main.login') }}">
+
+          <!-- Bloque opcional para mostrar alertas de Flask (Errores o aciertos) -->
+          {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          {% for category, message in messages %}
+          <div class="alerta alerta-{{ category }}"
+            style="padding: 10px; margin-bottom: 15px; border-radius: 5px; background-color: {% if category == 'danger' %}#f8d7da{% else %}#d1e7dd{% endif %}; color: {% if category == 'danger' %}#842029{% else %}#0f5132{% endif %};">
+            {{ message }}
+          </div>
+          {% endfor %}
+          {% endif %}
+          {% endwith %}
+
+          <div class="grupo-campo">
+            <label class="etiqueta-campo" for="usuario">Usuario / Correo</label>
+            <input class="entrada-campo" type="text" id="usuario" name="usuario" placeholder="tu.usuario@aruma.com"
+              autocomplete="username" required>
+          </div>
+
+          <div class="grupo-campo">
+            <div class="fila-etiqueta-enlace">
+              <label class="etiqueta-campo" for="contrasena">Contraseña</label>
+              <a class="enlace-olvido" href="#">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="envoltorio-contrasena">
+              <input class="entrada-campo" type="password" id="contrasena" name="contrasena" placeholder="••••••••••••"
+                autocomplete="current-password" required>
+              <button class="boton-ver-contrasena" type="button" aria-label="Mostrar contraseña"
+                onclick="alternarContrasena()">
+                <svg id="icono-ojo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="fila-opciones">
+            <label class="opcion-recordar">
+              <input class="casilla-recordar" type="checkbox" name="recordar">
+              <span>Recordar mis datos</span>
+            </label>
+          </div>
+
+          <button class="boton-ingresar" type="submit">
+            <span>Ingresar a la Plataforma</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Script para alternar la visibilidad de la contraseña -->
+        <script>
+          function alternarContrasena() {
+            const inputContrasena = document.getElementById('contrasena');
+            if (inputContrasena.type === 'password') {
+              inputContrasena.type = 'text';
+            } else {
+              inputContrasena.type = 'password';
+            }
+          }
+        </script>
+
+        <p class="texto-nueva-cuenta">¿Eres nueva en nuestra plataforma? <a class="enlace-solicitar" href="#">Solicita
+            tu acceso</a></p>
+
+        <div class="divisor">
+          <span class="linea-divisor"></span>
+          <span class="texto-divisor">o continúa con</span>
+          <span class="linea-divisor"></span>
+        </div>
+
+        <div class="redes-sociales">
+          <button class="boton-red boton-facebook" type="button" aria-label="Continuar con Facebook">f</button>
+          <button class="boton-red boton-google" type="button" aria-label="Continuar con Google">G</button>
+          <button class="boton-red boton-instagram" type="button" aria-label="Continuar con Instagram">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function alternarContrasena() {
+      const campo = document.getElementById('contrasena');
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+</body>
+
+</html>

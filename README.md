@@ -15,7 +15,9 @@ Nubia se compone de tres repositorios independientes:
 
 ## Estado
 
-Repositorio recien inicializado. Pendiente de definir el stack del frontend.
+Pendiente de definir el stack del frontend. Mientras tanto, `legacy/` contiene
+la replica de las pantallas administrativas del monolito Flask, con el mapa de
+rutas y los datos que consume cada una. Ver `legacy/README.md`.
 
 ## Requisitos previos
 
