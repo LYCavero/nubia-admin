@@ -20,8 +20,9 @@ aplicación; todos los datos se piden desde el navegador con `fetch` vanilla
   vía `fetch` para toda la data (login, dashboard, clientes, citas).
 - El JWT se guarda en el navegador (`localStorage`) y se envía como header
   `Authorization: Bearer <token>` en cada llamada.
-- El backend necesita CORS habilitado para el origen de este frontend; hoy
-  no lo tiene (ver `Integrador-software-Sistema-ecommerce/CLAUDE.md`).
+- El backend ya tiene CORS habilitado para el origen de este frontend: el
+  default de `CORS_ORIGINS` en `config.py` (rama `integration`) incluye
+  `http://localhost:5002` (ver `Integrador-software-Sistema-ecommerce/CLAUDE.md`).
 - Razón del patrón B en vez de SSR: nadie indexa un panel interno, y las
   pantallas de `legacy/` ya son CRUD del lado del cliente en JavaScript, así
   que conviene reutilizarlas reemplazando los arreglos hardcodeados por
@@ -29,9 +30,12 @@ aplicación; todos los datos se piden desde el navegador con `fetch` vanilla
 
 Todavía no hay `package.json`, lockfile ni `src/` de la reconstrucción: la
 decisión de stack está tomada, pero la implementación no arrancó. El
-`.gitignore` es boilerplate genérico de Node (menciona `.vite/`, `.next/`,
-`.turbo/`) y quedó aspiracional de una etapa anterior; no aplica al stack
-decidido y puede limpiarse cuando se arranque el código real.
+`.gitignore` ya fue actualizado (commit `ef02e68`): dejó de ser
+boilerplate de Node y ahora es un `.gitignore` de Python/Flask, espejo del
+de `nubia-web` (cubre `__pycache__/`, `.venv/`, `venv/`, `*.py[cod]`,
+`.pytest_cache/`, `instance/`, `.mypy_cache/`, `.ruff_cache/`, más las
+entradas de editor y sistema operativo); `.env.example` sigue siendo
+versionable.
 
 ### Herencia de plantillas Jinja (obligatoria)
 
@@ -57,7 +61,9 @@ desactualizado.** Comparando las cuatro plantillas entre `main` y
 idéntica, `dashboard.html` y `citas.html` difieren en 1 línea,
 `inicio_sesion.html` en 2. El diff aparente de 380 inserciones/380
 eliminaciones era puramente CRLF vs LF. El compañero no tocó las
-pantallas de admin.
+pantallas de admin. La comparación se hizo contra `origin/master`; la rama
+`origin/integration` (fuente de verdad actual del backend, ver `CLAUDE.md`
+raíz de Nubia) desciende de `master`, así que la conclusión se mantiene.
 
 ## Las cuatro pantallas
 
