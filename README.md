@@ -17,7 +17,7 @@ una:
 Orden de arranque (nada funciona sin la capa anterior):
 
 ```
-MySQL (aruma_db)  →  backend :5000  →  nubia-web :5001
+MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
                                     →  nubia-admin :5002
 ```
 
@@ -32,9 +32,9 @@ consume cada una. Ver `legacy/README.md`.
 ## Requisitos previos
 
 - Python 3.11
-- Backend del proyecto corriendo y accesible en `:5000`, con CORS
-  habilitado para el origen de este frontend (hoy no lo tiene, ver
-  `Integrador-software-Sistema-ecommerce/CLAUDE.md`)
+- Backend del proyecto corriendo y accesible en `:5050`. Ya tiene CORS
+  habilitado para el origen de este frontend: el default de
+  `CORS_ORIGINS` incluye `http://localhost:5002`
 
 ## Puesta en marcha (cuando exista la aplicacion)
 
@@ -58,7 +58,7 @@ Copy-Item .env.example .env
 flask run --port=5002
 ```
 
-Requiere el backend corriendo en `:5000` antes del paso 4: todos los datos
+Requiere el backend corriendo en `:5050` antes del paso 4: todos los datos
 de este panel se piden desde el navegador contra esa API.
 
 ## Variables de entorno
@@ -66,7 +66,7 @@ de este panel se piden desde el navegador contra esa API.
 | Variable | Uso |
 |---|---|
 | `SECRET_KEY` | Firma las cookies de sesion de Flask |
-| `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5000/api/v1` |
+| `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5050/api/v1` |
 
 ## Convenciones
 
