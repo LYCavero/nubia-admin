@@ -4,10 +4,139 @@
 
 {% block contenido %}
 <section class="panel">
-  <h4 class="mb-2"><i class="bi bi-tags-fill text-magenta"></i> Marcas y categorías</h4>
-  <p class="text-muted mb-0">
-    Esta sección está en construcción. Va a gestionar el CRUD de marcas y categorías consumiendo la API
-    de administración del backend.
-  </p>
+  <h4 class="mb-1"><i class="bi bi-tags-fill text-magenta"></i> Marcas y categorías</h4>
+  <p class="text-muted mb-3 small">Gestiona las marcas y categorías que organizan el catálogo de productos.</p>
+
+  <ul class="nav nav-tabs" id="tabs-marcas-categorias" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-marcas-btn" data-bs-toggle="tab" data-bs-target="#tab-marcas"
+        type="button" role="tab" aria-controls="tab-marcas" aria-selected="true">
+        Marcas
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-categorias-btn" data-bs-toggle="tab" data-bs-target="#tab-categorias"
+        type="button" role="tab" aria-controls="tab-categorias" aria-selected="false">
+        Categorías
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content pt-3">
+    <!-- MARCAS -->
+    <div class="tab-pane fade show active" id="tab-marcas" role="tabpanel" aria-labelledby="tab-marcas-btn">
+      <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-nueva-marca">
+          <i class="bi bi-plus-lg"></i> Nueva marca
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>País de origen</th>
+              <th>Productos</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-marcas">
+            <tr>
+              <td colspan="4" class="text-center text-muted py-4">Cargando…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="tab-pane fade" id="tab-categorias" role="tabpanel" aria-labelledby="tab-categorias-btn">
+      <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-nueva-categoria">
+          <i class="bi bi-plus-lg"></i> Nueva categoría
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Productos</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-categorias">
+            <tr>
+              <td colspan="4" class="text-center text-muted py-4">Cargando…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- Modal crear/editar marca -->
+<div class="modal fade" id="modal-marca" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form-marca">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-marca-titulo">Nueva marca</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="marca-form-error"></div>
+          <div class="mb-3">
+            <label class="form-label" for="marca-nombre">Nombre</label>
+            <input type="text" class="form-control" id="marca-nombre" required>
+          </div>
+          <div class="mb-0">
+            <label class="form-label" for="marca-pais-origen">País de origen</label>
+            <input type="text" class="form-control" id="marca-pais-origen">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal crear/editar categoría -->
+<div class="modal fade" id="modal-categoria" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form-categoria">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-categoria-titulo">Nueva categoría</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="categoria-form-error"></div>
+          <div class="mb-3">
+            <label class="form-label" for="categoria-nombre">Nombre</label>
+            <input type="text" class="form-control" id="categoria-nombre" required>
+          </div>
+          <div class="mb-0">
+            <label class="form-label" for="categoria-descripcion">Descripción</label>
+            <textarea class="form-control" id="categoria-descripcion" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/marcas_categorias.js') }}"></script>
 {% endblock %}
