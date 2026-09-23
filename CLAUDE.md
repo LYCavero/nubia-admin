@@ -34,8 +34,11 @@ La implementación arrancó en la rama `feat/admin-shell`: existe `app.py`
 (`templates/base.html` con sidebar y cabecera, `templates/login.html`,
 `static/js/api.js`, `static/js/auth.js`, `static/js/shell.js`). Rutas
 servidas: `/login`, `/` (redirige a `/dashboard`), `/dashboard`,
-`/productos`, `/marcas-categorias` y `/usuarios`; las tres últimas son
-placeholders "en construcción" a la espera de sus endpoints de API. El
+`/productos`, `/marcas-categorias` y `/usuarios`. Las tres últimas son
+pantallas CRUD reales (Sprint 1: HU02–HU04) sobre los endpoints
+`/api/v1/admin/{productos,marcas,categorias,usuarios,roles}` de la rama
+`feat/admin-catalog-api` del backend; comparten helpers en
+`static/js/admin-common.js` (escape de HTML, toasts, debounce, selects). El
 `.gitignore` ya fue actualizado (commit `ef02e68`): dejó de ser
 boilerplate de Node y ahora es un `.gitignore` de Python/Flask, espejo del
 de `nubia-web` (cubre `__pycache__/`, `.venv/`, `venv/`, `*.py[cod]`,
@@ -98,9 +101,12 @@ pantallas, ese CRUD mock debe reemplazarse por llamadas reales a la API.
 
 - No hay build tooling instalado (ni falta hace: Flask + Jinja2 sirve las
   plantillas directamente). La cáscara (`app.py` en la raíz, un único
-  archivo, sin paquete `app/`) ya existe; lo pendiente es reconstruir las
-  pantallas de `/productos`, `/marcas-categorias` y `/usuarios` sobre los
-  endpoints de administración a medida que el backend los expone.
+  archivo, sin paquete `app/`) ya existe. Cada pantalla nueva extiende
+  `base.html`, pide sus datos con `apiFetch` de `static/js/api.js` y carga
+  su JS propio (`static/js/<pantalla>.js`) en `{% block scripts %}`. Los
+  valores que vienen de la API se insertan siempre con `escaparHtml` o
+  `textContent`.
+- Plan y avance del Sprint 1: `odd/tasks/sprint-1-admin.md`.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example` (convención ya declarada en el `README.md` de este
   repo).
