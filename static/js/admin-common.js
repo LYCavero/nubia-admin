@@ -32,61 +32,53 @@ function debounce(fn, espera = 350) {
   };
 }
 
-function obtenerContenedorToasts() {
-  let contenedor = document.getElementById('toast-container');
-  if (!contenedor) {
-    contenedor = document.createElement('div');
-    contenedor.id = 'toast-container';
-    contenedor.className = 'toast-container position-fixed bottom-0 end-0 p-3';
-    contenedor.style.zIndex = '1080';
-    document.body.appendChild(contenedor);
-  }
-  return contenedor;
-}
-
 /**
- * Muestra un toast de Bootstrap con el mensaje dado. `tipo` es 'exito' (por
- * defecto) o 'error'. El mensaje se asigna con textContent, nunca con
- * innerHTML, aunque venga de un `mensaje` de la API.
+ * Muestra el toast compartido (`#admin-toast`, definido una sola vez en
+ * base.html) con el mensaje dado. `tipo` es 'exito' (por defecto) o 'error'.
+ * El mensaje se asigna con textContent, nunca con innerHTML, aunque venga de
+ * un `mensaje` de la API.
  */
+let temporizadorToastAdmin;
 function mostrarToast(mensaje, tipo = 'exito') {
-  const contenedor = obtenerContenedorToasts();
+  const toastEl = document.getElementById('admin-toast');
+  if (!toastEl) return;
   const esError = tipo === 'error';
 
-  const toastEl = document.createElement('div');
-  toastEl.className = `toast align-items-center text-white border-0 ${esError ? 'bg-danger' : 'bg-success'}`;
-  toastEl.setAttribute('role', 'alert');
-  toastEl.setAttribute('aria-live', 'assertive');
-  toastEl.setAttribute('aria-atomic', 'true');
+  document.getElementById('admin-toast-msg').textContent = mensaje;
+  toastEl.classList.toggle('admin-toast-error', esError);
+  toastEl.querySelector('i').className = esError ? 'ti ti-alert-circle' : 'ti ti-circle-check';
+  toastEl.classList.add('show');
 
-  const flex = document.createElement('div');
-  flex.className = 'd-flex';
-
-  const cuerpo = document.createElement('div');
-  cuerpo.className = 'toast-body';
-  cuerpo.textContent = mensaje;
-
-  const botonCerrar = document.createElement('button');
-  botonCerrar.type = 'button';
-  botonCerrar.className = 'btn-close btn-close-white me-2 m-auto';
-  botonCerrar.setAttribute('data-bs-dismiss', 'toast');
-
-  flex.appendChild(cuerpo);
-  flex.appendChild(botonCerrar);
-  toastEl.appendChild(flex);
-  contenedor.appendChild(toastEl);
-
-  const toastBootstrap = new bootstrap.Toast(toastEl, { delay: 3500 });
-  toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
-  toastBootstrap.show();
+  clearTimeout(temporizadorToastAdmin);
+  temporizadorToastAdmin = setTimeout(() => toastEl.classList.remove('show'), 3200);
 }
 
-/** Badge de Bootstrap para el estado activo/inactivo. No recibe datos de la API. */
+/** Badge del sistema de diseño de Abel para el estado activo/inactivo. No recibe datos de la API. */
 function badgeEstado(activo) {
   return activo
-    ? '<span class="badge rounded-pill text-bg-success">Activo</span>'
-    : '<span class="badge rounded-pill text-bg-secondary">Inactivo</span>';
+    ? '<span class="admin-badge admin-badge-success"><i class="ti ti-circle-check"></i>Activo</span>'
+    : '<span class="admin-badge admin-badge-neutral"><i class="ti ti-circle-x"></i>Inactivo</span>';
 }
+
+/** Muestra el modal (`.admin-overlay`) con el id dado. */
+function mostrarModal(idOverlay) {
+  const overlay = document.getElementById(idOverlay);
+  if (overlay) overlay.classList.add('show');
+}
+
+/** Oculta el modal (`.admin-overlay`) con el id dado. */
+function ocultarModal(idOverlay) {
+  const overlay = document.getElementById(idOverlay);
+  if (overlay) overlay.classList.remove('show');
+}
+
+// Cerrar cualquier modal al hacer clic en el fondo (fuera de `.admin-modal`),
+// igual que el overlay de citas.html en legacy/.
+document.addEventListener('click', (evento) => {
+  if (evento.target.classList && evento.target.classList.contains('admin-overlay')) {
+    evento.target.classList.remove('show');
+  }
+});
 
 function mostrarErrorFormulario(elementoId, mensaje) {
   const el = document.getElementById(elementoId);

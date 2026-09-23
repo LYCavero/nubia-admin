@@ -9,9 +9,15 @@
 
   <!-- Bootstrap 5 -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos -->
+  <!-- Iconos: Bootstrap Icons para la cáscara (sidebar/topbar), Tabler Icons
+       para el contenido de cada pantalla (ver "Convenciones de diseño" en
+       CLAUDE.md) -->
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <!-- cdnjs ya no sirve tabler-icons 2.47.0 (verificado 23/09/2026: 404); se
+       fija la misma versión que usa legacy/ vía jsdelivr, que sí la sirve. -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
   <!-- Tipografía -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
@@ -19,6 +25,7 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
   {% block estilos %}{% endblock %}
 </head>
 
@@ -109,6 +116,9 @@
       </footer>
     </div>
   </div>
+
+  <!-- Toast compartido por las pantallas de administración (ver admin-common.js) -->
+  <div class="admin-toast" id="admin-toast"><i class="ti ti-circle-check"></i><span id="admin-toast-msg">Guardado</span></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
   <script>
