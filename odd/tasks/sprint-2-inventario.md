@@ -68,10 +68,10 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 | S2-T3 | HU06: lot query per product + validation on lot creation | backend | delegated (writer F) | [x] `62122d9` |
 | S2-T4 | HU07: alerts endpoint (below minimum stock, lots expiring within N days) | backend | delegated (writer F) | [x] `9b1b5d0` |
 | S2-T5 | HU08: inventory adjustments with reason, recorded in kardex | backend | delegated (writer F) | [x] `5d47e2e` |
-| S2-T6 | Role-aware sidebar and route guard; dashboard reads the summary endpoint | nubia-admin | delegated (writer G) | [ ] |
-| S2-T7 | Inventory screen: entry/lot, exit, adjustment, kardex, lots | nubia-admin | delegated (writer G) | [ ] |
-| S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [ ] |
-| S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [ ] |
+| S2-T6 | Role-aware sidebar and route guard; dashboard reads the summary endpoint | nubia-admin | delegated (writer G) | [x] `18f09af` |
+| S2-T7 | Inventory screen: entry/lot, exit, adjustment, kardex, lots | nubia-admin | delegated (writer G) | [x] `f8a13b2` |
+| S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [x] `be6ac86` |
+| S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [x] `efef81b` |
 | S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [ ] |
 | S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [x] |
 | S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
@@ -107,6 +107,14 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   stores the signed delta. FEFO shared in `app/services/inventario.py`.
   Seed users: personal@, gerencia@, especialista@aruma.com
   (`<rol>123`, overridable by env). S2-T6–T9 launched (writer G).
+- 23/09/2026: S2-T6–T9 done. Frontend role map `MODULOS_POR_ROL` in
+  `static/js/shell.js` (mirrors the backend groups; cosmetic, backend is the
+  guard). New screens `/inventario` and `/alertas`; dashboard reads
+  `/admin/resumen`; `confirmarAccion()` replaces every native `confirm()`;
+  products list ignores stale responses. Observed by the orchestrator: kardex
+  date filters are unstyled native inputs; a forbidden page still fires its
+  own data request (backend answers 404) — both queued for the E2E/fix pass.
+  S2-T10 launched (writer H).
 
 ## Verification evidence
 
@@ -120,6 +128,11 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   `S2-TEST-1790158920` left inactive.
 - Orchestrator: branch log shows the 5 commits; `create_app()` registers the
   7 new inventory routes.
+- Writer G: `node --check` OK on all changed JS; all pages and assets → 200;
+  headless smoke: admin opens inventory/alerts without console errors,
+  Personal does not see Usuarios and gets the no-access state on /usuarios,
+  Gerencia only sees the dashboard and its numbers load. Screenshots in the
+  session scratchpad `s2/`.
 
 ## Next step
 
