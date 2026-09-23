@@ -170,6 +170,17 @@ naranja, igual que en `/inventario`). Cada fila enlaza a
 `/inventario?producto=<id>`, que preselecciona ese producto. Las tarjetas
 de stock bajo/lotes por vencer del dashboard (S2-T6) también enlazan acá.
 
+## Correcciones en productos (S2-T9)
+
+`cargarProductos()` en `static/js/productos.js` ahora descarta cualquier
+respuesta que llegue después de que el propio buscador/filtro disparó una
+llamada más nueva (contador de secuencia `secuenciaProductos`), para que
+una respuesta lenta de un filtro anterior nunca pise el resultado del
+filtro actual. `desactivarProducto`/`reactivarProducto` (y, en
+`usuarios.js`/`marcas_categorias.js`, sus equivalentes) dejaron de usar
+`confirm()` nativo: ver `confirmarAccion` en "Catálogo de componentes"
+arriba.
+
 ## Convenciones de diseño
 
 Decisión tomada el 23/09/2026 (T8–T9 de `odd/tasks/sprint-1-admin.md`): las
@@ -361,6 +372,27 @@ tarjeta; se abre/cierra con `mostrarModal(id)`/`ocultarModal(id)` de
 Toast: uno solo por documento, ya declarado en `base.html`
 (`#admin-toast`); nunca crear un `.admin-toast` por pantalla. Se dispara con
 `mostrarToast(mensaje, 'exito' | 'error')` de `admin-common.js`.
+
+Confirmación (S2-T9): un solo modal por documento, ya declarado en
+`base.html` (`#admin-confirmacion`), reemplazo del `confirm()` nativo del
+navegador en toda la app (desactivar/reactivar producto o usuario, eliminar
+marca o categoría). Se dispara con `confirmarAccion({ titulo, mensaje,
+textoConfirmar, peligroso })` de `admin-common.js`, que devuelve una
+`Promise<boolean>` (`true` si el usuario confirma). `peligroso` (por
+defecto `true`) pinta el ícono y el botón de aceptar en rojo
+(`admin-modal-icon-warn` / `admin-btn-danger`); en `false` usa los tonos
+neutros del modal de edición (`admin-modal-icon-edit`), útil para acciones
+no destructivas como reactivar. Nunca usar `confirm()`/`alert()` nativos en
+una pantalla de administración.
+
+```js
+const confirmado = await confirmarAccion({
+  titulo: 'Desactivar producto',
+  mensaje: '¿Desactivar este producto? Dejará de mostrarse en el catálogo público.',
+  textoConfirmar: 'Desactivar',
+});
+if (!confirmado) return;
+```
 
 Estado vacío: `<td class="admin-empty"><i class="ti ti-mood-empty"></i>Mensaje…</td>` dentro de la fila de la tabla.
 

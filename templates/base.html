@@ -124,6 +124,19 @@
   <!-- Toast compartido por las pantallas de administración (ver admin-common.js) -->
   <div class="admin-toast" id="admin-toast"><i class="ti ti-circle-check"></i><span id="admin-toast-msg">Guardado</span></div>
 
+  <!-- Modal de confirmación compartido (ver admin-common.js: confirmarAccion), reemplazo del confirm() nativo -->
+  <div class="admin-overlay" id="admin-confirmacion">
+    <div class="admin-modal">
+      <div class="admin-modal-icon admin-modal-icon-warn" id="admin-confirmacion-icono"><i class="ti ti-alert-triangle"></i></div>
+      <h3 id="admin-confirmacion-titulo">Confirmar acción</h3>
+      <p class="admin-desc" id="admin-confirmacion-mensaje"></p>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="admin-confirmacion-cancelar">Cancelar</button>
+        <button type="button" class="admin-btn-primary" id="admin-confirmacion-aceptar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
   <script>
     const sidebar = document.getElementById('sidebar');

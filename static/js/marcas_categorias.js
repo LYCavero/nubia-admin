@@ -140,7 +140,12 @@ async function guardarMarca(evento) {
 }
 
 async function eliminarMarca(idMarca) {
-  if (!confirm('¿Eliminar esta marca? Esta acción no se puede deshacer.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Eliminar marca',
+    mensaje: '¿Eliminar esta marca? Esta acción no se puede deshacer.',
+    textoConfirmar: 'Eliminar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/marcas/${idMarca}`, { method: 'DELETE' });
@@ -267,7 +272,12 @@ async function guardarCategoria(evento) {
 }
 
 async function eliminarCategoria(idCategoria) {
-  if (!confirm('¿Eliminar esta categoría? Esta acción no se puede deshacer.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Eliminar categoría',
+    mensaje: '¿Eliminar esta categoría? Esta acción no se puede deshacer.',
+    textoConfirmar: 'Eliminar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/categorias/${idCategoria}`, { method: 'DELETE' });

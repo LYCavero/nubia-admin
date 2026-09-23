@@ -193,7 +193,12 @@ async function guardarUsuario(evento) {
 }
 
 async function desactivarUsuario(idUsuario) {
-  if (!confirm('¿Desactivar este usuario? No podrá volver a iniciar sesión hasta que lo reactives.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Desactivar usuario',
+    mensaje: '¿Desactivar este usuario? No podrá volver a iniciar sesión hasta que lo reactives.',
+    textoConfirmar: 'Desactivar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/usuarios/${idUsuario}`, { method: 'DELETE' });
@@ -211,7 +216,13 @@ async function desactivarUsuario(idUsuario) {
 }
 
 async function reactivarUsuario(idUsuario) {
-  if (!confirm('¿Reactivar este usuario?')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Reactivar usuario',
+    mensaje: '¿Reactivar este usuario?',
+    textoConfirmar: 'Reactivar',
+    peligroso: false,
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/usuarios/${idUsuario}`, {
