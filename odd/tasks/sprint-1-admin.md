@@ -69,7 +69,6 @@ appointments, the public storefront.
 | T7 | Users screen | nubia-admin | delegated (writer C) | [x] `655a8c8` |
 | T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [x] `ba1c4e6`, `fc04bc7` |
 | T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [x] `90fae59`, `a6db74b`, `5fe9741`, `5dbf8dc` |
-
 | T10 | `/auth/me` returns `nombre` and `apellido` so the shell can greet the user by name | backend | delegated (writer E) | [x] `1413a56` |
 | T11 | Port Abel's `legacy/templates/dashboard.html` to `/dashboard` with real data where an endpoint exists (users, clients, products, low stock) and an explicit "not available yet" state where it does not (appointments, revenue) | nubia-admin | delegated (writer E) | [x] `7fb6088` (+ fix inline) |
 | T12 | Remove the global search box from the header (each screen has its own search) | nubia-admin | delegated (writer E) | [x] `32260e9` |
