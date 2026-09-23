@@ -1,0 +1,101 @@
+# Sprint 2 — Roles, inventory and traceability
+
+Engram mirror: `odd/sprint-2-inventario/tasks` (project `nubia-umbrella`).
+
+## Objective
+
+Deliver the Sprint 2 scope of the Gantt (Figure 5 of the APF1 report,
+21/09–04/10): stock entries and exits with kardex (HU05), lots and expiry
+dates (HU06), low-stock and expiry alerts (HU07) and inventory adjustments
+(HU08), end to end (backend API + admin screens). Also introduce the internal
+roles the user stories rely on (Personal, Gerencia, Especialista) with
+per-module access, and update the academic Excel artifacts.
+
+## Problem
+
+As of 23/09/2026 only `POST /api/v1/admin/lotes` exists (registers a lot and
+its kardex entry, without input validation). No exits, kardex query, lot
+query, alerts or adjustments exist, and there is no inventory screen. The
+system has only two roles (Administrador, Cliente): internal staff other than
+the administrator cannot log into the panel.
+
+## Scope
+
+In: roles and permissions, HU05–HU08 backend + screens, two fixes on the
+products screen found by the E2E test, Playwright validation, Excel updates
+(new HU17–HU21 for the RFs without a story, RF15 for HU16, acceptance
+criteria, HU05–HU08 cards, backlog status), one PR per repo, morning status
+report.
+Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
+
+## Decisions (user-approved 23/09/2026)
+
+- Roles, all in the same admin panel: Administrador (everything),
+  Personal/operario (catalog + inventory, no users), Gerencia (dashboard and
+  reports, read-only), Especialista (dashboard only for now; appointments in
+  Sprint 4). Cliente cannot log into the panel.
+- Exits consume lots FEFO (first expiring, first out), as RF14 asks to sell
+  the oldest lots first.
+- Expiry alert window: 30 days by default, configurable per request.
+- Adjustments carry a mandatory reason and are recorded in the kardex.
+- RFs without a story are added to scope as HU17–HU21, not moved to
+  limitations; HU16 gets RF15.
+- Excel: cards only for implemented stories, no "Próximamente"/status lines;
+  row heights and column widths fitted on every write.
+- Delivery: one PR per repo (`size:exception`), stacked on the unmerged
+  Sprint 1 branches.
+
+## Constraints
+
+- Same stack, pattern B and design conventions as Sprint 1
+  (`nubia-admin/CLAUDE.md` "Convenciones de diseño"; backend `CLAUDE.md`).
+- TDD off; tests only on request. Checks: curl + Playwright (headless).
+- Servers: check ports first. If 5050/5002 are free, use them; if the user
+  runs their own servers there, use 5150/5012. Kill only your own PIDs.
+- Conventional Commits, one work unit per task.
+
+## Branches
+
+- Backend: `feat/inventory-api` from `feat/admin-catalog-api`.
+- Admin: `feat/admin-inventory` from `feat/admin-shell`.
+
+## Tasks
+
+| ID | Task | Repo | Route | Status |
+|---|---|---|---|---|
+| S2-T1 | Roles Personal, Gerencia, Especialista (seed + constants); per-module permissions; panel login accepts internal roles only; dashboard summary endpoint | backend | delegated (writer F) | [ ] |
+| S2-T2 | HU05: stock exits (FEFO over lots) + kardex query with filters | backend | delegated (writer F) | [ ] |
+| S2-T3 | HU06: lot query per product + validation on lot creation | backend | delegated (writer F) | [ ] |
+| S2-T4 | HU07: alerts endpoint (below minimum stock, lots expiring within N days) | backend | delegated (writer F) | [ ] |
+| S2-T5 | HU08: inventory adjustments with reason, recorded in kardex | backend | delegated (writer F) | [ ] |
+| S2-T6 | Role-aware sidebar and route guard; dashboard reads the summary endpoint | nubia-admin | delegated (writer G) | [ ] |
+| S2-T7 | Inventory screen: entry/lot, exit, adjustment, kardex, lots | nubia-admin | delegated (writer G) | [ ] |
+| S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [ ] |
+| S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [ ] |
+| S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [ ] |
+| S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [ ] |
+| S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
+| S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [ ] |
+| S2-T14 | Morning status report | — | orchestrator | [ ] |
+
+## Acceptance criteria
+
+- Every inventory endpoint is restricted to Administrador and Personal;
+  users management stays Administrador-only; Gerencia can read the dashboard
+  summary but cannot mutate anything; Cliente gets 401/403 on the panel.
+- Stock never goes negative; an exit larger than available stock is refused
+  with a clear message; each exit/adjustment writes a kardex row with previous
+  and new stock and the reason.
+- The admin shows only the modules allowed for the logged role.
+
+## Progress
+
+- 23/09/2026: document created; S2-T1–T5 and S2-T11 launched.
+
+## Verification evidence
+
+(pending)
+
+## Next step
+
+Backend tasks, then admin screens, then E2E, Excel, PRs, report.
