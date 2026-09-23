@@ -63,11 +63,11 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 
 | ID | Task | Repo | Route | Status |
 |---|---|---|---|---|
-| S2-T1 | Roles Personal, Gerencia, Especialista (seed + constants); per-module permissions; panel login accepts internal roles only; dashboard summary endpoint | backend | delegated (writer F) | [ ] |
-| S2-T2 | HU05: stock exits (FEFO over lots) + kardex query with filters | backend | delegated (writer F) | [ ] |
-| S2-T3 | HU06: lot query per product + validation on lot creation | backend | delegated (writer F) | [ ] |
-| S2-T4 | HU07: alerts endpoint (below minimum stock, lots expiring within N days) | backend | delegated (writer F) | [ ] |
-| S2-T5 | HU08: inventory adjustments with reason, recorded in kardex | backend | delegated (writer F) | [ ] |
+| S2-T1 | Roles Personal, Gerencia, Especialista (seed + constants); per-module permissions; panel login accepts internal roles only; dashboard summary endpoint | backend | delegated (writer F) | [x] `7a90478` |
+| S2-T2 | HU05: stock exits (FEFO over lots) + kardex query with filters | backend | delegated (writer F) | [x] `a07fee3` |
+| S2-T3 | HU06: lot query per product + validation on lot creation | backend | delegated (writer F) | [x] `62122d9` |
+| S2-T4 | HU07: alerts endpoint (below minimum stock, lots expiring within N days) | backend | delegated (writer F) | [x] `9b1b5d0` |
+| S2-T5 | HU08: inventory adjustments with reason, recorded in kardex | backend | delegated (writer F) | [x] `5d47e2e` |
 | S2-T6 | Role-aware sidebar and route guard; dashboard reads the summary endpoint | nubia-admin | delegated (writer G) | [ ] |
 | S2-T7 | Inventory screen: entry/lot, exit, adjustment, kardex, lots | nubia-admin | delegated (writer G) | [ ] |
 | S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [ ] |
@@ -98,9 +98,28 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   cards moved to rows 28–50, layout fitted. Orchestrator set HU16's RF cell to
   RF15 (the writer had left it as "—").
 
+- 23/09/2026: S2-T1–T5 done. Migration `7b6e2a1c9f0d` adds
+  `kardex_movimientos.id_usuario`. Permission groups on `Rol`: INTERNOS
+  (panel login, `/admin/resumen`), GESTION_USUARIOS (Administrador),
+  GESTION_CATALOGO (Administrador + Personal: catalog, lots, inventory,
+  kardex, alerts). A wrong role gets the pre-existing opaque 404 from
+  `requiere_rol` (unchanged). Kardex: Entrada/Salida store magnitude, Ajuste
+  stores the signed delta. FEFO shared in `app/services/inventario.py`.
+  Seed users: personal@, gerencia@, especialista@aruma.com
+  (`<rol>123`, overridable by env). S2-T6–T9 launched (writer G).
+
 ## Verification evidence
 
-(pending)
+- Writer F: import OK after each task; `flask db upgrade` applied
+  `7b6e2a1c9f0d`; `flask seed` idempotent (5 roles, 5 users twice); curl
+  matrix on :5050 — role logins (cliente/inactive 401), Personal 404 on users,
+  Gerencia read-only, lot validation 400s and duplicate 409, exit > stock 409
+  with stock unchanged, FEFO exit across two lots verified by lot quantities,
+  kardex filters, lots listing, alerts dias=30/1 and 400 outside 1–365,
+  adjustments ± with kardex rows and 409 when negative. Test product
+  `S2-TEST-1790158920` left inactive.
+- Orchestrator: branch log shows the 5 commits; `create_app()` registers the
+  7 new inventory routes.
 
 ## Next step
 
