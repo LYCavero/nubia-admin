@@ -11,7 +11,7 @@ una:
 | Repositorio | Rol | Remoto |
 |---|---|---|
 | `Integrador-software-Sistema-ecommerce` | API y acceso a MySQL. Unica pieza que habla con la base de datos. | `git@github-personal:abelmendozaanthony/Integrador-software-Sistema-ecommerce.git` |
-| `nubia-admin` | Este repo. Panel interno: gestion de citas, clientes, inventario. | `git@github-personal:LYCavero/nubia-admin.git` (privado) |
+| `nubia-admin` | Este repo. Panel interno: productos, marcas y categorías, usuarios, inventario y alertas. | `git@github-personal:LYCavero/nubia-admin.git` (privado) |
 | `nubia-web` | Frontend publico: catalogo y compra para clientes finales. | `git@github-personal:LYCavero/nubia-web.git` (privado) |
 
 Orden de arranque (nada funciona sin la capa anterior):
@@ -23,13 +23,39 @@ MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
 
 ## Estado
 
-Stack decidido (2026-09-16): Flask + Jinja2, patron B (cascara + fetch).
-Ver `CLAUDE.md` de este repo para el detalle completo. La cascara de la
-aplicacion ya existe (`app.py`, `templates/base.html` con sidebar y
-cabecera, login con JWT): ver "Cómo levantarlo" abajo. Las pantallas de
-`/productos`, `/marcas-categorias` y `/usuarios` estan en construccion;
-`legacy/` sigue siendo la especificacion visual de las pantallas que aun
-no se reconstruyeron. Ver `legacy/README.md`.
+Stack: Flask + Jinja2, patrón B (cáscara + fetch). Flask solo renderiza el
+layout (`app.py`, `templates/base.html` con sidebar y cabecera); todos los
+datos se piden desde el navegador contra la API del backend con `fetch`,
+con el JWT en `localStorage`. Detalle completo en `CLAUDE.md` de este
+repo.
+
+Pantallas ya construidas y funcionales:
+
+| Pantalla | Ruta | Qué hace |
+|---|---|---|
+| Login | `/login` | Autentica contra `POST /api/v1/auth/admin/login` |
+| Panel de control | `/dashboard` | Resumen de negocio (`GET /admin/resumen`), lotes por vencer y stock bajo |
+| Productos | `/productos` | CRUD de productos |
+| Marcas y categorías | `/marcas-categorias` | CRUD de marcas y de categorías |
+| Usuarios | `/usuarios` | CRUD de usuarios internos |
+| Inventario | `/inventario` | Ingreso de lotes, salidas, ajustes y kardex por producto |
+| Alertas | `/alertas` | Stock bajo el mínimo y lotes próximos a vencer |
+
+Visibilidad por rol (declarada en `static/js/shell.js`, espejo de los
+grupos de permiso del backend):
+
+| Rol | Qué ve |
+|---|---|
+| Administrador | Todas las pantallas |
+| Personal | Panel de control, productos, marcas y categorías, inventario, alertas (sin usuarios) |
+| Gerencia | Solo panel de control |
+| Especialista | Solo panel de control |
+
+`legacy/` sigue siendo la especificación visual original de Abel para
+estas pantallas, además de la referencia de diseño de la que se derivaron
+los componentes de `static/css/admin.css` (ver "Convenciones de diseño" en
+`CLAUDE.md`); ese código no se ejecuta en este repositorio. Ver
+`legacy/README.md`.
 
 ## Requisitos previos
 
@@ -39,6 +65,10 @@ no se reconstruyeron. Ver `legacy/README.md`.
   `CORS_ORIGINS` incluye `http://localhost:5002`
 
 ## Cómo levantarlo
+
+Guía paso a paso completa (MySQL, backend, los tres `.env`) en
+`../docs/Guia de instalacion - Nubia.md`. Resumen para quien ya tiene el
+backend corriendo:
 
 ```powershell
 # 1. Crear y activar el entorno virtual
@@ -73,3 +103,6 @@ poder iniciar sesión.
 - Ramas de trabajo a partir de `main`; los cambios entran por pull request.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example`.
+- Convenciones de diseño (paleta, componentes `admin-*`, cómo armar una
+  pantalla nueva) documentadas en detalle en `CLAUDE.md` de este repo; toda
+  pantalla nueva debe seguirlas en vez de usar Bootstrap genérico.
