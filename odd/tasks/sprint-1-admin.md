@@ -163,6 +163,11 @@ Writers A and B work in different repositories, so they run in parallel.
 
 ## Next step
 
-Sprint 1 complete, design aligned. Pending decisions for the user: push both branches
-and open PRs (backend `feat/admin-catalog-api` → `integration`, admin
-`feat/admin-shell` → `main`), then Sprint 2 (inventory, lots, alerts).
+Delivered for review (23/09/2026, one PR per repo, `size:exception` chosen by
+the user): backend
+https://github.com/abelmendozaanthony/Integrador-software-Sistema-ecommerce/pull/1
+(`feat/admin-catalog-api` → `integration`) and admin
+https://github.com/LYCavero/nubia-admin/pull/2 (`feat/admin-shell` → `main`,
+includes the unmerged `docs/stack-decision` commits). Merge is the team's
+decision. After merging the backend, run `flask db upgrade`. Next feature:
+Sprint 2 (HU05–HU08).
