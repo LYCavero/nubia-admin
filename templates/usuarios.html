@@ -4,10 +4,115 @@
 
 {% block contenido %}
 <section class="panel">
-  <h4 class="mb-2"><i class="bi bi-person-badge-fill text-magenta"></i> Usuarios</h4>
-  <p class="text-muted mb-0">
-    Esta sección está en construcción. Va a listar, crear, actualizar y desactivar usuarios, y a mostrar
-    los roles disponibles, consumiendo la API de administración del backend.
-  </p>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h4 class="mb-1"><i class="bi bi-person-badge-fill text-magenta"></i> Usuarios</h4>
+      <p class="text-muted mb-0 small">Gestiona las cuentas del panel: crea, edita, desactiva y reactiva usuarios.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="btn-nuevo-usuario">
+      <i class="bi bi-plus-lg"></i> Nuevo usuario
+    </button>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-md-5">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" id="filtro-busqueda" placeholder="Buscar por nombre, apellido o email…">
+      </div>
+    </div>
+    <div class="col-6 col-md-4">
+      <select class="form-select" id="filtro-rol">
+        <option value="">Todos los roles</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <select class="form-select" id="filtro-estado">
+        <option value="">Todos los estados</option>
+        <option value="true">Activo</option>
+        <option value="false">Inactivo</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Teléfono</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-usuarios">
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">Cargando…</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
+
+<!-- Modal crear/editar usuario -->
+<div class="modal fade" id="modal-usuario" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="form-usuario">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-usuario-titulo">Nuevo usuario</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="usuario-form-error"></div>
+
+          <div class="row g-2">
+            <div class="col-6 mb-3">
+              <label class="form-label" for="usuario-nombre">Nombre</label>
+              <input type="text" class="form-control" id="usuario-nombre" required>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label" for="usuario-apellido">Apellido</label>
+              <input type="text" class="form-control" id="usuario-apellido" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="usuario-email">Email</label>
+            <input type="email" class="form-control" id="usuario-email" required>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6 mb-3">
+              <label class="form-label" for="usuario-telefono">Teléfono</label>
+              <input type="text" class="form-control" id="usuario-telefono">
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label" for="usuario-rol">Rol</label>
+              <select class="form-select" id="usuario-rol" required>
+                <option value="">Selecciona un rol</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-0">
+            <label class="form-label" for="usuario-password" id="usuario-password-label">Contraseña</label>
+            <input type="password" class="form-control" id="usuario-password" minlength="8" autocomplete="new-password">
+            <div class="form-text" id="usuario-password-ayuda">Mínimo 8 caracteres.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/usuarios.js') }}"></script>
 {% endblock %}
