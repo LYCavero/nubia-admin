@@ -67,8 +67,8 @@ appointments, the public storefront.
 | T5 | Products screen | nubia-admin | delegated (writer C) | [x] `e23a74c` |
 | T6 | Brands and categories screen | nubia-admin | delegated (writer C) | [x] `ec7b839` |
 | T7 | Users screen | nubia-admin | delegated (writer C) | [x] `655a8c8` |
-| T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [ ] |
-| T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [ ] |
+| T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [x] `ba1c4e6`, `fc04bc7` |
+| T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [x] `90fae59`, `a6db74b`, `5fe9741`, `5dbf8dc` |
 
 T8–T9 reason (user, 23/09/2026): T5–T7 used generic Bootstrap; the team wants
 every admin screen to follow the design Abel built in `legacy/`
@@ -104,6 +104,14 @@ Writers A and B work in different repositories, so they run in parallel.
   database (product `SKU-TESTWC-001`, user `writerc.test@aruma.com`, and an
   earlier `test.user@aruma.com`), since products and users are soft-deleted.
 
+- 23/09/2026: T8–T9 done. Abel's design extracted to `static/css/admin.css`
+  (all classes prefixed `admin-` to avoid Bootstrap collisions); conventions
+  documented in `CLAUDE.md` ("Convenciones de diseño"). Tabler Icons served
+  from jsdelivr (the cdnjs URL used by `legacy/` returns 404). Fixed a
+  pre-existing `.nav-link` collision in `dashboard.css` (now
+  `.sidebar-nav .nav-link`). Login shows Abel's non-functional elements as
+  disabled.
+
 ## Verification evidence
 
 - Writer A: `create_app()` imports cleanly after each task; `flask db upgrade`
@@ -126,10 +134,16 @@ Writers A and B work in different repositories, so they run in parallel.
   delete → 409, admin self-deactivation / self-role change → 403).
 - Orchestrator: `node --check static/js/productos.js` OK; API values rendered
   through `escaparHtml`. Browser run not performed (no browser automation).
+- Writer D: `node --check` OK on the changed JS; pages and every referenced
+  CSS/JS (CDNs included) → 200; list calls replayed with the token and
+  `Origin: http://localhost:5002` → contract unchanged; Playwright
+  screenshots of login, the three screens and an open modal.
+- Orchestrator: reviewed the products screen and modal screenshots against
+  the legacy design; `node --check static/js/usuarios.js` OK.
 - Automated tests: none (TDD off, tests only on request).
 
 ## Next step
 
-T8–T9 (design alignment). Then pending decisions for the user: push both branches
+Sprint 1 complete, design aligned. Pending decisions for the user: push both branches
 and open PRs (backend `feat/admin-catalog-api` → `integration`, admin
 `feat/admin-shell` → `main`), then Sprint 2 (inventory, lots, alerts).
