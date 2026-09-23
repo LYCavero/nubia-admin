@@ -73,7 +73,7 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 | S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [ ] |
 | S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [ ] |
 | S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [ ] |
-| S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [ ] |
+| S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [x] |
 | S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
 | S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [ ] |
 | S2-T14 | Morning status report | — | orchestrator | [ ] |
@@ -91,6 +91,12 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 ## Progress
 
 - 23/09/2026: document created; S2-T1–T5 and S2-T11 launched.
+- 23/09/2026: S2-T11 done. Excel: HU17–HU21 (rows 19–23 of the story
+  table), RF15 linked to HU16/UC20, 7 new backlog items (IDs 30–36; Resumen
+  formulas extended to row 38), Cronograma rows 6.5–6.7 and 7.5–7.6 inside the
+  existing sprint windows, acceptance criteria for all 21 stories (column K),
+  cards moved to rows 28–50, layout fitted. Orchestrator set HU16's RF cell to
+  RF15 (the writer had left it as "—").
 
 ## Verification evidence
 
