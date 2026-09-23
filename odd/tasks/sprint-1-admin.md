@@ -60,13 +60,13 @@ appointments, the public storefront.
 
 | ID | Task | Repo | Route | Status |
 |---|---|---|---|---|
-| T1 | Products admin API: list/search, get, update, deactivate (+ `activo` migration for products and users) | backend | delegated (writer A) | [ ] |
-| T2 | Brands and categories admin CRUD API | backend | delegated (writer A) | [ ] |
-| T3 | Users and roles admin API | backend | delegated (writer A) | [ ] |
-| T4 | Admin shell: Flask app, `base.html` + sidebar, login with JWT, logout, client-side guard | nubia-admin | delegated (writer B) | [ ] |
-| T5 | Products screen | nubia-admin | pending | [ ] |
-| T6 | Brands and categories screen | nubia-admin | pending | [ ] |
-| T7 | Users screen | nubia-admin | pending | [ ] |
+| T1 | Products admin API: list/search, get, update, deactivate (+ `activo` migration for products and users) | backend | delegated (writer A) | [x] `6695d1a` |
+| T2 | Brands and categories admin CRUD API | backend | delegated (writer A) | [x] `f91071f` |
+| T3 | Users and roles admin API | backend | delegated (writer A) | [x] `b3be7e2` |
+| T4 | Admin shell: Flask app, `base.html` + sidebar, login with JWT, logout, client-side guard | nubia-admin | delegated (writer B) | [x] `9c21f7a` |
+| T5 | Products screen | nubia-admin | delegated (writer C) | [ ] |
+| T6 | Brands and categories screen | nubia-admin | delegated (writer C) | [ ] |
+| T7 | Users screen | nubia-admin | delegated (writer C) | [ ] |
 
 Route evidence: T1–T3 touch 2+ non-trivial backend files (routes, models,
 migration); T4 creates several new files. Both trigger the writer rule.
@@ -85,11 +85,31 @@ Writers A and B work in different repositories, so they run in parallel.
 ## Progress
 
 - 23/09/2026: document created; T1–T4 launched.
+- 23/09/2026: T1–T4 done. Backend migration `044f786c365b` (adds `activo`)
+  applied to the local database. Admin routes split into
+  `app/api/admin/{productos,marcas,categorias,roles,usuarios}.py` on the same
+  blueprint. Duplicate brand/category names return 409. An admin cannot
+  deactivate themself nor change their own role. `/auth/me` returns no name,
+  so the shell header shows the email.
+- 23/09/2026: T5–T7 launched (writer C).
 
 ## Verification evidence
 
-(pending)
+- Writer A: `create_app()` imports cleanly after each task; `flask db upgrade`
+  applied `044f786c365b`; curl pass on :5050 for every new endpoint
+  (search/update/deactivate product and its disappearance from the public
+  catalog, 409 on referenced brand/category delete, user create/update,
+  self-deactivation 403, deactivated user login 401, no-token 401).
+- Writer B: `/login`, `/dashboard`, `/productos`, `/marcas-categorias`,
+  `/usuarios`, static assets → 200; `/` → 302; `/dashboard` carries the
+  `api-base-url` meta tag and the sidebar.
+- Orchestrator (integration check, backend on `feat/admin-catalog-api`):
+  CORS preflight from `http://localhost:5002` → 200 with
+  `Access-Control-Allow-Origin: http://localhost:5002`; admin login with
+  `{email, password}` → token; `/auth/me` → `{id, email, rol}`;
+  `GET /admin/productos` and `GET /admin/marcas` with the token → success.
+- Automated tests: none (TDD off, tests only on request).
 
 ## Next step
 
-Run T1–T4, then T5–T7 over the new endpoints.
+T5–T7: the three Sprint 1 screens over the new endpoints.
