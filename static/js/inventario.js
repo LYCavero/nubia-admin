@@ -22,6 +22,12 @@ let productoSeleccionado = null;
 let lotesProductoCache = [];
 let kardexCache = [];
 const KARDEX_POR_PAGINA = 10;
+// Numero de secuencia de la ultima peticion de cargarKardex() disparada. El
+// kardex tiene 4 filtros que pueden cambiar en sucesion rapida (tipo,
+// producto, desde, hasta); sin esto, una respuesta anterior mas lenta puede
+// llegar despues de una mas nueva y pisar el resultado del filtro actual
+// (mismo defecto que S2-T9 ya corrigio en productos.js con secuenciaProductos).
+let secuenciaKardex = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   const buscador = document.getElementById('buscador-producto');
@@ -227,12 +233,14 @@ function construirQueryKardex(pagina) {
 
 async function cargarKardex(pagina) {
   if (!productoSeleccionado) return;
+  const miSecuencia = ++secuenciaKardex;
   const tbody = document.getElementById('tabla-kardex');
   tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">Cargando…</td></tr>';
 
   try {
     const respuesta = await apiFetch(`/admin/kardex${construirQueryKardex(pagina)}`);
     const cuerpo = await respuesta.json();
+    if (miSecuencia !== secuenciaKardex) return; // un filtro mas nuevo ya disparo otra peticion
 
     if (!respuesta.ok || !cuerpo.success) {
       tbody.innerHTML = `<tr><td colspan="8" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudo cargar el kardex.')}</td></tr>`;
@@ -242,6 +250,7 @@ async function cargarKardex(pagina) {
     kardexCache = cuerpo.data;
     renderizarKardex(cuerpo.paginacion);
   } catch (error) {
+    if (miSecuencia !== secuenciaKardex) return;
     tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
 }
