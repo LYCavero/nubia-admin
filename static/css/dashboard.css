@@ -394,7 +394,7 @@ body.sidebar-collapsed .storage-card{ justify-content:center; }
   border:1px solid var(--border); background: var(--bg);
   display:flex; align-items:center; justify-content:center;
 }
-.cal-month{ font-weight:600; font-size:.9rem; min-width:110px; text-align:center; text-transform: capitalize; }
+.cal-month{ font-weight:600; font-size:.9rem; min-width:110px; text-align:center; }
 
 .cal-view-toggle{
   display:flex; background: var(--bg); border-radius: 999px; padding:3px; border:1px solid var(--border);

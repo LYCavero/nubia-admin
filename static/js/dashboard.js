@@ -96,7 +96,7 @@ function renderizarCalendarioMesActual() {
 
   const nombreMes = ahora.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
   const mesEl = document.getElementById('cal-mes-actual');
-  if (mesEl) mesEl.textContent = nombreMes;
+  if (mesEl) mesEl.textContent = nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1);
 
   const primerDiaMes = new Date(anio, mes, 1);
   const totalDias = new Date(anio, mes + 1, 0).getDate();
