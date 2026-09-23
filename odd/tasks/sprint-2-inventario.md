@@ -75,7 +75,7 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 | S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [x] fixes `1a68021`, `1f803e7`, `509ad82` |
 | S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [x] |
 | S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
-| S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [ ] |
+| S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [x] backend #2, admin #3 |
 | S2-T14 | Morning status report | — | orchestrator | [ ] |
 
 ## Acceptance criteria
@@ -152,4 +152,10 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 
 ## Next step
 
-Backend tasks, then admin screens, then E2E, Excel, PRs, report.
+PRs open (stacked on the Sprint 1 PRs, one per repo):
+https://github.com/abelmendozaanthony/Integrador-software-Sistema-ecommerce/pull/2
+(`feat/inventory-api` → `feat/admin-catalog-api`) and
+https://github.com/LYCavero/nubia-admin/pull/3 (`feat/admin-inventory` →
+`feat/admin-shell`). Merge order: Sprint 1 PRs first, then retarget these to
+`integration` / `main`. After merging the backend: `flask db upgrade` and
+`flask seed`. Remaining: S2-T12 (Excel) and the morning report.
