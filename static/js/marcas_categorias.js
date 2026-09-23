@@ -18,53 +18,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-nueva-marca').addEventListener('click', abrirModalCrearMarca);
   document.getElementById('form-marca').addEventListener('submit', guardarMarca);
+  document.getElementById('marca-modal-cancelar').addEventListener('click', () => ocultarModal('modal-marca'));
 
   document.getElementById('btn-nueva-categoria').addEventListener('click', abrirModalCrearCategoria);
   document.getElementById('form-categoria').addEventListener('submit', guardarCategoria);
+  document.getElementById('categoria-modal-cancelar').addEventListener('click', () => ocultarModal('modal-categoria'));
 });
+
+function actualizarStatsMarcasCategorias() {
+  document.getElementById('stat-total-marcas').textContent = marcasCache.length;
+  document.getElementById('stat-total-categorias').textContent = categoriasCache.length;
+}
 
 /* ===================== MARCAS ===================== */
 
 async function cargarMarcas() {
   const tbody = document.getElementById('tabla-marcas');
-  tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Cargando…</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4" class="admin-empty">Cargando…</td></tr>';
 
   try {
     const respuesta = await apiFetch('/admin/marcas');
     const cuerpo = await respuesta.json();
 
     if (!respuesta.ok || !cuerpo.success) {
-      tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-4">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar las marcas.')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar las marcas.')}</td></tr>`;
       return;
     }
 
     marcasCache = cuerpo.data;
     renderizarTablaMarcas();
   } catch (error) {
-    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-danger py-4">No pudimos conectar con el servidor.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
 }
 
 function renderizarTablaMarcas() {
   const tbody = document.getElementById('tabla-marcas');
+  actualizarStatsMarcasCategorias();
+  document.getElementById('contador-marcas').textContent =
+    marcasCache.length + (marcasCache.length === 1 ? ' resultado' : ' resultados');
 
   if (marcasCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No hay marcas registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay marcas registradas.</td></tr>';
     return;
   }
 
   tbody.innerHTML = marcasCache.map((marca) => `
     <tr>
-      <td class="fw-semibold">${escaparHtml(marca.nombre)}</td>
+      <td class="admin-cell-title">${escaparHtml(marca.nombre)}</td>
       <td>${escaparHtml(marca.pais_origen || '—')}</td>
       <td>${escaparHtml(marca.total_productos)}</td>
-      <td class="text-end">
-        <div class="btn-group btn-group-sm">
-          <button type="button" class="btn btn-outline-secondary" title="Editar" data-accion="editar" data-id="${marca.id_marca}">
-            <i class="bi bi-pencil"></i>
+      <td>
+        <div class="admin-actions-cell">
+          <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${marca.id_marca}">
+            <i class="ti ti-edit"></i>
           </button>
-          <button type="button" class="btn btn-outline-danger" title="Eliminar" data-accion="eliminar" data-id="${marca.id_marca}">
-            <i class="bi bi-trash"></i>
+          <button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Eliminar" data-accion="eliminar" data-id="${marca.id_marca}">
+            <i class="ti ti-trash"></i>
           </button>
         </div>
       </td>
@@ -84,7 +94,7 @@ function abrirModalCrearMarca() {
   document.getElementById('modal-marca-titulo').textContent = 'Nueva marca';
   document.getElementById('form-marca').reset();
   ocultarErrorFormulario('marca-form-error');
-  new bootstrap.Modal(document.getElementById('modal-marca')).show();
+  mostrarModal('modal-marca');
 }
 
 function abrirModalEditarMarca(idMarca) {
@@ -96,7 +106,7 @@ function abrirModalEditarMarca(idMarca) {
   document.getElementById('marca-nombre').value = marca.nombre;
   document.getElementById('marca-pais-origen').value = marca.pais_origen || '';
   ocultarErrorFormulario('marca-form-error');
-  new bootstrap.Modal(document.getElementById('modal-marca')).show();
+  mostrarModal('modal-marca');
 }
 
 async function guardarMarca(evento) {
@@ -121,7 +131,7 @@ async function guardarMarca(evento) {
       return;
     }
 
-    bootstrap.Modal.getInstance(document.getElementById('modal-marca')).hide();
+    ocultarModal('modal-marca');
     mostrarToast(esEdicion ? 'Marca actualizada.' : 'Marca creada.');
     cargarMarcas();
   } catch (error) {
@@ -151,44 +161,47 @@ async function eliminarMarca(idMarca) {
 
 async function cargarCategorias() {
   const tbody = document.getElementById('tabla-categorias');
-  tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Cargando…</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4" class="admin-empty">Cargando…</td></tr>';
 
   try {
     const respuesta = await apiFetch('/admin/categorias');
     const cuerpo = await respuesta.json();
 
     if (!respuesta.ok || !cuerpo.success) {
-      tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-4">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar las categorías.')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar las categorías.')}</td></tr>`;
       return;
     }
 
     categoriasCache = cuerpo.data;
     renderizarTablaCategorias();
   } catch (error) {
-    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-danger py-4">No pudimos conectar con el servidor.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
 }
 
 function renderizarTablaCategorias() {
   const tbody = document.getElementById('tabla-categorias');
+  actualizarStatsMarcasCategorias();
+  document.getElementById('contador-categorias').textContent =
+    categoriasCache.length + (categoriasCache.length === 1 ? ' resultado' : ' resultados');
 
   if (categoriasCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">No hay categorías registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay categorías registradas.</td></tr>';
     return;
   }
 
   tbody.innerHTML = categoriasCache.map((categoria) => `
     <tr>
-      <td class="fw-semibold">${escaparHtml(categoria.nombre)}</td>
+      <td class="admin-cell-title">${escaparHtml(categoria.nombre)}</td>
       <td>${escaparHtml(categoria.descripcion || '—')}</td>
       <td>${escaparHtml(categoria.total_productos)}</td>
-      <td class="text-end">
-        <div class="btn-group btn-group-sm">
-          <button type="button" class="btn btn-outline-secondary" title="Editar" data-accion="editar" data-id="${categoria.id_categoria}">
-            <i class="bi bi-pencil"></i>
+      <td>
+        <div class="admin-actions-cell">
+          <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${categoria.id_categoria}">
+            <i class="ti ti-edit"></i>
           </button>
-          <button type="button" class="btn btn-outline-danger" title="Eliminar" data-accion="eliminar" data-id="${categoria.id_categoria}">
-            <i class="bi bi-trash"></i>
+          <button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Eliminar" data-accion="eliminar" data-id="${categoria.id_categoria}">
+            <i class="ti ti-trash"></i>
           </button>
         </div>
       </td>
@@ -208,7 +221,7 @@ function abrirModalCrearCategoria() {
   document.getElementById('modal-categoria-titulo').textContent = 'Nueva categoría';
   document.getElementById('form-categoria').reset();
   ocultarErrorFormulario('categoria-form-error');
-  new bootstrap.Modal(document.getElementById('modal-categoria')).show();
+  mostrarModal('modal-categoria');
 }
 
 function abrirModalEditarCategoria(idCategoria) {
@@ -220,7 +233,7 @@ function abrirModalEditarCategoria(idCategoria) {
   document.getElementById('categoria-nombre').value = categoria.nombre;
   document.getElementById('categoria-descripcion').value = categoria.descripcion || '';
   ocultarErrorFormulario('categoria-form-error');
-  new bootstrap.Modal(document.getElementById('modal-categoria')).show();
+  mostrarModal('modal-categoria');
 }
 
 async function guardarCategoria(evento) {
@@ -245,7 +258,7 @@ async function guardarCategoria(evento) {
       return;
     }
 
-    bootstrap.Modal.getInstance(document.getElementById('modal-categoria')).hide();
+    ocultarModal('modal-categoria');
     mostrarToast(esEdicion ? 'Categoría actualizada.' : 'Categoría creada.');
     cargarCategorias();
   } catch (error) {

@@ -122,7 +122,12 @@ a{ text-decoration: none; }
 }
 .nav-label:first-child{ margin-top:4px; }
 
-.nav-link{
+/* Escopado a `.sidebar-nav .nav-link` (no `.nav-link` a secas): Bootstrap
+   usa la misma clase `.nav-link` para sus pestañas (`.nav-tabs`), como las
+   de marcas_categorias.html. Sin este scope, este estilo del sidebar se
+   filtraba a esas pestañas y las volvía ilegibles (texto casi blanco sobre
+   fondo blanco). Detectado y corregido el 23/09/2026 (T8-T9). */
+.sidebar-nav .nav-link{
   display:flex;
   align-items:center;
   gap:12px;
@@ -134,16 +139,16 @@ a{ text-decoration: none; }
   margin-bottom:2px;
   transition: background .15s, color .15s, transform .15s;
 }
-.nav-link i{ font-size:1.02rem; width:20px; text-align:center; flex-shrink:0; }
-.nav-link.sub{ padding-left: 26px; font-size:.85rem; color: rgba(255,255,255,.68); }
-.nav-link .chev{ margin-left:auto; font-size:.75rem; width:auto; }
+.sidebar-nav .nav-link i{ font-size:1.02rem; width:20px; text-align:center; flex-shrink:0; }
+.sidebar-nav .nav-link.sub{ padding-left: 26px; font-size:.85rem; color: rgba(255,255,255,.68); }
+.sidebar-nav .nav-link .chev{ margin-left:auto; font-size:.75rem; width:auto; }
 
-.nav-link:hover{
+.sidebar-nav .nav-link:hover{
   background: rgba(255,255,255,.08);
   color:#fff;
 }
 
-.nav-link.active{
+.sidebar-nav .nav-link.active{
   background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
   color:#fff;
   box-shadow: 0 6px 18px rgba(230,0,122,.4);
