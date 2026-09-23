@@ -62,6 +62,10 @@
           class="nav-link {{ 'active' if request.endpoint == 'marcas_categorias' else '' }}">
           <i class="bi bi-tags-fill"></i><span>Marcas y categorías</span>
         </a>
+        <a href="{{ url_for('inventario') }}" data-modulo="inventario"
+          class="nav-link {{ 'active' if request.endpoint == 'inventario' else '' }}">
+          <i class="bi bi-box2-fill"></i><span>Inventario</span>
+        </a>
 
         <p class="nav-label">Cuenta</p>
         <a href="{{ url_for('usuarios') }}" data-modulo="usuarios"

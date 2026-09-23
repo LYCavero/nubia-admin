@@ -141,6 +141,24 @@ también obtienen datos reales); agrega la tarjeta "Lotes por vencer (30
 días)", y esa tarjeta y la de "Productos con bajo stock" enlazan a
 `/alertas` (`.stat-card-link` en `static/css/dashboard.css`).
 
+## Pantalla de inventario (S2-T7)
+
+`/inventario` (HU05 salidas, HU06 lotes, HU08 ajustes) empieza con un
+buscador de producto (`static/js/inventario.js`) que filtra en memoria la
+lista de productos activos ya cargada (`GET /admin/productos?activo=true`,
+una sola vez); no golpea la API en cada tecla. Al elegir un producto (clic
+en el desplegable o `?producto=<id>` en la URL, usado por `/alertas`) se
+pintan: sus datos y 3 botones de acción (ingreso de lote, salida, ajuste,
+cada uno en su propio modal `admin-overlay`), tarjetas de stock
+actual/lotes activos/movimientos hoy, la tabla de lotes (badge de días
+para vencer, mismo criterio que HU07: rojo si venció, naranja si ≤30 días)
+y el kardex paginado con filtros de producto/tipo/fechas. El selector de
+producto y el bloque de acciones no encajan en ningún componente
+reutilizable de `admin.css`, así que viven en `static/css/inventario.css`
+propio de esta pantalla; la paginación (`.admin-pagination`) sí se agregó a
+`admin.css` porque es un componente genérico de lista, reutilizable por
+cualquier pantalla futura con resultados paginados.
+
 ## Convenciones de diseño
 
 Decisión tomada el 23/09/2026 (T8–T9 de `odd/tasks/sprint-1-admin.md`): las
