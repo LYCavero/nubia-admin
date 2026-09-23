@@ -496,6 +496,30 @@ body {
   height: 18px;
 }
 
+/* Elementos del diseño original sin backend detrás todavía: visibles, pero
+   deshabilitados de verdad (nunca solo visuales). Ver CLAUDE.md, sección
+   "Convenciones de diseño". */
+.boton-red:disabled,
+.casilla-recordar:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.boton-red:disabled:hover {
+  transform: none;
+  border-color: var(--borde-suave);
+}
+
+.opcion-recordar:has(.casilla-recordar:disabled) {
+  cursor: not-allowed;
+}
+
+a[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* ============ Responsivo ============ */
 
 @media (max-width: 960px) {

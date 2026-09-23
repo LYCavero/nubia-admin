@@ -76,7 +76,11 @@
           </div>
 
           <div class="grupo-campo">
-            <label class="etiqueta-campo" for="password">Contraseña</label>
+            <div class="fila-etiqueta-enlace">
+              <label class="etiqueta-campo" for="password">Contraseña</label>
+              <a class="enlace-olvido" href="#" aria-disabled="true" tabindex="-1"
+                title="Próximamente" onclick="return false;">¿Olvidaste tu contraseña?</a>
+            </div>
             <div class="envoltorio-contrasena">
               <input class="entrada-campo" type="password" id="password" name="password" placeholder="••••••••••••"
                 autocomplete="current-password" required>
@@ -90,6 +94,13 @@
             </div>
           </div>
 
+          <div class="fila-opciones">
+            <label class="opcion-recordar">
+              <input class="casilla-recordar" type="checkbox" name="recordar" disabled title="Próximamente">
+              <span>Recordar mis datos</span>
+            </label>
+          </div>
+
           <button class="boton-ingresar" type="submit" id="btn-ingresar">
             <span>Ingresar al panel</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -98,6 +109,30 @@
             </svg>
           </button>
         </form>
+
+        <p class="texto-nueva-cuenta">¿Eres nueva en la plataforma? <a class="enlace-solicitar" href="#"
+            aria-disabled="true" tabindex="-1" title="Próximamente" onclick="return false;">Solicita tu acceso</a></p>
+
+        <div class="divisor">
+          <span class="linea-divisor"></span>
+          <span class="texto-divisor">o continúa con</span>
+          <span class="linea-divisor"></span>
+        </div>
+
+        <div class="redes-sociales">
+          <button class="boton-red boton-facebook" type="button" disabled title="Próximamente"
+            aria-label="Continuar con Facebook (próximamente)">f</button>
+          <button class="boton-red boton-google" type="button" disabled title="Próximamente"
+            aria-label="Continuar con Google (próximamente)">G</button>
+          <button class="boton-red boton-instagram" type="button" disabled title="Próximamente"
+            aria-label="Continuar con Instagram (próximamente)">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
 
       </div>
     </section>
