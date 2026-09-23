@@ -70,6 +70,13 @@ appointments, the public storefront.
 | T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [x] `ba1c4e6`, `fc04bc7` |
 | T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [x] `90fae59`, `a6db74b`, `5fe9741`, `5dbf8dc` |
 
+| T10 | `/auth/me` returns `nombre` and `apellido` so the shell can greet the user by name | backend | delegated (writer E) | [ ] |
+| T11 | Port Abel's `legacy/templates/dashboard.html` to `/dashboard` with real data where an endpoint exists (users, clients, products, low stock) and an explicit "not available yet" state where it does not (appointments, revenue) | nubia-admin | delegated (writer E) | [ ] |
+| T12 | Remove the global search box from the header (each screen has its own search) | nubia-admin | delegated (writer E) | [ ] |
+
+T10–T12 reason (user, 23/09/2026): the dashboard was left as a placeholder
+although Abel designed one; the header search has no function in the admin.
+
 T8–T9 reason (user, 23/09/2026): T5–T7 used generic Bootstrap; the team wants
 every admin screen to follow the design Abel built in `legacy/`
 (`clientes.html` + `cliente.css`: stat cards, toolbar, custom modal, toasts,
