@@ -70,9 +70,9 @@ appointments, the public storefront.
 | T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [x] `ba1c4e6`, `fc04bc7` |
 | T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [x] `90fae59`, `a6db74b`, `5fe9741`, `5dbf8dc` |
 
-| T10 | `/auth/me` returns `nombre` and `apellido` so the shell can greet the user by name | backend | delegated (writer E) | [ ] |
-| T11 | Port Abel's `legacy/templates/dashboard.html` to `/dashboard` with real data where an endpoint exists (users, clients, products, low stock) and an explicit "not available yet" state where it does not (appointments, revenue) | nubia-admin | delegated (writer E) | [ ] |
-| T12 | Remove the global search box from the header (each screen has its own search) | nubia-admin | delegated (writer E) | [ ] |
+| T10 | `/auth/me` returns `nombre` and `apellido` so the shell can greet the user by name | backend | delegated (writer E) | [x] `1413a56` |
+| T11 | Port Abel's `legacy/templates/dashboard.html` to `/dashboard` with real data where an endpoint exists (users, clients, products, low stock) and an explicit "not available yet" state where it does not (appointments, revenue) | nubia-admin | delegated (writer E) | [x] `7fb6088` (+ fix inline) |
+| T12 | Remove the global search box from the header (each screen has its own search) | nubia-admin | delegated (writer E) | [x] `32260e9` |
 
 T10–T12 reason (user, 23/09/2026): the dashboard was left as a placeholder
 although Abel designed one; the header search has no function in the admin.
@@ -119,6 +119,13 @@ Writers A and B work in different repositories, so they run in parallel.
   `.sidebar-nav .nav-link`). Login shows Abel's non-functional elements as
   disabled.
 
+- 23/09/2026: T10–T12 done. Dashboard shows live users, clients, admins,
+  total/active/low-stock products; appointments and revenue show "—" with
+  "Disponible en Sprint 4/5" (Abel's hardcoded figures dropped). Header shows
+  the user's name. Inline fix: month label capitalization and shorter notes.
+  Servers for verification now run on 5150/5012 so the user's 5050/5002 are
+  never touched.
+
 ## Verification evidence
 
 - Writer A: `create_app()` imports cleanly after each task; `flask db upgrade`
@@ -147,6 +154,12 @@ Writers A and B work in different repositories, so they run in parallel.
   screenshots of login, the three screens and an open modal.
 - Orchestrator: reviewed the products screen and modal screenshots against
   the legacy design; `node --check static/js/usuarios.js` OK.
+- Writer E: `/auth/me` on :5150 returns nombre/apellido; `/dashboard` on
+  :5012 → 200 without the header search; Playwright screenshots of
+  `/dashboard` and `/productos` with zero console errors; user's :5050/:5002
+  still listening afterwards.
+- Orchestrator: reviewed the dashboard screenshot; `node --check
+  static/js/dashboard.js` OK after the inline fix.
 - Automated tests: none (TDD off, tests only on request).
 
 ## Next step
