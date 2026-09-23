@@ -74,9 +74,9 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 | S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [x] `efef81b` |
 | S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [x] fixes `1a68021`, `1f803e7`, `509ad82` |
 | S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [x] |
-| S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
+| S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [x] |
 | S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [x] backend #2, admin #3 |
-| S2-T14 | Morning status report | — | orchestrator | [ ] |
+| S2-T14 | Morning status report | — | orchestrator | [x] |
 
 ## Acceptance criteria
 
@@ -121,6 +121,10 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   the kardex list ignores stale responses (the "Cargando…" seen earlier was a
   stale filter response). Test products `S2E2E-*` (ids 9–15) left inactive
   with "(eliminar)". S2-T12 (Excel) and S2-T13 (PRs) launched.
+- 23/09/2026: S2-T12 done. Excel: HU05–HU08 cards (rows 52–75), HU01/HU02
+  cards and criteria updated for the five roles, Product Backlog Sprint 2
+  items Hecho, Sprint Backlog T12–T18 Hecho plus T19–T23 for the added work.
+  S2-T14: morning report delivered in the conversation. Sprint 2 complete.
 
 ## Verification evidence
 
@@ -158,4 +162,4 @@ https://github.com/abelmendozaanthony/Integrador-software-Sistema-ecommerce/pull
 https://github.com/LYCavero/nubia-admin/pull/3 (`feat/admin-inventory` →
 `feat/admin-shell`). Merge order: Sprint 1 PRs first, then retarget these to
 `integration` / `main`. After merging the backend: `flask db upgrade` and
-`flask seed`. Remaining: S2-T12 (Excel) and the morning report.
+`flask seed`. Sprint 2 complete; next feature: Sprint 3 (storefront, owned by Abel) or Sprint 4 (appointments).
