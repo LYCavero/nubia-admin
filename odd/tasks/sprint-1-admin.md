@@ -67,6 +67,13 @@ appointments, the public storefront.
 | T5 | Products screen | nubia-admin | delegated (writer C) | [x] `e23a74c` |
 | T6 | Brands and categories screen | nubia-admin | delegated (writer C) | [x] `ec7b839` |
 | T7 | Users screen | nubia-admin | delegated (writer C) | [x] `655a8c8` |
+| T8 | Design conventions in `CLAUDE.md`, derived from `legacy/` (Abel's admin design), plus one shared stylesheet with its components | nubia-admin | delegated (writer D) | [ ] |
+| T9 | Restyle login, products, brands/categories and users screens to those conventions (markup and CSS only; JS behaviour unchanged) | nubia-admin | delegated (writer D) | [ ] |
+
+T8–T9 reason (user, 23/09/2026): T5–T7 used generic Bootstrap; the team wants
+every admin screen to follow the design Abel built in `legacy/`
+(`clientes.html` + `cliente.css`: stat cards, toolbar, custom modal, toasts,
+Tabler icons), including future screens he never designed.
 
 Route evidence: T1–T3 touch 2+ non-trivial backend files (routes, models,
 migration); T4 creates several new files. Both trigger the writer rule.
@@ -123,6 +130,6 @@ Writers A and B work in different repositories, so they run in parallel.
 
 ## Next step
 
-Sprint 1 complete in code. Pending decisions for the user: push both branches
+T8–T9 (design alignment). Then pending decisions for the user: push both branches
 and open PRs (backend `feat/admin-catalog-api` → `integration`, admin
 `feat/admin-shell` → `main`), then Sprint 2 (inventory, lots, alerts).
