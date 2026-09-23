@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-nuevo-usuario').addEventListener('click', abrirModalCrearUsuario);
   document.getElementById('form-usuario').addEventListener('submit', guardarUsuario);
+  document.getElementById('usuario-modal-cancelar').addEventListener('click', () => ocultarModal('modal-usuario'));
 
   document.getElementById('filtro-busqueda').addEventListener('input', debounce(cargarUsuarios, 350));
   document.getElementById('filtro-rol').addEventListener('change', cargarUsuarios);
@@ -51,49 +52,60 @@ function construirQueryUsuarios() {
 
 async function cargarUsuarios() {
   const tbody = document.getElementById('tabla-usuarios');
-  tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">Cargando…</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="5" class="admin-empty">Cargando…</td></tr>';
 
   try {
     const respuesta = await apiFetch(`/admin/usuarios${construirQueryUsuarios()}`);
     const cuerpo = await respuesta.json();
 
     if (!respuesta.ok || !cuerpo.success) {
-      tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar los usuarios.')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar los usuarios.')}</td></tr>`;
       return;
     }
 
     usuariosCache = cuerpo.data;
     renderizarTablaUsuarios();
   } catch (error) {
-    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-danger py-4">No pudimos conectar con el servidor.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
+}
+
+/** Actualiza las tarjetas de resumen a partir de la lista actualmente cargada (ya filtrada por el servidor). */
+function actualizarStatsUsuarios() {
+  document.getElementById('stat-total').textContent = usuariosCache.length;
+  document.getElementById('stat-activos').textContent = usuariosCache.filter((u) => u.activo).length;
+  document.getElementById('stat-administradores').textContent =
+    usuariosCache.filter((u) => u.rol === 'Administrador').length;
+  document.getElementById('contador-usuarios').textContent =
+    usuariosCache.length + (usuariosCache.length === 1 ? ' resultado' : ' resultados');
 }
 
 function renderizarTablaUsuarios() {
   const tbody = document.getElementById('tabla-usuarios');
+  actualizarStatsUsuarios();
 
   if (usuariosCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">No se encontraron usuarios.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="admin-empty"><i class="ti ti-mood-empty"></i>No se encontraron usuarios.</td></tr>';
     return;
   }
 
   tbody.innerHTML = usuariosCache.map((usuario) => `
     <tr>
       <td>
-        <div class="fw-semibold">${escaparHtml(usuario.nombre)} ${escaparHtml(usuario.apellido)}</div>
-        <div class="small text-muted">${escaparHtml(usuario.email)}</div>
+        <div class="admin-cell-title">${escaparHtml(usuario.nombre)} ${escaparHtml(usuario.apellido)}</div>
+        <div class="admin-cell-sub">${escaparHtml(usuario.email)}</div>
       </td>
       <td>${escaparHtml(usuario.telefono || '—')}</td>
       <td>${escaparHtml(usuario.rol || '—')}</td>
       <td>${badgeEstado(usuario.activo)}</td>
-      <td class="text-end">
-        <div class="btn-group btn-group-sm">
-          <button type="button" class="btn btn-outline-secondary" title="Editar" data-accion="editar" data-id="${usuario.id_usuario}">
-            <i class="bi bi-pencil"></i>
+      <td>
+        <div class="admin-actions-cell">
+          <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${usuario.id_usuario}">
+            <i class="ti ti-edit"></i>
           </button>
           ${usuario.activo
-            ? `<button type="button" class="btn btn-outline-danger" title="Desactivar" data-accion="desactivar" data-id="${usuario.id_usuario}"><i class="bi bi-slash-circle"></i></button>`
-            : `<button type="button" class="btn btn-outline-success" title="Reactivar" data-accion="reactivar" data-id="${usuario.id_usuario}"><i class="bi bi-arrow-counterclockwise"></i></button>`}
+            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${usuario.id_usuario}"><i class="ti ti-ban"></i></button>`
+            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${usuario.id_usuario}"><i class="ti ti-rotate-clockwise"></i></button>`}
         </div>
       </td>
     </tr>
@@ -118,7 +130,7 @@ function abrirModalCrearUsuario() {
   document.getElementById('usuario-password').required = true;
   document.getElementById('usuario-password-ayuda').textContent = 'Mínimo 8 caracteres.';
   ocultarErrorFormulario('usuario-form-error');
-  new bootstrap.Modal(document.getElementById('modal-usuario')).show();
+  mostrarModal('modal-usuario');
 }
 
 function abrirModalEditarUsuario(idUsuario) {
@@ -138,7 +150,7 @@ function abrirModalEditarUsuario(idUsuario) {
   document.getElementById('usuario-password-ayuda').textContent =
     'Déjala en blanco para mantener la contraseña actual. Si la completas, mínimo 8 caracteres.';
   ocultarErrorFormulario('usuario-form-error');
-  new bootstrap.Modal(document.getElementById('modal-usuario')).show();
+  mostrarModal('modal-usuario');
 }
 
 async function guardarUsuario(evento) {
@@ -172,7 +184,7 @@ async function guardarUsuario(evento) {
       return;
     }
 
-    bootstrap.Modal.getInstance(document.getElementById('modal-usuario')).hide();
+    ocultarModal('modal-usuario');
     mostrarToast(esEdicion ? 'Usuario actualizado.' : 'Usuario creado.');
     cargarUsuarios();
   } catch (error) {

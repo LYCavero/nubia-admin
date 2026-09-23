@@ -3,111 +3,126 @@
 {% block titulo %}Usuarios{% endblock %}
 
 {% block contenido %}
-<section class="panel">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <div>
-      <h4 class="mb-1"><i class="bi bi-person-badge-fill text-magenta"></i> Usuarios</h4>
-      <p class="text-muted mb-0 small">Gestiona las cuentas del panel: crea, edita, desactiva y reactiva usuarios.</p>
-    </div>
-    <button type="button" class="btn btn-primary" id="btn-nuevo-usuario">
-      <i class="bi bi-plus-lg"></i> Nuevo usuario
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-user-cog"></i> Usuarios</h1>
+    <p>Gestiona las cuentas del panel: crea, edita, desactiva y reactiva usuarios.</p>
+  </div>
+  <div class="admin-page-actions">
+    <button type="button" class="admin-btn-new" id="btn-nuevo-usuario">
+      <i class="ti ti-plus"></i> Nuevo usuario
     </button>
   </div>
+</div>
 
-  <div class="row g-2 mb-3">
-    <div class="col-12 col-md-5">
-      <div class="input-group">
-        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-        <input type="text" class="form-control" id="filtro-busqueda" placeholder="Buscar por nombre, apellido o email…">
-      </div>
-    </div>
-    <div class="col-6 col-md-4">
-      <select class="form-select" id="filtro-rol">
-        <option value="">Todos los roles</option>
-      </select>
-    </div>
-    <div class="col-6 col-md-3">
-      <select class="form-select" id="filtro-estado">
-        <option value="">Todos los estados</option>
-        <option value="true">Activo</option>
-        <option value="false">Inactivo</option>
-      </select>
-    </div>
+<div class="admin-toolbar">
+  <div class="admin-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="filtro-busqueda" placeholder="Buscar por nombre, apellido o email…">
   </div>
+  <div class="admin-filters">
+    <select id="filtro-rol">
+      <option value="">Todos los roles</option>
+    </select>
+    <select id="filtro-estado">
+      <option value="">Todos los estados</option>
+      <option value="true">Activo</option>
+      <option value="false">Inactivo</option>
+    </select>
+  </div>
+</div>
 
+<div class="admin-stats admin-stats-3">
+  <div class="admin-stat-card admin-stat-pink">
+    <div class="ic"><i class="ti ti-users"></i></div>
+    <p class="num" id="stat-total">0</p>
+    <p class="lbl">Usuarios totales</p>
+  </div>
+  <div class="admin-stat-card admin-stat-green">
+    <div class="ic"><i class="ti ti-circle-check"></i></div>
+    <p class="num" id="stat-activos">0</p>
+    <p class="lbl">Activos</p>
+  </div>
+  <div class="admin-stat-card admin-stat-purple">
+    <div class="ic"><i class="ti ti-shield-check"></i></div>
+    <p class="num" id="stat-administradores">0</p>
+    <p class="lbl">Administradores</p>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Listado de usuarios</h2>
+    <span id="contador-usuarios">0 resultados</span>
+  </div>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table>
       <thead>
         <tr>
           <th>Usuario</th>
           <th>Teléfono</th>
           <th>Rol</th>
           <th>Estado</th>
-          <th class="text-end">Acciones</th>
+          <th style="text-align:right;">Acciones</th>
         </tr>
       </thead>
       <tbody id="tabla-usuarios">
-        <tr>
-          <td colspan="5" class="text-center text-muted py-4">Cargando…</td>
-        </tr>
+        <tr><td colspan="5" class="admin-empty">Cargando…</td></tr>
       </tbody>
     </table>
   </div>
-</section>
+</div>
 
-<!-- Modal crear/editar usuario -->
-<div class="modal fade" id="modal-usuario" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <form id="form-usuario">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modal-usuario-titulo">Nuevo usuario</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+<!-- MODAL CREAR / EDITAR USUARIO -->
+<div class="admin-overlay" id="modal-usuario">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+    <h3 id="modal-usuario-titulo">Nuevo usuario</h3>
+    <p class="admin-desc">Completa los datos de la cuenta y guarda los cambios.</p>
+
+    <form id="form-usuario">
+      <div class="admin-form-error d-none" id="usuario-form-error"></div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="usuario-nombre">Nombre</label>
+          <input type="text" id="usuario-nombre" required>
         </div>
-        <div class="modal-body">
-          <div class="alert alert-danger d-none" id="usuario-form-error"></div>
-
-          <div class="row g-2">
-            <div class="col-6 mb-3">
-              <label class="form-label" for="usuario-nombre">Nombre</label>
-              <input type="text" class="form-control" id="usuario-nombre" required>
-            </div>
-            <div class="col-6 mb-3">
-              <label class="form-label" for="usuario-apellido">Apellido</label>
-              <input type="text" class="form-control" id="usuario-apellido" required>
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label" for="usuario-email">Email</label>
-            <input type="email" class="form-control" id="usuario-email" required>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-6 mb-3">
-              <label class="form-label" for="usuario-telefono">Teléfono</label>
-              <input type="text" class="form-control" id="usuario-telefono">
-            </div>
-            <div class="col-6 mb-3">
-              <label class="form-label" for="usuario-rol">Rol</label>
-              <select class="form-select" id="usuario-rol" required>
-                <option value="">Selecciona un rol</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="mb-0">
-            <label class="form-label" for="usuario-password" id="usuario-password-label">Contraseña</label>
-            <input type="password" class="form-control" id="usuario-password" minlength="8" autocomplete="new-password">
-            <div class="form-text" id="usuario-password-ayuda">Mínimo 8 caracteres.</div>
-          </div>
+        <div class="admin-field">
+          <label for="usuario-apellido">Apellido</label>
+          <input type="text" id="usuario-apellido" required>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+
+      <div class="admin-field">
+        <label for="usuario-email">Email</label>
+        <input type="email" id="usuario-email" required>
+      </div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="usuario-telefono">Teléfono</label>
+          <input type="text" id="usuario-telefono">
         </div>
-      </form>
-    </div>
+        <div class="admin-field">
+          <label for="usuario-rol">Rol</label>
+          <select id="usuario-rol" required>
+            <option value="">Selecciona un rol</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="usuario-password" id="usuario-password-label">Contraseña</label>
+        <input type="password" id="usuario-password" minlength="8" autocomplete="new-password">
+        <p class="admin-field-help" id="usuario-password-ayuda">Mínimo 8 caracteres.</p>
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="usuario-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}
