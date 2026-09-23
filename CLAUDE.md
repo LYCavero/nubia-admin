@@ -159,6 +159,17 @@ propio de esta pantalla; la paginación (`.admin-pagination`) sí se agregó a
 `admin.css` porque es un componente genérico de lista, reutilizable por
 cualquier pantalla futura con resultados paginados.
 
+## Pantalla de alertas (S2-T8)
+
+`/alertas` (HU07) es una sola llamada, `GET /admin/alertas?dias=N`
+(`static/js/alertas.js`, 30 por defecto, rango 1-365), con dos tablas:
+"Stock bajo el mínimo" y "Lotes por vencer" (el backend ya los ordena por
+fecha de vencimiento ascendente, así que los vencidos —badge rojo— quedan
+primero de forma natural; los que vencen en 30 días o menos usan el badge
+naranja, igual que en `/inventario`). Cada fila enlaza a
+`/inventario?producto=<id>`, que preselecciona ese producto. Las tarjetas
+de stock bajo/lotes por vencer del dashboard (S2-T6) también enlazan acá.
+
 ## Convenciones de diseño
 
 Decisión tomada el 23/09/2026 (T8–T9 de `odd/tasks/sprint-1-admin.md`): las
