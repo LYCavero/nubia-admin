@@ -152,7 +152,11 @@ pintan: sus datos y 3 botones de acción (ingreso de lote, salida, ajuste,
 cada uno en su propio modal `admin-overlay`), tarjetas de stock
 actual/lotes activos/movimientos hoy, la tabla de lotes (badge de días
 para vencer, mismo criterio que HU07: rojo si venció, naranja si ≤30 días)
-y el kardex paginado con filtros de producto/tipo/fechas. El selector de
+y el kardex paginado con filtros de producto/tipo/fechas (los `<input
+type="date">` de esos filtros usan `.admin-input-date`, agregada a
+`admin.css` en el pase de E2E de S2-T10 porque `.admin-filters select` no
+alcanzaba a los inputs de fecha y quedaban con el estilo nativo del
+navegador). El selector de
 producto y el bloque de acciones no encajan en ningún componente
 reutilizable de `admin.css`, así que viven en `static/css/inventario.css`
 propio de esta pantalla; la paginación (`.admin-pagination`) sí se agregó a
