@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-nuevo-producto').addEventListener('click', abrirModalCrearProducto);
   document.getElementById('form-producto').addEventListener('submit', guardarProducto);
+  document.getElementById('producto-modal-cancelar').addEventListener('click', () => ocultarModal('modal-producto'));
 
   document.getElementById('filtro-busqueda').addEventListener('input', debounce(cargarProductos, 350));
   document.getElementById('filtro-categoria').addEventListener('change', cargarProductos);
@@ -66,55 +67,73 @@ function construirQueryProductos() {
 
 async function cargarProductos() {
   const tbody = document.getElementById('tabla-productos');
-  tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Cargando…</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="7" class="admin-empty">Cargando…</td></tr>';
 
   try {
     const respuesta = await apiFetch(`/admin/productos${construirQueryProductos()}`);
     const cuerpo = await respuesta.json();
 
     if (!respuesta.ok || !cuerpo.success) {
-      tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar los productos.')}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar los productos.')}</td></tr>`;
       return;
     }
 
     productosCache = cuerpo.data;
     renderizarTablaProductos();
   } catch (error) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">No pudimos conectar con el servidor.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
+}
+
+/** Actualiza las tarjetas de resumen a partir de la lista actualmente cargada (ya filtrada por el servidor). */
+function actualizarStatsProductos() {
+  document.getElementById('stat-total').textContent = productosCache.length;
+  document.getElementById('stat-activos').textContent = productosCache.filter((p) => p.activo).length;
+  document.getElementById('stat-inactivos').textContent = productosCache.filter((p) => !p.activo).length;
+  document.getElementById('stat-bajo-stock').textContent =
+    productosCache.filter((p) => Number(p.stock_actual) <= Number(p.stock_minimo)).length;
+  document.getElementById('contador-productos').textContent =
+    productosCache.length + (productosCache.length === 1 ? ' resultado' : ' resultados');
 }
 
 function renderizarTablaProductos() {
   const tbody = document.getElementById('tabla-productos');
+  actualizarStatsProductos();
 
   if (productosCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No se encontraron productos.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="admin-empty"><i class="ti ti-mood-empty"></i>No se encontraron productos.</td></tr>';
     return;
   }
 
-  tbody.innerHTML = productosCache.map((producto) => `
+  tbody.innerHTML = productosCache.map((producto) => {
+    const bajoStock = Number(producto.stock_actual) <= Number(producto.stock_minimo);
+    return `
     <tr>
       <td>
-        <div class="fw-semibold">${escaparHtml(producto.nombre)}</div>
-        <div class="small text-muted">${escaparHtml(producto.sku)}</div>
+        <div class="admin-cell-title">${escaparHtml(producto.nombre)}</div>
+        <div class="admin-cell-sub">${escaparHtml(producto.sku)}</div>
       </td>
       <td>${escaparHtml(producto.categoria || '—')}</td>
       <td>${escaparHtml(producto.marca || '—')}</td>
       <td>S/ ${Number(producto.precio_venta).toFixed(2)}</td>
-      <td>${escaparHtml(producto.stock_actual)} / ${escaparHtml(producto.stock_minimo)}</td>
+      <td>
+        ${escaparHtml(producto.stock_actual)} / ${escaparHtml(producto.stock_minimo)}
+        ${bajoStock ? '<span class="admin-badge admin-badge-warning"><i class="ti ti-alert-triangle"></i>Bajo</span>' : ''}
+      </td>
       <td>${badgeEstado(producto.activo)}</td>
-      <td class="text-end">
-        <div class="btn-group btn-group-sm">
-          <button type="button" class="btn btn-outline-secondary" title="Editar" data-accion="editar" data-id="${producto.id_producto}">
-            <i class="bi bi-pencil"></i>
+      <td>
+        <div class="admin-actions-cell">
+          <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${producto.id_producto}">
+            <i class="ti ti-edit"></i>
           </button>
           ${producto.activo
-            ? `<button type="button" class="btn btn-outline-danger" title="Desactivar" data-accion="desactivar" data-id="${producto.id_producto}"><i class="bi bi-slash-circle"></i></button>`
-            : `<button type="button" class="btn btn-outline-success" title="Reactivar" data-accion="reactivar" data-id="${producto.id_producto}"><i class="bi bi-arrow-counterclockwise"></i></button>`}
+            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${producto.id_producto}"><i class="ti ti-ban"></i></button>`
+            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${producto.id_producto}"><i class="ti ti-rotate-clockwise"></i></button>`}
         </div>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 
   tbody.querySelectorAll('[data-accion="editar"]').forEach((boton) => {
     boton.addEventListener('click', () => abrirModalEditarProducto(Number(boton.dataset.id)));
@@ -133,7 +152,7 @@ function abrirModalCrearProducto() {
   document.getElementById('form-producto').reset();
   document.getElementById('producto-stock-actual-grupo').classList.add('d-none');
   ocultarErrorFormulario('producto-form-error');
-  new bootstrap.Modal(document.getElementById('modal-producto')).show();
+  mostrarModal('modal-producto');
 }
 
 function abrirModalEditarProducto(idProducto) {
@@ -154,7 +173,7 @@ function abrirModalEditarProducto(idProducto) {
   document.getElementById('producto-descripcion').value = producto.descripcion || '';
   document.getElementById('producto-imagen').value = producto.imagen || '';
   ocultarErrorFormulario('producto-form-error');
-  new bootstrap.Modal(document.getElementById('modal-producto')).show();
+  mostrarModal('modal-producto');
 }
 
 async function guardarProducto(evento) {
@@ -186,7 +205,7 @@ async function guardarProducto(evento) {
       return;
     }
 
-    bootstrap.Modal.getInstance(document.getElementById('modal-producto')).hide();
+    ocultarModal('modal-producto');
     mostrarToast(esEdicion ? 'Producto actualizado.' : 'Producto creado.');
     cargarProductos();
   } catch (error) {

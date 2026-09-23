@@ -3,45 +3,68 @@
 {% block titulo %}Productos{% endblock %}
 
 {% block contenido %}
-<section class="panel">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <div>
-      <h4 class="mb-1"><i class="bi bi-box-seam-fill text-magenta"></i> Productos</h4>
-      <p class="text-muted mb-0 small">Gestiona el catálogo: crea, edita, desactiva y reactiva productos.</p>
-    </div>
-    <button type="button" class="btn btn-primary" id="btn-nuevo-producto">
-      <i class="bi bi-plus-lg"></i> Nuevo producto
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-box-seam"></i> Productos</h1>
+    <p>Gestiona el catálogo: crea, edita, desactiva y reactiva productos.</p>
+  </div>
+  <div class="admin-page-actions">
+    <button type="button" class="admin-btn-new" id="btn-nuevo-producto">
+      <i class="ti ti-plus"></i> Nuevo producto
     </button>
   </div>
+</div>
 
-  <div class="row g-2 mb-3">
-    <div class="col-12 col-md-4">
-      <div class="input-group">
-        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-        <input type="text" class="form-control" id="filtro-busqueda" placeholder="Buscar por nombre o SKU…">
-      </div>
-    </div>
-    <div class="col-6 col-md-3">
-      <select class="form-select" id="filtro-categoria">
-        <option value="">Todas las categorías</option>
-      </select>
-    </div>
-    <div class="col-6 col-md-3">
-      <select class="form-select" id="filtro-marca">
-        <option value="">Todas las marcas</option>
-      </select>
-    </div>
-    <div class="col-6 col-md-2">
-      <select class="form-select" id="filtro-estado">
-        <option value="">Todos los estados</option>
-        <option value="true">Activo</option>
-        <option value="false">Inactivo</option>
-      </select>
-    </div>
+<div class="admin-toolbar">
+  <div class="admin-search">
+    <i class="ti ti-search"></i>
+    <input type="text" id="filtro-busqueda" placeholder="Buscar por nombre o SKU…">
   </div>
+  <div class="admin-filters">
+    <select id="filtro-categoria">
+      <option value="">Todas las categorías</option>
+    </select>
+    <select id="filtro-marca">
+      <option value="">Todas las marcas</option>
+    </select>
+    <select id="filtro-estado">
+      <option value="">Todos los estados</option>
+      <option value="true">Activo</option>
+      <option value="false">Inactivo</option>
+    </select>
+  </div>
+</div>
 
+<div class="admin-stats">
+  <div class="admin-stat-card admin-stat-pink">
+    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <p class="num" id="stat-total">0</p>
+    <p class="lbl">Productos totales</p>
+  </div>
+  <div class="admin-stat-card admin-stat-green">
+    <div class="ic"><i class="ti ti-circle-check"></i></div>
+    <p class="num" id="stat-activos">0</p>
+    <p class="lbl">Activos</p>
+  </div>
+  <div class="admin-stat-card admin-stat-red">
+    <div class="ic"><i class="ti ti-circle-x"></i></div>
+    <p class="num" id="stat-inactivos">0</p>
+    <p class="lbl">Inactivos</p>
+  </div>
+  <div class="admin-stat-card admin-stat-orange">
+    <div class="ic"><i class="ti ti-alert-triangle"></i></div>
+    <p class="num" id="stat-bajo-stock">0</p>
+    <p class="lbl">Bajo stock</p>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Listado de productos</h2>
+    <span id="contador-productos">0 resultados</span>
+  </div>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table>
       <thead>
         <tr>
           <th>Producto</th>
@@ -50,97 +73,92 @@
           <th>Precio venta</th>
           <th>Stock</th>
           <th>Estado</th>
-          <th class="text-end">Acciones</th>
+          <th style="text-align:right;">Acciones</th>
         </tr>
       </thead>
       <tbody id="tabla-productos">
-        <tr>
-          <td colspan="7" class="text-center text-muted py-4">Cargando…</td>
-        </tr>
+        <tr><td colspan="7" class="admin-empty">Cargando…</td></tr>
       </tbody>
     </table>
   </div>
-</section>
+</div>
 
-<!-- Modal crear/editar producto -->
-<div class="modal fade" id="modal-producto" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <form id="form-producto">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modal-producto-titulo">Nuevo producto</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+<!-- MODAL CREAR / EDITAR PRODUCTO -->
+<div class="admin-overlay" id="modal-producto">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+    <h3 id="modal-producto-titulo">Nuevo producto</h3>
+    <p class="admin-desc">Completa los datos del producto y guarda los cambios.</p>
+
+    <form id="form-producto">
+      <div class="admin-form-error d-none" id="producto-form-error"></div>
+
+      <div class="admin-field">
+        <label for="producto-nombre">Nombre</label>
+        <input type="text" id="producto-nombre" required>
+      </div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="producto-sku">SKU</label>
+          <input type="text" id="producto-sku" required>
         </div>
-        <div class="modal-body">
-          <div class="alert alert-danger d-none" id="producto-form-error"></div>
-
-          <div class="mb-3">
-            <label class="form-label" for="producto-nombre">Nombre</label>
-            <input type="text" class="form-control" id="producto-nombre" required>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-sku">SKU</label>
-              <input type="text" class="form-control" id="producto-sku" required>
-            </div>
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-precio-venta">Precio de venta</label>
-              <input type="number" step="0.01" min="0" class="form-control" id="producto-precio-venta" required>
-            </div>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-categoria">Categoría</label>
-              <select class="form-select" id="producto-categoria" required>
-                <option value="">Selecciona una categoría</option>
-              </select>
-            </div>
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-marca">Marca</label>
-              <select class="form-select" id="producto-marca" required>
-                <option value="">Selecciona una marca</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-precio-costo">Precio de costo</label>
-              <input type="number" step="0.01" min="0" class="form-control" id="producto-precio-costo">
-            </div>
-            <div class="col-6 mb-3">
-              <label class="form-label" for="producto-stock-minimo">Stock mínimo</label>
-              <input type="number" step="1" min="0" class="form-control" id="producto-stock-minimo">
-            </div>
-          </div>
-
-          <div class="mb-3 d-none" id="producto-stock-actual-grupo">
-            <label class="form-label" for="producto-stock-actual">Stock actual</label>
-            <input type="number" class="form-control" id="producto-stock-actual" readonly disabled>
-            <div class="form-text">
-              El stock solo cambia a través de movimientos de inventario (ingreso de lotes), no editando el
-              producto directamente.
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label" for="producto-descripcion">Descripción</label>
-            <textarea class="form-control" id="producto-descripcion" rows="2"></textarea>
-          </div>
-
-          <div class="mb-0">
-            <label class="form-label" for="producto-imagen">URL de imagen</label>
-            <input type="text" class="form-control" id="producto-imagen">
-          </div>
+        <div class="admin-field">
+          <label for="producto-precio-venta">Precio de venta</label>
+          <input type="number" step="0.01" min="0" id="producto-precio-venta" required>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="producto-categoria">Categoría</label>
+          <select id="producto-categoria" required>
+            <option value="">Selecciona una categoría</option>
+          </select>
         </div>
-      </form>
-    </div>
+        <div class="admin-field">
+          <label for="producto-marca">Marca</label>
+          <select id="producto-marca" required>
+            <option value="">Selecciona una marca</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="producto-precio-costo">Precio de costo</label>
+          <input type="number" step="0.01" min="0" id="producto-precio-costo">
+        </div>
+        <div class="admin-field">
+          <label for="producto-stock-minimo">Stock mínimo</label>
+          <input type="number" step="1" min="0" id="producto-stock-minimo">
+        </div>
+      </div>
+
+      <div class="admin-field d-none" id="producto-stock-actual-grupo">
+        <label for="producto-stock-actual">Stock actual</label>
+        <input type="number" id="producto-stock-actual" readonly disabled>
+        <p class="admin-field-help">
+          El stock solo cambia a través de movimientos de inventario (ingreso de lotes), no editando el
+          producto directamente.
+        </p>
+      </div>
+
+      <div class="admin-field">
+        <label for="producto-descripcion">Descripción</label>
+        <textarea id="producto-descripcion" rows="2"></textarea>
+      </div>
+
+      <div class="admin-field">
+        <label for="producto-imagen">URL de imagen</label>
+        <input type="text" id="producto-imagen">
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="producto-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}
