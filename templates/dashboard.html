@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel de control{% endblock %}
+
+{% block contenido %}
+<section class="panel welcome-panel">
+  <div class="welcome-text">
+    <h4>Bienvenido nuevamente, <span id="nombre-usuario-bienvenida">administrador</span> 👋</h4>
+    <p class="text-muted mb-0">Panel administrativo de Nubia. Desde aquí vas a gestionar productos, marcas,
+      categorías y usuarios.</p>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <h6 class="mb-2">Próximamente</h6>
+  <p class="text-muted mb-0">
+    Los indicadores de este panel (usuarios, productos, ingresos) se conectarán a la API a medida que
+    los endpoints correspondientes estén disponibles. Por ahora, usa el menú lateral para llegar a las
+    secciones de <strong>Productos</strong>, <strong>Marcas y categorías</strong> y <strong>Usuarios</strong>.
+  </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Reutiliza el nombre ya cargado en el encabezado por shell.js para el saludo de bienvenida.
+  document.addEventListener('DOMContentLoaded', () => {
+    const observador = new MutationObserver(() => {
+      const nombreTopbar = document.getElementById('nombre-usuario');
+      const nombreBienvenida = document.getElementById('nombre-usuario-bienvenida');
+      if (nombreTopbar && nombreBienvenida && nombreTopbar.textContent !== 'Cargando…') {
+        nombreBienvenida.textContent = nombreTopbar.textContent;
+        observador.disconnect();
+      }
+    });
+    const nombreTopbar = document.getElementById('nombre-usuario');
+    if (nombreTopbar) {
+      observador.observe(nombreTopbar, { childList: true });
+    }
+  });
+</script>
+{% endblock %}

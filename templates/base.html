@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="{{ api_base_url }}">
+  <title>Nubia Admin · {% block titulo %}Panel de control{% endblock %}</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Iconos -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  {% block estilos %}{% endblock %}
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark"><i class="bi bi-gem"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">NUBIA</span>
+          <span class="brand-sub">Panel administrativo</span>
+        </div>
+        <button class="btn-collapse d-none d-lg-inline-flex" id="btnCollapse" aria-label="Contraer menú">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Principal</p>
+        <a href="{{ url_for('dashboard') }}"
+          class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}">
+          <i class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
+        </a>
+
+        <p class="nav-label">Catálogo</p>
+        <a href="{{ url_for('productos') }}"
+          class="nav-link {{ 'active' if request.endpoint == 'productos' else '' }}">
+          <i class="bi bi-box-seam-fill"></i><span>Productos</span>
+        </a>
+        <a href="{{ url_for('marcas_categorias') }}"
+          class="nav-link {{ 'active' if request.endpoint == 'marcas_categorias' else '' }}">
+          <i class="bi bi-tags-fill"></i><span>Marcas y categorías</span>
+        </a>
+
+        <p class="nav-label">Cuenta</p>
+        <a href="{{ url_for('usuarios') }}"
+          class="nav-link {{ 'active' if request.endpoint == 'usuarios' else '' }}">
+          <i class="bi bi-person-badge-fill"></i><span>Usuarios</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="storage-card" id="btn-logout" type="button" style="width:100%; border:none; cursor:pointer;">
+          <i class="bi bi-box-arrow-right"></i>
+          <div>
+            <p class="mb-0 fw-semibold">Cerrar sesión</p>
+            <p class="mb-0 small opacity-75">Salir del panel</p>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="btn-burger d-lg-none" id="btnBurger"><i class="bi bi-list"></i></button>
+
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Buscar producto, marca, usuario…">
+        </div>
+
+        <div class="topbar-actions">
+          <div class="vsep d-none d-sm-block"></div>
+          <div class="user-chip">
+            <i class="bi bi-person-circle" style="font-size:2.2rem; color:var(--magenta);"></i>
+            <div class="d-none d-sm-block">
+              <p class="mb-0 fw-semibold" id="nombre-usuario">Cargando…</p>
+              <p class="mb-0 small text-muted">Administrador</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        {% block contenido %}{% endblock %}
+      </main>
+
+      <footer class="page-footer">
+        <span>© 2026 Nubia · Panel de administración</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const btnBurger = document.getElementById('btnBurger');
+    const btnCollapse = document.getElementById('btnCollapse');
+
+    btnBurger.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+    btnCollapse.addEventListener('click', () => {
+      document.body.classList.toggle('sidebar-collapsed');
+    });
+  </script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

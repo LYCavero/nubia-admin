@@ -28,8 +28,14 @@ aplicación; todos los datos se piden desde el navegador con `fetch` vanilla
   que conviene reutilizarlas reemplazando los arreglos hardcodeados por
   llamadas reales a la API.
 
-Todavía no hay `package.json`, lockfile ni `src/` de la reconstrucción: la
-decisión de stack está tomada, pero la implementación no arrancó. El
+La implementación arrancó en la rama `feat/admin-shell`: existe `app.py`
+(un único archivo Flask en la raíz, igual que `nubia-web`),
+`requirements.txt`, `.env.example` y la cáscara completa
+(`templates/base.html` con sidebar y cabecera, `templates/login.html`,
+`static/js/api.js`, `static/js/auth.js`, `static/js/shell.js`). Rutas
+servidas: `/login`, `/` (redirige a `/dashboard`), `/dashboard`,
+`/productos`, `/marcas-categorias` y `/usuarios`; las tres últimas son
+placeholders "en construcción" a la espera de sus endpoints de API. El
 `.gitignore` ya fue actualizado (commit `ef02e68`): dejó de ser
 boilerplate de Node y ahora es un `.gitignore` de Python/Flask, espejo del
 de `nubia-web` (cubre `__pycache__/`, `.venv/`, `venv/`, `*.py[cod]`,
@@ -90,9 +96,11 @@ pantallas, ese CRUD mock debe reemplazarse por llamadas reales a la API.
 
 ## Convenciones
 
-- No hay build tooling instalado todavía. El stack ya está decidido (Flask +
-  Jinja2, patrón B); lo pendiente es empezar a escribir el código de
-  aplicación sobre esa decisión, no elegir stack.
+- No hay build tooling instalado (ni falta hace: Flask + Jinja2 sirve las
+  plantillas directamente). La cáscara (`app.py` en la raíz, un único
+  archivo, sin paquete `app/`) ya existe; lo pendiente es reconstruir las
+  pantallas de `/productos`, `/marcas-categorias` y `/usuarios` sobre los
+  endpoints de administración a medida que el backend los expone.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example` (convención ya declarada en el `README.md` de este
   repo).

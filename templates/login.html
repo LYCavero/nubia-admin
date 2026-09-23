@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="{{ api_base_url }}">
+  <title>Nubia Admin · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+  <main class="contenedor-login">
+
+    <section class="panel-visual">
+      <div class="fondo-degradado"></div>
+      <div class="forma-decorativa forma-uno"></div>
+      <div class="forma-decorativa forma-dos"></div>
+
+      <svg class="liston-decorativo" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <path d="M -20 120 C 120 60, 180 220, 320 190 S 480 340, 380 430 S 200 560, 300 660"
+          stroke="url(#gradienteListón)" stroke-width="2.5" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="gradienteListón" x1="0" y1="0" x2="500" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6C9A0" />
+            <stop offset="55%" stop-color="#FF4FA0" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.6" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <header class="marca-visual">
+        <span class="logotipo">nubia</span>
+      </header>
+
+      <div class="tarjetas-flotantes">
+        <article class="tarjeta-flotante tarjeta-citas">
+          <p class="etiqueta-tarjeta">Panel administrativo</p>
+          <div class="fila-valor-tarjeta">
+            <span class="valor-tarjeta">Nubia</span>
+          </div>
+          <svg class="mini-grafico" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,28 15,22 30,26 45,14 60,18 75,6 100,2" fill="none" stroke="#FF2D95" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </article>
+      </div>
+
+      <footer class="pie-visual">
+        <p class="eslogan">Maquillaje y skincare,<br>gestionados en un solo lugar.</p>
+      </footer>
+    </section>
+
+    <!-- Panel derecho: formulario de acceso -->
+    <section class="panel-formulario">
+      <div class="contenido-formulario">
+
+        <div class="marca-formulario marca-visual">
+          <span class="titulo-marca">NUBIA</span>
+        </div>
+        <p class="subtitulo">Ingresa con tu cuenta de administrador</p>
+
+        <p class="mensaje-error" id="mensaje-error" hidden></p>
+
+        <form class="formulario" id="formulario-login" novalidate>
+          <div class="grupo-campo">
+            <label class="etiqueta-campo" for="email">Correo</label>
+            <input class="entrada-campo" type="email" id="email" name="email" placeholder="admin@nubia.com"
+              autocomplete="username" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label class="etiqueta-campo" for="password">Contraseña</label>
+            <div class="envoltorio-contrasena">
+              <input class="entrada-campo" type="password" id="password" name="password" placeholder="••••••••••••"
+                autocomplete="current-password" required>
+              <button class="boton-ver-contrasena" type="button" aria-label="Mostrar contraseña"
+                onclick="alternarContrasena()">
+                <svg id="icono-ojo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="boton-ingresar" type="submit" id="btn-ingresar">
+            <span>Ingresar al panel</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function alternarContrasena() {
+      const campo = document.getElementById('password');
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+
+</html>

@@ -24,10 +24,12 @@ MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
 ## Estado
 
 Stack decidido (2026-09-16): Flask + Jinja2, patron B (cascara + fetch).
-Ver `CLAUDE.md` de este repo para el detalle completo. Todavia no hay
-aplicacion Flask escrita: `legacy/` contiene la replica de las pantallas
-administrativas del monolito backend, con el mapa de rutas y los datos que
-consume cada una. Ver `legacy/README.md`.
+Ver `CLAUDE.md` de este repo para el detalle completo. La cascara de la
+aplicacion ya existe (`app.py`, `templates/base.html` con sidebar y
+cabecera, login con JWT): ver "Cómo levantarlo" abajo. Las pantallas de
+`/productos`, `/marcas-categorias` y `/usuarios` estan en construccion;
+`legacy/` sigue siendo la especificacion visual de las pantallas que aun
+no se reconstruyeron. Ver `legacy/README.md`.
 
 ## Requisitos previos
 
@@ -36,18 +38,14 @@ consume cada una. Ver `legacy/README.md`.
   habilitado para el origen de este frontend: el default de
   `CORS_ORIGINS` incluye `http://localhost:5002`
 
-## Puesta en marcha (cuando exista la aplicacion)
-
-Los comandos siguientes describen el procedimiento previsto una vez que se
-escriba la aplicacion Flask sobre `legacy/`. Hoy no son ejecutables: no
-existe `requirements.txt` ni `app/` en este repositorio todavia.
+## Cómo levantarlo
 
 ```powershell
 # 1. Crear y activar el entorno virtual
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 2. Instalar dependencias (requirements.txt todavia no existe)
+# 2. Instalar dependencias
 pip install -r requirements.txt
 
 # 3. Configurar variables de entorno
@@ -58,8 +56,10 @@ Copy-Item .env.example .env
 flask run --port=5002
 ```
 
-Requiere el backend corriendo en `:5050` antes del paso 4: todos los datos
-de este panel se piden desde el navegador contra esa API.
+Orden de arranque: MySQL (`aruma_db`) → backend `:5050` → `nubia-admin`
+`:5002`. El panel pide todos sus datos desde el navegador contra la API
+del backend (patrón B), así que necesita el backend corriendo antes de
+poder iniciar sesión.
 
 ## Variables de entorno
 
