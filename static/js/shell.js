@@ -3,11 +3,13 @@
  * (todo lo que extiende base.html). Sin token guardado, redirige a
  * /login antes de que la pantalla muestre nada.
  *
- * Contrato verificado contra el backend (rama `integration`,
+ * Contrato verificado contra el backend (rama `feat/admin-catalog-api`,
  * app/auth/rutas.py): GET /api/v1/auth/me responde
- * {success, data: {id, email, rol}}. El backend no expone un campo de
- * nombre propio hoy, así que el encabezado muestra el email de la
- * sesión activa.
+ * {success, data: {id, email, rol, nombre, apellido}}. El encabezado
+ * muestra "nombre apellido" como línea principal y el email como línea
+ * secundaria; si el backend no trae nombre (sesión contra una versión
+ * anterior de la API), cae al email como línea principal y la línea
+ * secundaria queda vacía.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function cargarUsuarioActual() {
   const nombreUsuarioEl = document.getElementById('nombre-usuario');
+  const emailUsuarioEl = document.getElementById('email-usuario');
 
   try {
     const respuesta = await apiFetch('/auth/me');
@@ -38,7 +41,11 @@ async function cargarUsuarioActual() {
 
     const cuerpo = await respuesta.json();
     if (cuerpo.success && nombreUsuarioEl) {
-      nombreUsuarioEl.textContent = cuerpo.data.email;
+      const nombreCompleto = [cuerpo.data.nombre, cuerpo.data.apellido].filter(Boolean).join(' ');
+      nombreUsuarioEl.textContent = nombreCompleto || cuerpo.data.email;
+      if (emailUsuarioEl) {
+        emailUsuarioEl.textContent = nombreCompleto ? cuerpo.data.email : '';
+      }
     }
   } catch (error) {
     // apiFetch ya redirige a /login en un 401; otros errores (backend caído,

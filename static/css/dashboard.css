@@ -429,6 +429,10 @@ body.sidebar-collapsed .storage-card{ justify-content:center; }
   color: var(--text-muted);
 }
 .calendar-table td:hover{ background: var(--magenta-soft); }
+.calendar-table td.calendario-dia-hoy{ font-weight:700; color: var(--magenta); background: var(--magenta-soft); }
+
+.cal-btn[disabled],
+.cal-view-toggle button[disabled]{ opacity:.5; cursor: not-allowed; }
 
 .event{
   margin-top:4px;

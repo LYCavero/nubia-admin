@@ -184,6 +184,19 @@ el sidebar, y esa clase se filtraba a las pestañas Bootstrap
 inactiva casi invisible (texto blanco sobre blanco). Ahora es
 `.sidebar-nav .nav-link`.
 
+### `/dashboard` es la excepción: usa las tarjetas de Abel, no `admin-stat-card`
+
+`/dashboard` (T11 de `odd/tasks/sprint-1-admin.md`) reconstruye
+`legacy/templates/dashboard.html` tal cual, así que sus tarjetas de
+estadística son `.stat-card` con `.stat-magenta|amber|mint|violet`
+(`static/css/dashboard.css`, ya cargado en `base.html`), no
+`.admin-stat-card` de esta sección. Son dos sistemas de tarjetas
+distintos y conviven a propósito: las pantallas CRUD (productos, marcas y
+categorías, usuarios) usan `admin-stat-card` sobre el acento rosa de esta
+sección; el panel de control conserva el diseño original de Abel. No
+migrar `/dashboard` a `admin-stat-card` ni migrar las pantallas CRUD a
+`.stat-card`.
+
 ### Catálogo de componentes
 
 Encabezado de página:
