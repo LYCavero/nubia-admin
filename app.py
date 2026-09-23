@@ -63,5 +63,21 @@ def usuarios():
     return render_template("usuarios.html")
 
 
+@app.route("/inventario")
+def inventario():
+    """HU05/HU06/HU08 (Sprint 2): entradas por lote, salidas, ajustes y
+    kardex de un producto. Restringida a Administrador/Personal en el
+    backend (`Rol.GESTION_CATALOGO`); el guard de rol del lado del cliente
+    vive en `static/js/shell.js` (`MODULOS_POR_ROL`)."""
+    return render_template("inventario.html")
+
+
+@app.route("/alertas")
+def alertas():
+    """HU07 (Sprint 2): stock bajo el mínimo y lotes por vencer. Misma
+    restricción de rol que `/inventario`."""
+    return render_template("alertas.html")
+
+
 if __name__ == "__main__":
     app.run(port=5002, debug=True)

@@ -115,6 +115,32 @@ pantallas, ese CRUD mock debe reemplazarse por llamadas reales a la API.
   con markup Bootstrap genérico (tablas, modales o toasts de Bootstrap):
   ver "## Convenciones de diseño".
 
+## Roles internos y control de acceso (Sprint 2)
+
+Desde S2-T6 el panel acepta cualquier rol interno (Administrador, Personal,
+Gerencia, Especialista; Cliente no puede loguearse). `static/js/shell.js`
+declara `MODULOS_POR_ROL`, el único lugar del frontend con el mapa
+módulo→roles permitidos, espejo de los grupos de permiso del backend
+(`Rol.INTERNOS`/`GESTION_CATALOGO`/`GESTION_USUARIOS` en
+`Integrador-software-Sistema-ecommerce/app/models.py`): Administrador ve
+todo; Personal ve dashboard, productos, marcas/categorías, inventario y
+alertas; Gerencia y Especialista solo ven el dashboard (reportes y agenda
+llegan en Sprint 4/5). Tras `GET /auth/me`, `shell.js` oculta del sidebar
+los enlaces (`[data-modulo]`) que el rol no puede usar y, si la pantalla
+actual (`<body data-modulo="...">`, igual al endpoint de Flask) no está
+permitida, reemplaza el contenido por un estado "sin acceso" con los
+componentes `admin-page-header`/`admin-card`/`admin-empty` de esta misma
+sección. Es solo cosmético: la guardia real sigue siendo el 404 opaco de
+`requiere_rol` en el backend. El rol logueado se muestra en el bloque de
+usuario de la topbar (`#rol-usuario`).
+
+`/dashboard` deja de pedir `/admin/usuarios` y `/admin/productos` (ambos
+restringidos a GESTION_USUARIOS/GESTION_CATALOGO) y pasa a
+`GET /admin/resumen` (`Rol.INTERNOS`, así que Gerencia y Especialista
+también obtienen datos reales); agrega la tarjeta "Lotes por vencer (30
+días)", y esa tarjeta y la de "Productos con bajo stock" enlazan a
+`/alertas` (`.stat-card-link` en `static/css/dashboard.css`).
+
 ## Convenciones de diseño
 
 Decisión tomada el 23/09/2026 (T8–T9 de `odd/tasks/sprint-1-admin.md`): las

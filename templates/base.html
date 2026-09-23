@@ -29,7 +29,7 @@
   {% block estilos %}{% endblock %}
 </head>
 
-<body>
+<body data-modulo="{{ request.endpoint }}">
 
   <div class="app-shell">
 
@@ -48,23 +48,23 @@
 
       <nav class="sidebar-nav">
         <p class="nav-label">Principal</p>
-        <a href="{{ url_for('dashboard') }}"
+        <a href="{{ url_for('dashboard') }}" data-modulo="dashboard"
           class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}">
           <i class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
         </a>
 
         <p class="nav-label">Catálogo</p>
-        <a href="{{ url_for('productos') }}"
+        <a href="{{ url_for('productos') }}" data-modulo="productos"
           class="nav-link {{ 'active' if request.endpoint == 'productos' else '' }}">
           <i class="bi bi-box-seam-fill"></i><span>Productos</span>
         </a>
-        <a href="{{ url_for('marcas_categorias') }}"
+        <a href="{{ url_for('marcas_categorias') }}" data-modulo="marcas_categorias"
           class="nav-link {{ 'active' if request.endpoint == 'marcas_categorias' else '' }}">
           <i class="bi bi-tags-fill"></i><span>Marcas y categorías</span>
         </a>
 
         <p class="nav-label">Cuenta</p>
-        <a href="{{ url_for('usuarios') }}"
+        <a href="{{ url_for('usuarios') }}" data-modulo="usuarios"
           class="nav-link {{ 'active' if request.endpoint == 'usuarios' else '' }}">
           <i class="bi bi-person-badge-fill"></i><span>Usuarios</span>
         </a>
@@ -97,6 +97,7 @@
             <div class="d-none d-sm-block">
               <p class="mb-0 fw-semibold" id="nombre-usuario">Cargando…</p>
               <p class="mb-0 small text-muted" id="email-usuario"></p>
+              <p class="mb-0 small text-muted" id="rol-usuario"></p>
             </div>
           </div>
         </div>
