@@ -64,9 +64,9 @@ appointments, the public storefront.
 | T2 | Brands and categories admin CRUD API | backend | delegated (writer A) | [x] `f91071f` |
 | T3 | Users and roles admin API | backend | delegated (writer A) | [x] `b3be7e2` |
 | T4 | Admin shell: Flask app, `base.html` + sidebar, login with JWT, logout, client-side guard | nubia-admin | delegated (writer B) | [x] `9c21f7a` |
-| T5 | Products screen | nubia-admin | delegated (writer C) | [ ] |
-| T6 | Brands and categories screen | nubia-admin | delegated (writer C) | [ ] |
-| T7 | Users screen | nubia-admin | delegated (writer C) | [ ] |
+| T5 | Products screen | nubia-admin | delegated (writer C) | [x] `e23a74c` |
+| T6 | Brands and categories screen | nubia-admin | delegated (writer C) | [x] `ec7b839` |
+| T7 | Users screen | nubia-admin | delegated (writer C) | [x] `655a8c8` |
 
 Route evidence: T1–T3 touch 2+ non-trivial backend files (routes, models,
 migration); T4 creates several new files. Both trigger the writer rule.
@@ -92,6 +92,10 @@ Writers A and B work in different repositories, so they run in parallel.
   deactivate themself nor change their own role. `/auth/me` returns no name,
   so the shell header shows the email.
 - 23/09/2026: T5–T7 launched (writer C).
+- 23/09/2026: T5–T7 done. Shared helpers in `static/js/admin-common.js`
+  (escaping, toasts, debounce, selects). Test rows left inactive in the local
+  database (product `SKU-TESTWC-001`, user `writerc.test@aruma.com`, and an
+  earlier `test.user@aruma.com`), since products and users are soft-deleted.
 
 ## Verification evidence
 
@@ -108,8 +112,17 @@ Writers A and B work in different repositories, so they run in parallel.
   `Access-Control-Allow-Origin: http://localhost:5002`; admin login with
   `{email, password}` → token; `/auth/me` → `{id, email, rol}`;
   `GET /admin/productos` and `GET /admin/marcas` with the token → success.
+- Writer C: `node --check` OK on the four new JS files; pages → 200; every
+  API call the screens make replayed with curl against the live backend with
+  `Origin: http://localhost:5002` (list/search/filter, create, update,
+  deactivate/reactivate; duplicate SKU → 400, referenced brand/category
+  delete → 409, admin self-deactivation / self-role change → 403).
+- Orchestrator: `node --check static/js/productos.js` OK; API values rendered
+  through `escaparHtml`. Browser run not performed (no browser automation).
 - Automated tests: none (TDD off, tests only on request).
 
 ## Next step
 
-T5–T7: the three Sprint 1 screens over the new endpoints.
+Sprint 1 complete in code. Pending decisions for the user: push both branches
+and open PRs (backend `feat/admin-catalog-api` → `integration`, admin
+`feat/admin-shell` → `main`), then Sprint 2 (inventory, lots, alerts).
