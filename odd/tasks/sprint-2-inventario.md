@@ -72,7 +72,7 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
 | S2-T7 | Inventory screen: entry/lot, exit, adjustment, kardex, lots | nubia-admin | delegated (writer G) | [x] `f8a13b2` |
 | S2-T8 | Alerts screen | nubia-admin | delegated (writer G) | [x] `be6ac86` |
 | S2-T9 | Products screen: ignore stale responses; replace native `confirm()` with the design's modal | nubia-admin | delegated (writer G) | [x] `efef81b` |
-| S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [ ] |
+| S2-T10 | Playwright E2E (headless) of every Sprint 2 flow and of role permissions | both | delegated (writer H) | [x] fixes `1a68021`, `1f803e7`, `509ad82` |
 | S2-T11 | Excel: HU17–HU21, RF15, backlog/traceability/UC/cronograma rows, acceptance criteria for all stories, fitted layout | docs | delegated (writer X) | [x] |
 | S2-T12 | Excel: HU05–HU08 cards and Sprint 2 status once implemented | docs | pending | [ ] |
 | S2-T13 | Push and open one PR per repo | GitHub | orchestrator | [ ] |
@@ -115,6 +115,12 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   date filters are unstyled native inputs; a forbidden page still fires its
   own data request (backend answers 404) — both queued for the E2E/fix pass.
   S2-T10 launched (writer H).
+- 23/09/2026: S2-T10 done. Headless E2E 62/62 PASS (final clean run twice).
+  Fixed on the way: styled kardex date filters (`.admin-input-date`), page
+  scripts gate their first fetch behind `accesoPermitido` from shell.js, and
+  the kardex list ignores stale responses (the "Cargando…" seen earlier was a
+  stale filter response). Test products `S2E2E-*` (ids 9–15) left inactive
+  with "(eliminar)". S2-T12 (Excel) and S2-T13 (PRs) launched.
 
 ## Verification evidence
 
@@ -133,6 +139,16 @@ Out: Sprint 3+ features (storefront, appointments, suppliers, reports).
   Personal does not see Usuarios and gets the no-access state on /usuarios,
   Gerencia only sees the dashboard and its numbers load. Screenshots in the
   session scratchpad `s2/`.
+- Writer H (headless Playwright, :5050/:5002): scenarios A–G all pass —
+  lots L1/L2 and stock 10; entry validations (past expiry, qty 0, duplicate
+  code); exit 12 refused, exit 7 FEFO (L1 drained, L2 → 3), stock 3; adjust
+  -1/+2 → 4, short reason and -99 refused; kardex filters and pagination;
+  alerts dias=30 excludes L2 and dias=60 includes it, dashboard numbers match
+  and link to /alertas; roles Personal/Gerencia/Especialista/Cliente per spec
+  (Gerencia API mutation → 404); products regression with the design confirm
+  modal and zero native dialogs. Evidence in scratchpad `s2-e2e/`.
+- Orchestrator: `node --check` inventario.js and shell.js OK; branch log
+  shows the three fix commits; ports free afterwards.
 
 ## Next step
 
