@@ -37,8 +37,26 @@ const MODULOS_POR_ROL = {
   usuarios: ['Administrador'],
 };
 
+/**
+ * Promesa que cada pantalla debe esperar antes de pedir sus propios datos
+ * (S2-T10, defecto #2): hasta que esta promesa se resuelve, todavía no se
+ * sabe si el rol logueado puede usar el módulo actual, así que una
+ * pantalla prohibida no debe disparar su propia llamada contra un endpoint
+ * que el backend le va a negar con el 404 opaco de `requiere_rol`. Se
+ * resuelve en `false` solo cuando el módulo de la pantalla actual quedó
+ * marcado como prohibido (y `mostrarSinAcceso()` ya reemplazó el
+ * contenido); en cualquier otro caso (permitido, sin `data-modulo`, sin
+ * token, o error/pérdida de red al consultar el rol) se resuelve en
+ * `true`, igual que el comportamiento previo a este defecto. Cada
+ * `<pantalla>.js` debe empezar su handler de `DOMContentLoaded` con
+ * `if (!(await accesoPermitido)) return;` antes de pedir datos.
+ */
+let _resolverAccesoPermitido;
+const accesoPermitido = new Promise((resolve) => { _resolverAccesoPermitido = resolve; });
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!getToken()) {
+    _resolverAccesoPermitido(false);
     window.location.href = '/login';
     return;
   }
@@ -61,6 +79,7 @@ async function cargarUsuarioActual() {
   try {
     const respuesta = await apiFetch('/auth/me');
     if (!respuesta.ok) {
+      _resolverAccesoPermitido(true);
       return;
     }
 
@@ -72,10 +91,13 @@ async function cargarUsuarioActual() {
         emailUsuarioEl.textContent = nombreCompleto ? cuerpo.data.email : '';
       }
       aplicarPermisosPorRol(cuerpo.data.rol);
+    } else {
+      _resolverAccesoPermitido(true);
     }
   } catch (error) {
     // apiFetch ya redirige a /login en un 401; otros errores (backend caído,
     // red) no deben romper la pantalla, solo dejan el nombre sin cargar.
+    _resolverAccesoPermitido(true);
   }
 }
 
@@ -105,7 +127,10 @@ function aplicarPermisosPorRol(rol) {
   if (moduloPagina && Object.prototype.hasOwnProperty.call(MODULOS_POR_ROL, moduloPagina)
     && !modulosPermitidos.has(moduloPagina)) {
     mostrarSinAcceso();
+    _resolverAccesoPermitido(false);
+    return;
   }
+  _resolverAccesoPermitido(true);
 }
 
 /**

@@ -11,8 +11,16 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarAlertas();
   document.getElementById('filtro-dias').addEventListener('input', debounce(cargarAlertas, 400));
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). El listener de arriba se
+  // registra igual, sin esperar: es gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarAlertas();
+  });
 });
 
 async function cargarAlertas() {

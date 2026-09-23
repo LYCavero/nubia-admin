@@ -13,9 +13,6 @@ let marcaEditandoId = null;
 let categoriaEditandoId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarMarcas();
-  cargarCategorias();
-
   document.getElementById('btn-nueva-marca').addEventListener('click', abrirModalCrearMarca);
   document.getElementById('form-marca').addEventListener('submit', guardarMarca);
   document.getElementById('marca-modal-cancelar').addEventListener('click', () => ocultarModal('modal-marca'));
@@ -23,6 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-nueva-categoria').addEventListener('click', abrirModalCrearCategoria);
   document.getElementById('form-categoria').addEventListener('submit', guardarCategoria);
   document.getElementById('categoria-modal-cancelar').addEventListener('click', () => ocultarModal('modal-categoria'));
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarMarcas();
+    cargarCategorias();
+  });
 });
 
 function actualizarStatsMarcasCategorias() {

@@ -11,9 +11,6 @@ let rolesCache = [];
 let usuarioEditandoId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarRoles();
-  cargarUsuarios();
-
   document.getElementById('btn-nuevo-usuario').addEventListener('click', abrirModalCrearUsuario);
   document.getElementById('form-usuario').addEventListener('submit', guardarUsuario);
   document.getElementById('usuario-modal-cancelar').addEventListener('click', () => ocultarModal('modal-usuario'));
@@ -21,6 +18,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filtro-busqueda').addEventListener('input', debounce(cargarUsuarios, 350));
   document.getElementById('filtro-rol').addEventListener('change', cargarUsuarios);
   document.getElementById('filtro-estado').addEventListener('change', cargarUsuarios);
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarRoles();
+    cargarUsuarios();
+  });
 });
 
 async function cargarRoles() {

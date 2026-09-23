@@ -19,9 +19,17 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarSaludoUsuario();
-  cargarResumen();
   renderizarCalendarioMesActual();
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). En la practica "dashboard"
+  // esta permitido para los cuatro roles internos, pero se aplica el mismo
+  // chequeo que en el resto de pantallas por consistencia.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarSaludoUsuario();
+    cargarResumen();
+  });
 });
 
 async function cargarSaludoUsuario() {

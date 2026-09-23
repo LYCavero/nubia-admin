@@ -24,8 +24,6 @@ let kardexCache = [];
 const KARDEX_POR_PAGINA = 10;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarProductosActivos();
-
   const buscador = document.getElementById('buscador-producto');
   buscador.addEventListener('input', debounce(filtrarProductosDropdown, 200));
   buscador.addEventListener('focus', filtrarProductosDropdown);
@@ -52,6 +50,15 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('kardex-filtro-tipo').addEventListener('change', () => cargarKardex(1));
   document.getElementById('kardex-filtro-desde').addEventListener('change', () => cargarKardex(1));
   document.getElementById('kardex-filtro-hasta').addEventListener('change', () => cargarKardex(1));
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarProductosActivos();
+  });
 });
 
 async function cargarProductosActivos() {

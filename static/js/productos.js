@@ -20,9 +20,6 @@ let productoEditandoId = null;
 let secuenciaProductos = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarCategoriasYMarcas();
-  cargarProductos();
-
   document.getElementById('btn-nuevo-producto').addEventListener('click', abrirModalCrearProducto);
   document.getElementById('form-producto').addEventListener('submit', guardarProducto);
   document.getElementById('producto-modal-cancelar').addEventListener('click', () => ocultarModal('modal-producto'));
@@ -31,6 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filtro-categoria').addEventListener('change', cargarProductos);
   document.getElementById('filtro-marca').addEventListener('change', cargarProductos);
   document.getElementById('filtro-estado').addEventListener('change', cargarProductos);
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarCategoriasYMarcas();
+    cargarProductos();
+  });
 });
 
 async function cargarCategoriasYMarcas() {
