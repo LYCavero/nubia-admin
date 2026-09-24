@@ -436,3 +436,23 @@ Estado vacío: `<td class="admin-empty"><i class="ti ti-mood-empty"></i>Mensaje�
    ningún componente de `admin.css`), va en un `static/css/<pantalla>.css`
    propio, cargado desde `{% block estilos %}`; no agregar reglas de una
    sola pantalla a `admin.css`.
+
+## Idioma del proyecto
+
+Decisión del equipo (24/09/2026): todo lo que se escribe para el proyecto va en
+**español neutro**, tuteando ("tú", nunca voseo):
+
+- **Mensajes de commit**: se mantiene el prefijo de Conventional Commits en
+  inglés (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`), porque
+  es un estándar, pero la descripción va en español y en modo imperativo o
+  descriptivo corto. Ejemplo: `feat: agrega el registro de citas`,
+  `fix: evita que el stock quede negativo en los ajustes`.
+- **Títulos y descripciones de pull requests**, READMEs, `CLAUDE.md`,
+  documentos de tareas (`odd/tasks/*.md`), comentarios del código y textos
+  de la interfaz: en español.
+- Los identificadores del código siguen la convención que ya usa el repo
+  (nombres en español como `crear_producto`, `cargarProductos`).
+- Los commits anteriores al 24/09/2026 están en inglés y **no se
+  reescriben**: cambiarlos obligaría a reescribir la historia de ramas
+  compartidas. El mensaje automático de GitHub al mergear ("Merge pull
+  request #N from…") tampoco se modifica.
