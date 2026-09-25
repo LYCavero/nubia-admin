@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel de control{% endblock %}
+
+{% block contenido %}
+<!-- Tarjetas resumen. Variante de Abel (.stat-card / dashboard.css), no
+     .admin-stat-card de admin.css: ver "Convenciones de diseño" en
+     CLAUDE.md. -->
+<section class="row g-3 mb-3">
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-magenta">
+      <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
+      <p class="stat-title">Usuarios registrados</p>
+      <h3 class="stat-value" id="stat-usuarios">—</h3>
+    </div>
+  </div>
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-amber">
+      <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+      <p class="stat-title">Clientes registrados</p>
+      <h3 class="stat-value" id="stat-clientes">—</h3>
+    </div>
+  </div>
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-mint">
+      <div class="stat-icon"><i class="bi bi-shield-lock-fill"></i></div>
+      <p class="stat-title">Administradores</p>
+      <h3 class="stat-value" id="stat-administradores">—</h3>
+    </div>
+  </div>
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-violet">
+      <div class="stat-icon"><i class="bi bi-box-seam-fill"></i></div>
+      <p class="stat-title">Total de productos</p>
+      <h3 class="stat-value" id="stat-productos-total">—</h3>
+    </div>
+  </div>
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-magenta">
+      <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+      <p class="stat-title">Productos activos</p>
+      <h3 class="stat-value" id="stat-productos-activos">—</h3>
+    </div>
+  </div>
+  <div class="col-6 col-xl-4">
+    <div class="stat-card stat-amber">
+      <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <p class="stat-title">Productos con bajo stock</p>
+      <h3 class="stat-value" id="stat-productos-bajo-stock">—</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Bienvenida + Reporte semanal ===== -->
+<section class="row g-3 mb-3">
+  <div class="col-12 col-xl-8">
+    <div class="panel welcome-panel">
+      <div class="welcome-text">
+        <h4>Bienvenido nuevamente, <span id="nombre-usuario-bienvenida">…</span> 👋</h4>
+        <p class="text-muted mb-0">Panel administrativo de Nubia. Desde aquí gestionas productos, marcas,
+          categorías y usuarios.</p>
+      </div>
+
+      <div class="welcome-metrics">
+        <div class="wm-item">
+          <div class="wm-icon bg-magenta-soft text-magenta"><i class="bi bi-wallet2"></i></div>
+          <div>
+            <p class="mb-0 small text-muted">Caja chica</p>
+            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+          </div>
+        </div>
+
+        <div class="wm-item">
+          <div class="wm-icon bg-amber-soft text-amber"><i class="bi bi-clipboard-check"></i></div>
+          <div>
+            <p class="mb-0 small text-muted">Atenciones</p>
+            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 4">Sprint 4</span></p>
+          </div>
+        </div>
+
+        <div class="wm-item">
+          <div class="wm-icon bg-mint-soft text-mint"><i class="bi bi-box2-heart"></i></div>
+          <div>
+            <p class="mb-0 small text-muted">Productos</p>
+            <p class="mb-0 fw-bold" id="wm-productos-total">— Total</p>
+          </div>
+        </div>
+
+        <div class="wm-item">
+          <div class="wm-icon bg-violet-soft text-violet"><i class="bi bi-cash-stack"></i></div>
+          <div>
+            <p class="mb-0 small text-muted">Ventas</p>
+            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-4">
+    <div class="panel weekly-panel">
+      <div class="d-flex align-items-center justify-content-between mb-1">
+        <h6 class="mb-0">Reporte semanal</h6>
+      </div>
+      <h2 class="weekly-value">—</h2>
+      <p class="text-muted small mb-0">Disponible en Sprint 4 (agenda de citas, HU12–HU14)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Calendario de citas ===== -->
+<section class="panel calendar-panel">
+  <div class="calendar-header">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-calendar2-week-fill text-magenta fs-5"></i>
+      <h6 class="mb-0">Calendario de Nubia</h6>
+      <span class="text-muted small ms-1">Sin citas todavía · Disponible en Sprint 4 (HU12–HU14)</span>
+    </div>
+
+    <div class="calendar-controls">
+      <div class="cal-nav">
+        <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="cal-month" id="cal-mes-actual"></span>
+        <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+      <div class="cal-view-toggle">
+        <button class="active" disabled title="Próximamente" aria-disabled="true">Mes</button>
+        <button disabled title="Próximamente" aria-disabled="true">Semana</button>
+        <button disabled title="Próximamente" aria-disabled="true">Día</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th>lun</th>
+          <th>mar</th>
+          <th>mié</th>
+          <th>jue</th>
+          <th>vie</th>
+          <th>sáb</th>
+          <th>dom</th>
+        </tr>
+      </thead>
+      <tbody id="calendario-cuerpo"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

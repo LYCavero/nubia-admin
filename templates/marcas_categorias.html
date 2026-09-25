@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block titulo %}Marcas y categorías{% endblock %}
+
+{% block contenido %}
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-tags"></i> Marcas y categorías</h1>
+    <p>Gestiona las marcas y categorías que organizan el catálogo de productos.</p>
+  </div>
+</div>
+
+<div class="admin-stats admin-stats-2">
+  <div class="admin-stat-card admin-stat-pink">
+    <div class="ic"><i class="ti ti-award"></i></div>
+    <p class="num" id="stat-total-marcas">0</p>
+    <p class="lbl">Marcas totales</p>
+  </div>
+  <div class="admin-stat-card admin-stat-purple">
+    <div class="ic"><i class="ti ti-tags"></i></div>
+    <p class="num" id="stat-total-categorias">0</p>
+    <p class="lbl">Categorías totales</p>
+  </div>
+</div>
+
+<ul class="nav nav-tabs" id="tabs-marcas-categorias" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="tab-marcas-btn" data-bs-toggle="tab" data-bs-target="#tab-marcas"
+      type="button" role="tab" aria-controls="tab-marcas" aria-selected="true">
+      Marcas
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab-categorias-btn" data-bs-toggle="tab" data-bs-target="#tab-categorias"
+      type="button" role="tab" aria-controls="tab-categorias" aria-selected="false">
+      Categorías
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content pt-3">
+  <!-- MARCAS -->
+  <div class="tab-pane fade show active" id="tab-marcas" role="tabpanel" aria-labelledby="tab-marcas-btn">
+    <div class="admin-toolbar-end">
+      <button type="button" class="admin-btn-new" id="btn-nueva-marca">
+        <i class="ti ti-plus"></i> Nueva marca
+      </button>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <h2>Listado de marcas</h2>
+        <span id="contador-marcas">0 resultados</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>País de origen</th>
+              <th>Productos</th>
+              <th style="text-align:right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-marcas">
+            <tr><td colspan="4" class="admin-empty">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <div class="tab-pane fade" id="tab-categorias" role="tabpanel" aria-labelledby="tab-categorias-btn">
+    <div class="admin-toolbar-end">
+      <button type="button" class="admin-btn-new" id="btn-nueva-categoria">
+        <i class="ti ti-plus"></i> Nueva categoría
+      </button>
+    </div>
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <h2>Listado de categorías</h2>
+        <span id="contador-categorias">0 resultados</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Productos</th>
+              <th style="text-align:right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-categorias">
+            <tr><td colspan="4" class="admin-empty">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR MARCA -->
+<div class="admin-overlay" id="modal-marca">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+    <h3 id="modal-marca-titulo">Nueva marca</h3>
+    <p class="admin-desc">Completa los datos de la marca y guarda los cambios.</p>
+
+    <form id="form-marca">
+      <div class="admin-form-error d-none" id="marca-form-error"></div>
+      <div class="admin-field">
+        <label for="marca-nombre">Nombre</label>
+        <input type="text" id="marca-nombre" required>
+      </div>
+      <div class="admin-field">
+        <label for="marca-pais-origen">País de origen</label>
+        <input type="text" id="marca-pais-origen">
+      </div>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="marca-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR CATEGORÍA -->
+<div class="admin-overlay" id="modal-categoria">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+    <h3 id="modal-categoria-titulo">Nueva categoría</h3>
+    <p class="admin-desc">Completa los datos de la categoría y guarda los cambios.</p>
+
+    <form id="form-categoria">
+      <div class="admin-form-error d-none" id="categoria-form-error"></div>
+      <div class="admin-field">
+        <label for="categoria-nombre">Nombre</label>
+        <input type="text" id="categoria-nombre" required>
+      </div>
+      <div class="admin-field">
+        <label for="categoria-descripcion">Descripción</label>
+        <textarea id="categoria-descripcion" rows="2"></textarea>
+      </div>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="categoria-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/marcas_categorias.js') }}"></script>
+{% endblock %}
