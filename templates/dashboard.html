@@ -43,11 +43,18 @@
     </div>
   </div>
   <div class="col-6 col-xl-4">
-    <div class="stat-card stat-amber">
+    <a href="{{ url_for('alertas') }}" class="stat-card stat-amber stat-card-link">
       <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
       <p class="stat-title">Productos con bajo stock</p>
       <h3 class="stat-value" id="stat-productos-bajo-stock">—</h3>
-    </div>
+    </a>
+  </div>
+  <div class="col-6 col-xl-4">
+    <a href="{{ url_for('alertas') }}" class="stat-card stat-mint stat-card-link">
+      <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+      <p class="stat-title">Lotes por vencer (30 días)</p>
+      <h3 class="stat-value" id="stat-lotes-por-vencer">—</h3>
+    </a>
   </div>
 </section>
 

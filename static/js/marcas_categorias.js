@@ -13,9 +13,6 @@ let marcaEditandoId = null;
 let categoriaEditandoId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarMarcas();
-  cargarCategorias();
-
   document.getElementById('btn-nueva-marca').addEventListener('click', abrirModalCrearMarca);
   document.getElementById('form-marca').addEventListener('submit', guardarMarca);
   document.getElementById('marca-modal-cancelar').addEventListener('click', () => ocultarModal('modal-marca'));
@@ -23,6 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-nueva-categoria').addEventListener('click', abrirModalCrearCategoria);
   document.getElementById('form-categoria').addEventListener('submit', guardarCategoria);
   document.getElementById('categoria-modal-cancelar').addEventListener('click', () => ocultarModal('modal-categoria'));
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarMarcas();
+    cargarCategorias();
+  });
 });
 
 function actualizarStatsMarcasCategorias() {
@@ -140,7 +147,12 @@ async function guardarMarca(evento) {
 }
 
 async function eliminarMarca(idMarca) {
-  if (!confirm('¿Eliminar esta marca? Esta acción no se puede deshacer.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Eliminar marca',
+    mensaje: '¿Eliminar esta marca? Esta acción no se puede deshacer.',
+    textoConfirmar: 'Eliminar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/marcas/${idMarca}`, { method: 'DELETE' });
@@ -267,7 +279,12 @@ async function guardarCategoria(evento) {
 }
 
 async function eliminarCategoria(idCategoria) {
-  if (!confirm('¿Eliminar esta categoría? Esta acción no se puede deshacer.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Eliminar categoría',
+    mensaje: '¿Eliminar esta categoría? Esta acción no se puede deshacer.',
+    textoConfirmar: 'Eliminar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/categorias/${idCategoria}`, { method: 'DELETE' });

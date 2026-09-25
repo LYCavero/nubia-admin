@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block titulo %}Alertas{% endblock %}
+
+{% block contenido %}
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-bell"></i> Alertas de inventario</h1>
+    <p>Productos con stock bajo el mínimo y lotes próximos a vencer.</p>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  <div class="admin-field" style="max-width:240px; margin-bottom:0;">
+    <label for="filtro-dias">Ventana de vencimiento (días)</label>
+    <input type="number" id="filtro-dias" min="1" max="365" value="30">
+  </div>
+</div>
+
+<div class="admin-stats admin-stats-2">
+  <div class="admin-stat-card admin-stat-orange">
+    <div class="ic"><i class="ti ti-alert-triangle"></i></div>
+    <p class="num" id="stat-stock-bajo">0</p>
+    <p class="lbl">Productos con stock bajo</p>
+  </div>
+  <div class="admin-stat-card admin-stat-red">
+    <div class="ic"><i class="ti ti-hourglass"></i></div>
+    <p class="num" id="stat-por-vencer">0</p>
+    <p class="lbl">Lotes por vencer</p>
+  </div>
+</div>
+
+<div class="admin-card" style="margin-bottom:20px;">
+  <div class="admin-card-head">
+    <h2>Stock bajo el mínimo</h2>
+    <span id="contador-stock-bajo">0 productos</span>
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Stock actual</th>
+          <th>Stock mínimo</th>
+          <th style="text-align:right;">Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-stock-bajo">
+        <tr><td colspan="4" class="admin-empty">Cargando…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Lotes por vencer</h2>
+    <span id="contador-por-vencer">0 lotes</span>
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Lote</th>
+          <th>Vencimiento</th>
+          <th>Cantidad</th>
+          <th>Estado</th>
+          <th style="text-align:right;">Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-por-vencer">
+        <tr><td colspan="6" class="admin-empty">Cargando…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+{% endblock %}

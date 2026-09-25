@@ -115,6 +115,76 @@ pantallas, ese CRUD mock debe reemplazarse por llamadas reales a la API.
   con markup Bootstrap genérico (tablas, modales o toasts de Bootstrap):
   ver "## Convenciones de diseño".
 
+## Roles internos y control de acceso (Sprint 2)
+
+Desde S2-T6 el panel acepta cualquier rol interno (Administrador, Personal,
+Gerencia, Especialista; Cliente no puede loguearse). `static/js/shell.js`
+declara `MODULOS_POR_ROL`, el único lugar del frontend con el mapa
+módulo→roles permitidos, espejo de los grupos de permiso del backend
+(`Rol.INTERNOS`/`GESTION_CATALOGO`/`GESTION_USUARIOS` en
+`Integrador-software-Sistema-ecommerce/app/models.py`): Administrador ve
+todo; Personal ve dashboard, productos, marcas/categorías, inventario y
+alertas; Gerencia y Especialista solo ven el dashboard (reportes y agenda
+llegan en Sprint 4/5). Tras `GET /auth/me`, `shell.js` oculta del sidebar
+los enlaces (`[data-modulo]`) que el rol no puede usar y, si la pantalla
+actual (`<body data-modulo="...">`, igual al endpoint de Flask) no está
+permitida, reemplaza el contenido por un estado "sin acceso" con los
+componentes `admin-page-header`/`admin-card`/`admin-empty` de esta misma
+sección. Es solo cosmético: la guardia real sigue siendo el 404 opaco de
+`requiere_rol` en el backend. El rol logueado se muestra en el bloque de
+usuario de la topbar (`#rol-usuario`).
+
+`/dashboard` deja de pedir `/admin/usuarios` y `/admin/productos` (ambos
+restringidos a GESTION_USUARIOS/GESTION_CATALOGO) y pasa a
+`GET /admin/resumen` (`Rol.INTERNOS`, así que Gerencia y Especialista
+también obtienen datos reales); agrega la tarjeta "Lotes por vencer (30
+días)", y esa tarjeta y la de "Productos con bajo stock" enlazan a
+`/alertas` (`.stat-card-link` en `static/css/dashboard.css`).
+
+## Pantalla de inventario (S2-T7)
+
+`/inventario` (HU05 salidas, HU06 lotes, HU08 ajustes) empieza con un
+buscador de producto (`static/js/inventario.js`) que filtra en memoria la
+lista de productos activos ya cargada (`GET /admin/productos?activo=true`,
+una sola vez); no golpea la API en cada tecla. Al elegir un producto (clic
+en el desplegable o `?producto=<id>` en la URL, usado por `/alertas`) se
+pintan: sus datos y 3 botones de acción (ingreso de lote, salida, ajuste,
+cada uno en su propio modal `admin-overlay`), tarjetas de stock
+actual/lotes activos/movimientos hoy, la tabla de lotes (badge de días
+para vencer, mismo criterio que HU07: rojo si venció, naranja si ≤30 días)
+y el kardex paginado con filtros de producto/tipo/fechas (los `<input
+type="date">` de esos filtros usan `.admin-input-date`, agregada a
+`admin.css` en el pase de E2E de S2-T10 porque `.admin-filters select` no
+alcanzaba a los inputs de fecha y quedaban con el estilo nativo del
+navegador). El selector de
+producto y el bloque de acciones no encajan en ningún componente
+reutilizable de `admin.css`, así que viven en `static/css/inventario.css`
+propio de esta pantalla; la paginación (`.admin-pagination`) sí se agregó a
+`admin.css` porque es un componente genérico de lista, reutilizable por
+cualquier pantalla futura con resultados paginados.
+
+## Pantalla de alertas (S2-T8)
+
+`/alertas` (HU07) es una sola llamada, `GET /admin/alertas?dias=N`
+(`static/js/alertas.js`, 30 por defecto, rango 1-365), con dos tablas:
+"Stock bajo el mínimo" y "Lotes por vencer" (el backend ya los ordena por
+fecha de vencimiento ascendente, así que los vencidos —badge rojo— quedan
+primero de forma natural; los que vencen en 30 días o menos usan el badge
+naranja, igual que en `/inventario`). Cada fila enlaza a
+`/inventario?producto=<id>`, que preselecciona ese producto. Las tarjetas
+de stock bajo/lotes por vencer del dashboard (S2-T6) también enlazan acá.
+
+## Correcciones en productos (S2-T9)
+
+`cargarProductos()` en `static/js/productos.js` ahora descarta cualquier
+respuesta que llegue después de que el propio buscador/filtro disparó una
+llamada más nueva (contador de secuencia `secuenciaProductos`), para que
+una respuesta lenta de un filtro anterior nunca pise el resultado del
+filtro actual. `desactivarProducto`/`reactivarProducto` (y, en
+`usuarios.js`/`marcas_categorias.js`, sus equivalentes) dejaron de usar
+`confirm()` nativo: ver `confirmarAccion` en "Catálogo de componentes"
+arriba.
+
 ## Convenciones de diseño
 
 Decisión tomada el 23/09/2026 (T8–T9 de `odd/tasks/sprint-1-admin.md`): las
@@ -307,6 +377,27 @@ Toast: uno solo por documento, ya declarado en `base.html`
 (`#admin-toast`); nunca crear un `.admin-toast` por pantalla. Se dispara con
 `mostrarToast(mensaje, 'exito' | 'error')` de `admin-common.js`.
 
+Confirmación (S2-T9): un solo modal por documento, ya declarado en
+`base.html` (`#admin-confirmacion`), reemplazo del `confirm()` nativo del
+navegador en toda la app (desactivar/reactivar producto o usuario, eliminar
+marca o categoría). Se dispara con `confirmarAccion({ titulo, mensaje,
+textoConfirmar, peligroso })` de `admin-common.js`, que devuelve una
+`Promise<boolean>` (`true` si el usuario confirma). `peligroso` (por
+defecto `true`) pinta el ícono y el botón de aceptar en rojo
+(`admin-modal-icon-warn` / `admin-btn-danger`); en `false` usa los tonos
+neutros del modal de edición (`admin-modal-icon-edit`), útil para acciones
+no destructivas como reactivar. Nunca usar `confirm()`/`alert()` nativos en
+una pantalla de administración.
+
+```js
+const confirmado = await confirmarAccion({
+  titulo: 'Desactivar producto',
+  mensaje: '¿Desactivar este producto? Dejará de mostrarse en el catálogo público.',
+  textoConfirmar: 'Desactivar',
+});
+if (!confirmado) return;
+```
+
 Estado vacío: `<td class="admin-empty"><i class="ti ti-mood-empty"></i>Mensaje…</td>` dentro de la fila de la tabla.
 
 ### Reglas
@@ -345,3 +436,23 @@ Estado vacío: `<td class="admin-empty"><i class="ti ti-mood-empty"></i>Mensaje�
    ningún componente de `admin.css`), va en un `static/css/<pantalla>.css`
    propio, cargado desde `{% block estilos %}`; no agregar reglas de una
    sola pantalla a `admin.css`.
+
+## Idioma del proyecto
+
+Decisión del equipo (24/09/2026): todo lo que se escribe para el proyecto va en
+**español neutro**, tuteando ("tú", nunca voseo):
+
+- **Mensajes de commit**: se mantiene el prefijo de Conventional Commits en
+  inglés (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`), porque
+  es un estándar, pero la descripción va en español y en modo imperativo o
+  descriptivo corto. Ejemplo: `feat: agrega el registro de citas`,
+  `fix: evita que el stock quede negativo en los ajustes`.
+- **Títulos y descripciones de pull requests**, READMEs, `CLAUDE.md`,
+  documentos de tareas (`odd/tasks/*.md`), comentarios del código y textos
+  de la interfaz: en español.
+- Los identificadores del código siguen la convención que ya usa el repo
+  (nombres en español como `crear_producto`, `cargarProductos`).
+- Los commits anteriores al 24/09/2026 están en inglés y **no se
+  reescriben**: cambiarlos obligaría a reescribir la historia de ramas
+  compartidas. El mensaje automático de GitHub al mergear ("Merge pull
+  request #N from…") tampoco se modifica.

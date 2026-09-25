@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inventario{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inventario.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-package"></i> Inventario</h1>
+    <p>Busca un producto para registrar ingresos, salidas y ajustes, y revisar sus lotes y su kardex.</p>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  <div class="admin-search admin-buscador-producto">
+    <i class="ti ti-search"></i>
+    <input type="text" id="buscador-producto" placeholder="Buscar producto por nombre o SKU…" autocomplete="off">
+    <div class="admin-dropdown-resultados" id="resultados-producto"></div>
+  </div>
+</div>
+
+<!-- PRODUCTO SELECCIONADO -->
+<div class="admin-card" id="tarjeta-producto-seleccionado" style="display:none; margin-bottom:20px;">
+  <div class="admin-card-head">
+    <h2 id="producto-seleccionado-nombre">—</h2>
+    <span id="producto-seleccionado-sku"></span>
+  </div>
+  <div class="inventario-resumen-producto">
+    <div>
+      <p class="admin-cell-sub" style="margin:0;">Stock actual / mínimo</p>
+      <p class="admin-cell-title" style="font-size:18px;" id="producto-seleccionado-stock">— / —</p>
+    </div>
+    <div class="inventario-acciones">
+      <button type="button" class="admin-btn-new" id="btn-abrir-ingreso">
+        <i class="ti ti-package-import"></i> Registrar ingreso
+      </button>
+      <button type="button" class="admin-btn-secondary" id="btn-abrir-salida">
+        <i class="ti ti-package-export"></i> Registrar salida
+      </button>
+      <button type="button" class="admin-btn-secondary" id="btn-abrir-ajuste">
+        <i class="ti ti-adjustments-horizontal"></i> Registrar ajuste
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TARJETAS DE ESTADÍSTICA -->
+<div class="admin-stats admin-stats-3" id="stats-inventario" style="display:none;">
+  <div class="admin-stat-card admin-stat-pink">
+    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <p class="num" id="stat-stock-actual">0</p>
+    <p class="lbl">Stock actual</p>
+  </div>
+  <div class="admin-stat-card admin-stat-green">
+    <div class="ic"><i class="ti ti-stack-2"></i></div>
+    <p class="num" id="stat-lotes-activos">0</p>
+    <p class="lbl">Lotes activos</p>
+  </div>
+  <div class="admin-stat-card admin-stat-purple">
+    <div class="ic"><i class="ti ti-history"></i></div>
+    <p class="num" id="stat-movimientos-hoy">0</p>
+    <p class="lbl">Movimientos hoy</p>
+  </div>
+</div>
+
+<!-- LOTES -->
+<div class="admin-card" id="tarjeta-lotes" style="display:none; margin-bottom:20px;">
+  <div class="admin-card-head">
+    <h2>Lotes</h2>
+    <span id="contador-lotes">0 lotes</span>
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Ingreso</th>
+          <th>Vencimiento</th>
+          <th>Cant. inicial</th>
+          <th>Cant. actual</th>
+          <th>Vence en</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-lotes">
+        <tr><td colspan="6" class="admin-empty">Selecciona un producto para ver sus lotes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- KARDEX -->
+<div class="admin-card" id="tarjeta-kardex" style="display:none;">
+  <div class="admin-card-head">
+    <h2>Kardex</h2>
+    <span id="contador-kardex">0 movimientos</span>
+  </div>
+  <div class="inventario-kardex-filtros admin-filters">
+    <select id="kardex-filtro-producto">
+      <option value="">Todos los productos</option>
+    </select>
+    <select id="kardex-filtro-tipo">
+      <option value="">Todos los tipos</option>
+      <option value="Entrada">Entrada</option>
+      <option value="Salida">Salida</option>
+      <option value="Ajuste">Ajuste</option>
+    </select>
+    <input type="date" id="kardex-filtro-desde" title="Desde" class="admin-input-date">
+    <input type="date" id="kardex-filtro-hasta" title="Hasta" class="admin-input-date">
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Producto</th>
+          <th>Lote</th>
+          <th>Tipo</th>
+          <th>Cantidad</th>
+          <th>Stock ant. → nuevo</th>
+          <th>Motivo</th>
+          <th>Usuario</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-kardex">
+        <tr><td colspan="8" class="admin-empty">Selecciona un producto para ver su kardex.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-pagination" id="paginacion-kardex"></div>
+</div>
+
+<!-- MODAL INGRESO (registro de lote) -->
+<div class="admin-overlay" id="modal-ingreso">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-package-import"></i></div>
+    <h3>Registrar ingreso de lote</h3>
+    <p class="admin-desc" id="ingreso-producto-nombre">Producto</p>
+
+    <form id="form-ingreso">
+      <div class="admin-form-error d-none" id="ingreso-form-error"></div>
+
+      <div class="admin-field">
+        <label for="ingreso-codigo-lote">Código de lote</label>
+        <input type="text" id="ingreso-codigo-lote" required>
+      </div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="ingreso-cantidad">Cantidad</label>
+          <input type="number" step="1" min="1" id="ingreso-cantidad" required>
+        </div>
+        <div class="admin-field">
+          <label for="ingreso-vencimiento">Fecha de vencimiento</label>
+          <input type="date" id="ingreso-vencimiento" required>
+        </div>
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="ingreso-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL SALIDA -->
+<div class="admin-overlay" id="modal-salida">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-warn"><i class="ti ti-package-export"></i></div>
+    <h3>Registrar salida</h3>
+    <p class="admin-desc" id="salida-producto-nombre">Producto</p>
+
+    <form id="form-salida">
+      <div class="admin-form-error d-none" id="salida-form-error"></div>
+
+      <div class="admin-field">
+        <label for="salida-cantidad">Cantidad</label>
+        <input type="number" step="1" min="1" id="salida-cantidad" required>
+      </div>
+
+      <div class="admin-field">
+        <label for="salida-motivo">Motivo</label>
+        <textarea id="salida-motivo" rows="2" required></textarea>
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="salida-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL AJUSTE -->
+<div class="admin-overlay" id="modal-ajuste">
+  <div class="admin-modal">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-adjustments-horizontal"></i></div>
+    <h3>Registrar ajuste de inventario</h3>
+    <p class="admin-desc" id="ajuste-producto-nombre">Producto</p>
+
+    <form id="form-ajuste">
+      <div class="admin-form-error d-none" id="ajuste-form-error"></div>
+
+      <div class="admin-fields-row">
+        <div class="admin-field">
+          <label for="ajuste-cantidad">Cantidad (+ hallazgo, − merma)</label>
+          <input type="number" step="1" id="ajuste-cantidad" required>
+        </div>
+        <div class="admin-field">
+          <label for="ajuste-lote">Lote (opcional)</label>
+          <select id="ajuste-lote">
+            <option value="">Sin lote específico</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="ajuste-motivo">Motivo (mínimo 5 caracteres)</label>
+        <textarea id="ajuste-motivo" rows="2" required></textarea>
+      </div>
+
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="ajuste-modal-cancelar">Cancelar</button>
+        <button type="submit" class="admin-btn-primary">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventario.js') }}"></script>
+{% endblock %}

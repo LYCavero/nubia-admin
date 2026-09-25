@@ -11,9 +11,6 @@ let rolesCache = [];
 let usuarioEditandoId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarRoles();
-  cargarUsuarios();
-
   document.getElementById('btn-nuevo-usuario').addEventListener('click', abrirModalCrearUsuario);
   document.getElementById('form-usuario').addEventListener('submit', guardarUsuario);
   document.getElementById('usuario-modal-cancelar').addEventListener('click', () => ocultarModal('modal-usuario'));
@@ -21,6 +18,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filtro-busqueda').addEventListener('input', debounce(cargarUsuarios, 350));
   document.getElementById('filtro-rol').addEventListener('change', cargarUsuarios);
   document.getElementById('filtro-estado').addEventListener('change', cargarUsuarios);
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarRoles();
+    cargarUsuarios();
+  });
 });
 
 async function cargarRoles() {
@@ -193,7 +200,12 @@ async function guardarUsuario(evento) {
 }
 
 async function desactivarUsuario(idUsuario) {
-  if (!confirm('¿Desactivar este usuario? No podrá volver a iniciar sesión hasta que lo reactives.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Desactivar usuario',
+    mensaje: '¿Desactivar este usuario? No podrá volver a iniciar sesión hasta que lo reactives.',
+    textoConfirmar: 'Desactivar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/usuarios/${idUsuario}`, { method: 'DELETE' });
@@ -211,7 +223,13 @@ async function desactivarUsuario(idUsuario) {
 }
 
 async function reactivarUsuario(idUsuario) {
-  if (!confirm('¿Reactivar este usuario?')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Reactivar usuario',
+    mensaje: '¿Reactivar este usuario?',
+    textoConfirmar: 'Reactivar',
+    peligroso: false,
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/usuarios/${idUsuario}`, {
