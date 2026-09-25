@@ -13,11 +13,13 @@ let productosCache = [];
 let categoriasCache = [];
 let marcasCache = [];
 let productoEditandoId = null;
+// Número de secuencia de la última petición de cargarProductos() disparada.
+// Si el usuario escribe en el buscador o cambia un filtro antes de que
+// responda una llamada anterior más lenta, esa respuesta llega "vieja" y no
+// debe pisar el resultado del filtro más nuevo (S2-T9).
+let secuenciaProductos = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarCategoriasYMarcas();
-  cargarProductos();
-
   document.getElementById('btn-nuevo-producto').addEventListener('click', abrirModalCrearProducto);
   document.getElementById('form-producto').addEventListener('submit', guardarProducto);
   document.getElementById('producto-modal-cancelar').addEventListener('click', () => ocultarModal('modal-producto'));
@@ -26,6 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('filtro-categoria').addEventListener('change', cargarProductos);
   document.getElementById('filtro-marca').addEventListener('change', cargarProductos);
   document.getElementById('filtro-estado').addEventListener('change', cargarProductos);
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). Los listeners de arriba se
+  // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
+  // reemplaza este contenido si el modulo termina prohibido.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarCategoriasYMarcas();
+    cargarProductos();
+  });
 });
 
 async function cargarCategoriasYMarcas() {
@@ -68,10 +80,15 @@ function construirQueryProductos() {
 async function cargarProductos() {
   const tbody = document.getElementById('tabla-productos');
   tbody.innerHTML = '<tr><td colspan="7" class="admin-empty">Cargando…</td></tr>';
+  const secuenciaActual = ++secuenciaProductos;
 
   try {
     const respuesta = await apiFetch(`/admin/productos${construirQueryProductos()}`);
     const cuerpo = await respuesta.json();
+
+    // Llegó una respuesta más nueva mientras esta estaba en vuelo: se ignora
+    // esta, ya obsoleta, para no pisar el filtro actual con datos viejos.
+    if (secuenciaActual !== secuenciaProductos) return;
 
     if (!respuesta.ok || !cuerpo.success) {
       tbody.innerHTML = `<tr><td colspan="7" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudieron cargar los productos.')}</td></tr>`;
@@ -81,6 +98,7 @@ async function cargarProductos() {
     productosCache = cuerpo.data;
     renderizarTablaProductos();
   } catch (error) {
+    if (secuenciaActual !== secuenciaProductos) return;
     tbody.innerHTML = '<tr><td colspan="7" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
   }
 }
@@ -214,7 +232,12 @@ async function guardarProducto(evento) {
 }
 
 async function desactivarProducto(idProducto) {
-  if (!confirm('¿Desactivar este producto? Dejará de mostrarse en el catálogo público.')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Desactivar producto',
+    mensaje: '¿Desactivar este producto? Dejará de mostrarse en el catálogo público.',
+    textoConfirmar: 'Desactivar',
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/productos/${idProducto}`, { method: 'DELETE' });
@@ -232,7 +255,13 @@ async function desactivarProducto(idProducto) {
 }
 
 async function reactivarProducto(idProducto) {
-  if (!confirm('¿Reactivar este producto?')) return;
+  const confirmado = await confirmarAccion({
+    titulo: 'Reactivar producto',
+    mensaje: '¿Reactivar este producto?',
+    textoConfirmar: 'Reactivar',
+    peligroso: false,
+  });
+  if (!confirmado) return;
 
   try {
     const respuesta = await apiFetch(`/admin/productos/${idProducto}`, {

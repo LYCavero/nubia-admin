@@ -3,13 +3,14 @@
  * legacy/templates/dashboard.html (diseño de Abel), con datos reales donde
  * ya existe un endpoint y un estado vacío honesto donde no:
  *
- * - Usuarios/clientes/administradores: GET /admin/usuarios (rama
- *   feat/admin-catalog-api, app/api/admin/usuarios.py). Cliente y
- *   Administrador se distinguen por `rol` (nombre_rol), no por un id_rol
- *   fijo.
- * - Productos: GET /admin/productos (app/api/admin/productos.py). "Bajo
- *   stock" se calcula en el cliente igual que en productos.js
- *   (stock_actual <= stock_minimo), porque el endpoint no trae ese filtro.
+ * - Usuarios/clientes/administradores/productos/lotes por vencer: GET
+ *   /admin/resumen (rama feat/inventory-api, app/api/admin/resumen.py, S2-T1).
+ *   Disponible para cualquier rol interno (Administrador, Personal,
+ *   Gerencia, Especialista), a diferencia de /admin/usuarios y
+ *   /admin/productos que antes alimentaban esta pantalla y están
+ *   restringidos a GESTION_USUARIOS/GESTION_CATALOGO: por eso Gerencia y
+ *   Especialista (que solo ven este módulo) ahora sí obtienen datos reales
+ *   en vez de tarjetas en "—".
  * - Citas, ingresos y reporte semanal: ningún endpoint existe todavía
  *   (Sprint 4: agenda de citas HU12–HU14; Sprint 5: reportes HU16). Estas
  *   tarjetas y paneles muestran "—" y una nota, nunca un número inventado.
@@ -18,9 +19,17 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarSaludoUsuario();
-  cargarEstadisticas();
   renderizarCalendarioMesActual();
+
+  // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
+  // permitido para este modulo (ver shell.js). En la practica "dashboard"
+  // esta permitido para los cuatro roles internos, pero se aplica el mismo
+  // chequeo que en el resto de pantallas por consistencia.
+  accesoPermitido.then((permitido) => {
+    if (!permitido) return;
+    cargarSaludoUsuario();
+    cargarResumen();
+  });
 });
 
 async function cargarSaludoUsuario() {
@@ -42,49 +51,30 @@ async function cargarSaludoUsuario() {
   }
 }
 
-async function cargarEstadisticas() {
+async function cargarResumen() {
   try {
-    const [respUsuarios, respProductos] = await Promise.all([
-      apiFetch('/admin/usuarios'),
-      apiFetch('/admin/productos'),
-    ]);
+    const respuesta = await apiFetch('/admin/resumen');
+    if (!respuesta.ok) return;
 
-    if (respUsuarios.ok) {
-      const cuerpoUsuarios = await respUsuarios.json();
-      if (cuerpoUsuarios.success) {
-        pintarEstadisticasUsuarios(cuerpoUsuarios.data);
-      }
-    }
+    const cuerpo = await respuesta.json();
+    if (!cuerpo.success) return;
 
-    if (respProductos.ok) {
-      const cuerpoProductos = await respProductos.json();
-      if (cuerpoProductos.success) {
-        pintarEstadisticasProductos(cuerpoProductos.data);
-      }
-    }
+    pintarResumen(cuerpo.data);
   } catch (error) {
     // Sin conexión con el backend: las tarjetas quedan en "—", no se rompe
     // el resto del panel (calendario y saludo siguen funcionando).
   }
 }
 
-function pintarEstadisticasUsuarios(usuarios) {
-  const clientes = usuarios.filter((u) => u.rol === 'Cliente').length;
-  const administradores = usuarios.filter((u) => u.rol === 'Administrador').length;
-
-  document.getElementById('stat-usuarios').textContent = usuarios.length;
-  document.getElementById('stat-clientes').textContent = clientes;
-  document.getElementById('stat-administradores').textContent = administradores;
-}
-
-function pintarEstadisticasProductos(productos) {
-  const activos = productos.filter((p) => p.activo).length;
-  const bajoStock = productos.filter((p) => Number(p.stock_actual) <= Number(p.stock_minimo)).length;
-
-  document.getElementById('stat-productos-total').textContent = productos.length;
-  document.getElementById('stat-productos-activos').textContent = activos;
-  document.getElementById('stat-productos-bajo-stock').textContent = bajoStock;
-  document.getElementById('wm-productos-total').textContent = `${productos.length} Total`;
+function pintarResumen(resumen) {
+  document.getElementById('stat-usuarios').textContent = resumen.usuarios_total;
+  document.getElementById('stat-clientes').textContent = resumen.clientes_total;
+  document.getElementById('stat-administradores').textContent = resumen.administradores_total;
+  document.getElementById('stat-productos-total').textContent = resumen.productos_total;
+  document.getElementById('stat-productos-activos').textContent = resumen.productos_activos;
+  document.getElementById('stat-productos-bajo-stock').textContent = resumen.productos_bajo_stock;
+  document.getElementById('stat-lotes-por-vencer').textContent = resumen.lotes_por_vencer;
+  document.getElementById('wm-productos-total').textContent = `${resumen.productos_total} Total`;
 }
 
 /** Pinta el mes calendario actual (sin citas: ningún endpoint de agenda existe todavía). */

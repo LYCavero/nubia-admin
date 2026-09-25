@@ -80,6 +80,56 @@ document.addEventListener('click', (evento) => {
   }
 });
 
+/**
+ * Reemplazo del `confirm()` nativo del navegador con el modal del sistema
+ * de diseño (`#admin-confirmacion`, declarado una sola vez en base.html).
+ * Devuelve una Promise<boolean>: true si el usuario confirma, false si
+ * cancela, cierra el modal por el fondo, o si `#admin-confirmacion` no
+ * existe en la página (entonces cae al `confirm()` nativo en vez de
+ * bloquear la acción). `peligroso` (true por defecto) pinta el ícono y el
+ * botón de aceptar en rojo (`admin-modal-icon-warn` / `admin-btn-danger`);
+ * en falso usa los tonos neutros del modal de edición.
+ */
+function confirmarAccion({ titulo = 'Confirmar acción', mensaje = '', textoConfirmar = 'Confirmar', peligroso = true } = {}) {
+  const overlay = document.getElementById('admin-confirmacion');
+  if (!overlay) {
+    return Promise.resolve(window.confirm(mensaje || titulo));
+  }
+
+  return new Promise((resolve) => {
+    document.getElementById('admin-confirmacion-titulo').textContent = titulo;
+    document.getElementById('admin-confirmacion-mensaje').textContent = mensaje;
+
+    const botonAceptar = document.getElementById('admin-confirmacion-aceptar');
+    const botonCancelar = document.getElementById('admin-confirmacion-cancelar');
+    const icono = document.getElementById('admin-confirmacion-icono');
+
+    botonAceptar.textContent = textoConfirmar;
+    botonAceptar.classList.toggle('admin-btn-danger', peligroso);
+    icono.classList.toggle('admin-modal-icon-warn', peligroso);
+    icono.classList.toggle('admin-modal-icon-edit', !peligroso);
+
+    const finalizar = (resultado) => {
+      ocultarModal('admin-confirmacion');
+      botonAceptar.removeEventListener('click', alAceptar);
+      botonCancelar.removeEventListener('click', alCancelar);
+      overlay.removeEventListener('click', alFondo);
+      resolve(resultado);
+    };
+    const alAceptar = () => finalizar(true);
+    const alCancelar = () => finalizar(false);
+    const alFondo = (evento) => {
+      if (evento.target === overlay) finalizar(false);
+    };
+
+    botonAceptar.addEventListener('click', alAceptar);
+    botonCancelar.addEventListener('click', alCancelar);
+    overlay.addEventListener('click', alFondo);
+
+    mostrarModal('admin-confirmacion');
+  });
+}
+
 function mostrarErrorFormulario(elementoId, mensaje) {
   const el = document.getElementById(elementoId);
   if (!el) return;
