@@ -10,9 +10,9 @@ una:
 
 | Repositorio | Rol | Remoto |
 |---|---|---|
-| `Integrador-software-Sistema-ecommerce` | API y acceso a MySQL. Unica pieza que habla con la base de datos. | `git@github-personal:abelmendozaanthony/Integrador-software-Sistema-ecommerce.git` |
-| `nubia-admin` | Este repo. Panel interno: productos, marcas y categorías, usuarios, inventario y alertas. | `git@github-personal:LYCavero/nubia-admin.git` (privado) |
-| `nubia-web` | Frontend publico: catalogo y compra para clientes finales. | `git@github-personal:LYCavero/nubia-web.git` (privado) |
+| `Integrador-software-Sistema-ecommerce` | API y acceso a MySQL. Unica pieza que habla con la base de datos. | `https://github.com/abelmendozaanthony/Integrador-software-Sistema-ecommerce.git` |
+| `nubia-admin` | Este repo. Panel interno: productos, marcas y categorías, usuarios, inventario y alertas. | `https://github.com/LYCavero/nubia-admin.git` (privado) |
+| `nubia-web` | Frontend publico: catalogo y compra para clientes finales. | `https://github.com/LYCavero/nubia-web.git` (privado) |
 
 Orden de arranque (nada funciona sin la capa anterior):
 
@@ -67,7 +67,7 @@ los componentes de `static/css/admin.css` (ver "Convenciones de diseño" en
 ## Cómo levantarlo
 
 Guía paso a paso completa (MySQL, backend, los tres `.env`) en
-`../docs/Guia de instalacion - Nubia.md`. Resumen para quien ya tiene el
+`../docs/Guia de instalacion - Nubia.html` (la misma guía viene dentro del ZIP `../docs/Nubia - Proyecto para instalar.zip`). Resumen para quien ya tiene el
 backend corriendo:
 
 ```powershell
