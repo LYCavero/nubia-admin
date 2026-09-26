@@ -51,6 +51,12 @@ valorizado ni reportes de costo (Sprint 5). Las imágenes hoy solo pueden cargar
 - [x] T5 — Verificación de punta a punta en el navegador y cierre del documento. Ruta: inline.
   Hallazgos corregidos por un writer delegado: backend `93d8c4a`, admin `b46451f`.
 
+- [x] T6 — Guardar en `productos.imagen` solo la ruta (`nubia/productos/<id>.<ext>`) y que el
+  backend arme la URL pública (`imagen_url`) en un solo lugar, para imágenes de Cloudinary y
+  para los nombres locales antiguos. El admin deja de resolver URLs por su cuenta. Pedido por el
+  usuario el 26/09/2026, con los PR #4 (backend) y #6 (admin) todavía abiertos. Ruta: delegado
+  (writer; dos repos). Commits: backend `9cf8cf8`, admin `60cb8a4`.
+
 ## Criterios de aceptación
 
 Los de HU22 y HU03 en `docs/Nubia - Artefactos Scrum (Avance 2).xlsx`.
@@ -101,3 +107,14 @@ Los de HU22 y HU03 en `docs/Nubia - Artefactos Scrum (Avance 2).xlsx`.
   abierto detrás del modal de ingreso.
 - Siguiente: la decisión de push y PR es del usuario. Después siguen los comprobantes (Sprint
   4) y las compras (Sprint 5).
+- 26/09/2026: T6 hecha.
+  - La migración `7c8abbdba720` normalizó 1 fila: la imagen del "Protector Solar Facial SPF50",
+    subida desde el admin, quedó como `nubia/productos/kp112he9vaczvjyikhxy.webp`.
+  - Subir una imagen devuelve `{url, ruta, public_id}`.
+  - `imagen_url` aparece en `GET/PUT /admin/productos` y en `/public/productos`, tanto en el
+    listado como en el detalle.
+  - Las rutas con `..` responden 400.
+  - En el navegador cargan las 17 miniaturas, 16 locales y 1 de Cloudinary (80×80).
+  - Hallazgo sin tocar: las rutas JSON del monolito antiguo (`/api/productos` y
+    `/api/carrito/obtener` en `app/routes.py`) exponen `imagen` sin `imagen_url`. Es código
+    transitorio.
