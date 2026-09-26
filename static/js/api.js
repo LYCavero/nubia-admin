@@ -8,6 +8,9 @@
  */
 
 const NUBIA_TOKEN_KEY = 'nubia_admin_token';
+// Marca de sesión vencida (sessionStorage): guarda la ruta en la que estaba
+// el usuario cuando la API respondió 401. La lee y la borra auth.js.
+const NUBIA_SESION_EXPIRADA_KEY = 'nubia_sesion_expirada';
 
 function getApiBaseUrl() {
   const meta = document.querySelector('meta[name="api-base-url"]');
@@ -47,6 +50,11 @@ async function apiFetch(path, options = {}) {
   const respuesta = await fetch(url, { ...options, headers });
 
   if (respuesta.status === 401) {
+    // Solo es una sesión vencida si había token; el login lo avisa y, al
+    // volver a entrar, regresa a la pantalla en la que estabas.
+    if (token) {
+      sessionStorage.setItem(NUBIA_SESION_EXPIRADA_KEY, window.location.pathname + window.location.search);
+    }
     clearToken();
     window.location.href = '/login';
     return Promise.reject(new Error('Sesión expirada o inválida.'));
