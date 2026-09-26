@@ -1,0 +1,91 @@
+/**
+ * Estilos propios de /kardex (S2 ampliación, HU22/RF16): la barra de filtros
+ * combina el buscador de producto (reutiliza `.admin-buscador-producto` /
+ * `.admin-dropdown-resultados` de admin.css, compartido con /inventario),
+ * los selects de marca/lote/tipo/fecha y los botones «Buscar»/«Limpiar», más
+ * el chip del producto filtrado. Nada de esto encaja en un componente
+ * reutilizable de admin.css (ver "Cómo crear una pantalla nueva" en
+ * CLAUDE.md, paso 4).
+ */
+
+.kardex-toolbar {
+  align-items: center;
+}
+
+.kardex-toolbar-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.kardex-toolbar-acciones button {
+  flex: none;
+  width: auto;
+  padding: 10px 18px;
+}
+
+.kardex-producto-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.kardex-producto-chip button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  padding: 0;
+}
+
+/**
+ * Tabla de movimientos (fix E2E, 1440px): a 1440px de viewport la tabla
+ * quedaba 74px más ancha que su contenedor y recortaba la columna
+ * "Usuario". El scroll horizontal interno de `.table-responsive`
+ * (utilidad de Bootstrap) sigue siendo el fallback para pantallas
+ * angostas; esto solo evita que haga falta a 1440px.
+ */
+
+/* Con un producto filtrado la tarjeta resumen ya lo nombra (ver
+   actualizarResumen en kardex.js), así que esta columna sobra y se oculta
+   para ganar el ancho que necesita "Usuario". */
+.kardex-producto-oculto .kardex-col-producto {
+  display: none;
+}
+
+/* Evita que un número o un monto se parta en dos líneas y ensanche su
+   columna más de lo necesario. */
+.kardex-celda-num {
+  white-space: nowrap;
+}
+
+/* Relleno propio de esta tabla, más ajustado que el genérico de
+   .admin-card (22px), para ganar el resto del ancho que falta a 1440px. */
+.admin-card .kardex-tabla thead th {
+  padding: 12px 14px;
+}
+
+.admin-card .kardex-tabla tbody td {
+  padding: 12px 14px;
+}
+
+@media (max-width: 480px) {
+  .kardex-toolbar-acciones {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .kardex-toolbar-acciones button {
+    width: 100%;
+  }
+}

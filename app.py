@@ -79,5 +79,13 @@ def alertas():
     return render_template("alertas.html")
 
 
+@app.route("/kardex")
+def kardex():
+    """HU22/RF16 (Sprint 2, ampliación): kardex valorizado con filtros y
+    exportación a Excel, separado de `/inventario` como pantalla propia.
+    Misma restricción de rol que `/inventario` (`Rol.GESTION_CATALOGO`)."""
+    return render_template("kardex.html")
+
+
 if __name__ == "__main__":
     app.run(port=5002, debug=True)

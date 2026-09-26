@@ -1,0 +1,73 @@
+/**
+ * Estilos propios de /productos (S2 ampliación, HU03): miniatura de imagen
+ * en el listado y previsualización dentro del modal de creación/edición. No
+ * encajan en ningún componente reutilizable de admin.css (ver "Cómo crear
+ * una pantalla nueva" en CLAUDE.md, paso 4).
+ */
+
+.producto-miniatura {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--gray-light);
+  display: block;
+}
+
+.producto-miniatura-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+/* Envoltorio de la miniatura del listado (fix E2E): permite superponer el
+   estado "sin imagen" sobre el <img> cuando este falla al cargar (imagen
+   local legacy sin el archivo correspondiente), sin ocupar todo el ancho
+   de la celda. */
+.producto-miniatura-wrap {
+  display: inline-block;
+}
+
+.producto-imagen-previsualizacion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.producto-imagen-preview-wrap {
+  position: relative;
+}
+
+.producto-imagen-previsualizacion img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* Tamaño de la previsualización (72px) en vez del de la miniatura del
+   listado (44px, ver .producto-miniatura): mismo estado "sin imagen", solo
+   más grande para que combine con .producto-imagen-previsualizacion img. */
+.producto-imagen-preview-vacia {
+  width: 72px;
+  height: 72px;
+  font-size: 28px;
+}
+
+.producto-imagen-previsualizacion button {
+  flex: none;
+  width: auto;
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.producto-imagen-estado {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}

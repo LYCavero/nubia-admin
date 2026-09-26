@@ -2,6 +2,10 @@
 
 {% block titulo %}Productos{% endblock %}
 
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/productos.css') }}">
+{% endblock %}
+
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
@@ -67,6 +71,7 @@
     <table>
       <thead>
         <tr>
+          <th>Imagen</th>
           <th>Producto</th>
           <th>Categoría</th>
           <th>Marca</th>
@@ -77,7 +82,7 @@
         </tr>
       </thead>
       <tbody id="tabla-productos">
-        <tr><td colspan="7" class="admin-empty">Cargando…</td></tr>
+        <tr><td colspan="8" class="admin-empty">Cargando…</td></tr>
       </tbody>
     </table>
   </div>
@@ -150,8 +155,17 @@
       </div>
 
       <div class="admin-field">
-        <label for="producto-imagen">URL de imagen</label>
-        <input type="text" id="producto-imagen">
+        <label for="producto-imagen-archivo">Imagen</label>
+        <input type="file" id="producto-imagen-archivo" accept=".jpg,.jpeg,.png,.webp">
+        <p class="admin-field-help">JPG, PNG o WEBP, máximo 5 MB.</p>
+        <div class="producto-imagen-previsualizacion" id="producto-imagen-previsualizacion" style="display:none;">
+          <div class="producto-imagen-preview-wrap">
+            <img id="producto-imagen-preview" src="" alt="Previsualización de la imagen del producto" onerror="this.style.display='none'; document.getElementById('producto-imagen-preview-vacia').style.display='flex';">
+            <div class="producto-miniatura producto-miniatura-vacia producto-imagen-preview-vacia" id="producto-imagen-preview-vacia" style="display:none;"><i class="ti ti-photo"></i></div>
+          </div>
+          <button type="button" class="admin-btn-secondary" id="producto-imagen-quitar">Quitar imagen</button>
+        </div>
+        <p class="producto-imagen-estado" id="producto-imagen-estado" style="display:none;"></p>
       </div>
 
       <div class="admin-modal-actions">

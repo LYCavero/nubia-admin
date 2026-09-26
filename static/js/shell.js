@@ -33,6 +33,7 @@ const MODULOS_POR_ROL = {
   productos: ['Administrador', 'Personal'],
   marcas_categorias: ['Administrador', 'Personal'],
   inventario: ['Administrador', 'Personal'],
+  kardex: ['Administrador', 'Personal'],
   alertas: ['Administrador', 'Personal'],
   usuarios: ['Administrador'],
 };

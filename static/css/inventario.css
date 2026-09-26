@@ -1,59 +1,13 @@
 /**
- * Estilos propios de /inventario (S2-T7): el selector de producto con
- * resultados desplegables y el bloque de acciones del producto
- * seleccionado no encajan en ningún componente reutilizable de
- * `admin.css`, así que van acá (ver "Cómo crear una pantalla nueva" en
+ * Estilos propios de /inventario (S2-T7): el bloque de acciones del
+ * producto seleccionado no encaja en ningún componente reutilizable de
+ * `admin.css`, así que va acá (ver "Cómo crear una pantalla nueva" en
  * CLAUDE.md, paso 4). El resto de la pantalla (tarjetas, tabla, badges,
- * modales) usa los componentes `admin-*` compartidos.
+ * modales) usa los componentes `admin-*` compartidos. El buscador de
+ * producto con desplegable (`.admin-buscador-producto` /
+ * `.admin-dropdown-resultados`) se movió a `admin.css` en el pase de S2
+ * ampliación (kardex): ahora lo usa también `/kardex`.
  */
-
-.admin-buscador-producto {
-  position: relative;
-  max-width: 420px;
-}
-
-.admin-dropdown-resultados {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(60, 30, 60, .12);
-  max-height: 280px;
-  overflow-y: auto;
-  z-index: 20;
-  display: none;
-}
-
-.admin-dropdown-resultados.show {
-  display: block;
-}
-
-.admin-dropdown-item {
-  padding: 10px 14px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-
-.admin-dropdown-item:last-child {
-  border-bottom: none;
-}
-
-.admin-dropdown-item:hover {
-  background: var(--pink-light);
-}
-
-.admin-dropdown-item .nombre {
-  font-weight: 600;
-}
-
-.admin-dropdown-item .meta {
-  color: var(--text-muted);
-  font-size: 11.5px;
-}
 
 .inventario-resumen-producto {
   padding: 18px 22px;
@@ -76,8 +30,23 @@
   padding: 11px 18px;
 }
 
-.inventario-kardex-filtros {
-  padding: 0 22px 16px;
+.inventario-link-kardex {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.inventario-link-kardex a {
+  color: var(--pink-dark);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inventario-link-kardex a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 480px) {

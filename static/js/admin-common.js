@@ -23,6 +23,18 @@ function escaparHtml(valor) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Formatea un monto en soles con separador de miles y 2 decimales, ej.
+ * "S/ 1,234.50" (S2 ampliación: kardex valorizado e ingreso con costo). No
+ * usa `toLocaleString('es-PE', ...)` porque los locales es-* invierten los
+ * separadores (punto de millar, coma decimal); se fuerza 'en-US' para
+ * lograr el formato que el equipo acordó.
+ */
+function formatearMoneda(valor) {
+  const numero = Number(valor) || 0;
+  return `S/ ${numero.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
 /** Retrasa la ejecución de `fn` hasta que pasen `espera` ms sin llamadas nuevas. */
 function debounce(fn, espera = 350) {
   let temporizador;

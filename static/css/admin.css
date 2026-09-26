@@ -555,6 +555,59 @@
   color: var(--red);
 }
 
+/* ============ Buscador de producto con desplegable de resultados ============
+   Extraído a admin.css (S2 ampliación, kardex): lo usaban /inventario y
+   /kardex por separado, cada uno con su propia copia; segundo llamador de la
+   misma regla, así que se comparte (regla de extracción #1 del CLAUDE.md del
+   backend, mismo criterio aplicado acá). */
+.admin-buscador-producto {
+  position: relative;
+  max-width: 420px;
+}
+
+.admin-dropdown-resultados {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(60, 30, 60, .12);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 20;
+  display: none;
+}
+
+.admin-dropdown-resultados.show {
+  display: block;
+}
+
+.admin-dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.admin-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.admin-dropdown-item:hover {
+  background: var(--pink-light);
+}
+
+.admin-dropdown-item .nombre {
+  font-weight: 600;
+}
+
+.admin-dropdown-item .meta {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
 /* ============ Paginación ============ */
 .admin-pagination {
   display: flex;
