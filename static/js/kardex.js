@@ -29,6 +29,17 @@ const KARDEX_POR_PAGINA = 10;
 // filtro mas nuevo.
 let secuenciaKardex = 0;
 
+/**
+ * Igual que `formatearMoneda` (admin-common.js), pero un costo nulo o
+ * indefinido (movimiento histórico sin costear todavía, ver
+ * "flask kardex recalcular" en el CLAUDE.md del backend) se muestra como
+ * "—" en vez de "S/ 0.00"; un costo real de 0 sigue mostrándose como
+ * "S/ 0.00".
+ */
+function formatearMonedaOGuion(valor) {
+  return valor === null || valor === undefined ? '—' : formatearMoneda(valor);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const buscador = document.getElementById('kardex-buscador-producto');
   buscador.addEventListener('input', debounce(filtrarProductosDropdown, 200));
@@ -197,7 +208,21 @@ function construirParametrosFiltros() {
   return parametros;
 }
 
+/**
+ * Con un producto filtrado, la tarjeta resumen ya lo nombra, así que la
+ * columna "Producto" sobra y se oculta para que la tabla quepa sin scroll
+ * horizontal a 1440px (fix E2E: era 74px más ancha que su contenedor y
+ * recortaba la columna "Usuario"). Sin filtro, la columna vuelve a
+ * mostrarse porque hace falta para distinguir movimientos de productos
+ * distintos.
+ */
+function actualizarVisibilidadColumnaProducto() {
+  const tabla = document.getElementById('kardex-tabla');
+  if (tabla) tabla.classList.toggle('kardex-producto-oculto', Boolean(productoSeleccionado));
+}
+
 async function cargarKardex(pagina) {
+  actualizarVisibilidadColumnaProducto();
   const miSecuencia = ++secuenciaKardex;
   const tbody = document.getElementById('tabla-kardex');
   tbody.innerHTML = '<tr><td colspan="12" class="admin-empty">Cargando…</td></tr>';
@@ -243,7 +268,7 @@ function actualizarResumen(paginacion) {
   const ultimoMovimiento = kardexCache[0];
   document.getElementById('kardex-resumen-stock').textContent = ultimoMovimiento.stock_nuevo;
   document.getElementById('kardex-resumen-costo-promedio').textContent = formatearMoneda(ultimoMovimiento.costo_promedio);
-  document.getElementById('kardex-resumen-saldo-valorizado').textContent = formatearMoneda(ultimoMovimiento.saldo_valorizado);
+  document.getElementById('kardex-resumen-saldo-valorizado').textContent = formatearMonedaOGuion(ultimoMovimiento.saldo_valorizado);
   document.getElementById('kardex-resumen').style.display = '';
 }
 
@@ -270,19 +295,19 @@ function renderizarKardex(paginacion) {
       return `
       <tr>
         <td>${escaparHtml((movimiento.fecha_movimiento || '').replace('T', ' ').slice(0, 16))}</td>
-        <td>
+        <td class="kardex-col-producto">
           <div class="admin-cell-title">${escaparHtml(movimiento.producto_nombre || '—')}</div>
           <div class="admin-cell-sub">${escaparHtml(movimiento.producto_sku || '—')}</div>
         </td>
         <td>${escaparHtml(movimiento.lote_codigo || '—')}</td>
         <td>${badgeTipoMovimiento(movimiento.tipo_movimiento)}</td>
         <td>${escaparHtml(movimiento.motivo || '—')}</td>
-        <td style="text-align:right;">${esEntrada ? escaparHtml(cantidadAbsoluta) : '—'}</td>
-        <td style="text-align:right;">${!esEntrada ? escaparHtml(cantidadAbsoluta) : '—'}</td>
-        <td style="text-align:right;">${formatearMoneda(movimiento.costo_unitario)}</td>
-        <td style="text-align:right;">${formatearMoneda(movimiento.costo_total)}</td>
-        <td style="text-align:right;">${escaparHtml(movimiento.stock_nuevo)}</td>
-        <td style="text-align:right;">${formatearMoneda(movimiento.saldo_valorizado)}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${esEntrada ? escaparHtml(cantidadAbsoluta) : '—'}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${!esEntrada ? escaparHtml(cantidadAbsoluta) : '—'}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${formatearMonedaOGuion(movimiento.costo_unitario)}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${formatearMonedaOGuion(movimiento.costo_total)}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${escaparHtml(movimiento.stock_nuevo)}</td>
+        <td class="kardex-celda-num" style="text-align:right;">${formatearMonedaOGuion(movimiento.saldo_valorizado)}</td>
         <td>${escaparHtml(movimiento.usuario_nombre || '—')}</td>
       </tr>
     `;

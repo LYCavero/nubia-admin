@@ -186,11 +186,36 @@ function aplicarTransformacionMiniatura(url) {
   return url.replace('/upload/', '/upload/c_fill,w_80,h_80/');
 }
 
+/**
+ * Resuelve el `src` real de una imagen de producto (fix E2E, regresión de
+ * HU03 con productos sembrados antes de Cloudinary): una URL http(s) se usa
+ * tal cual; un nombre de archivo local legacy (sin `/`, `\` ni `..`, ver
+ * `validar_url_imagen` en el backend) se resuelve contra
+ * `<origen del backend>/static/img/productos/<archivo>`. El origen sale de
+ * la misma URL base de la API que ya usa `api.js`, quitándole el sufijo
+ * `/api/v1`; nunca se hardcodea acá.
+ */
+function resolverUrlImagen(imagen) {
+  if (!imagen) return null;
+  if (imagen.startsWith('http://') || imagen.startsWith('https://')) {
+    return imagen;
+  }
+  const origenBackend = getApiBaseUrl().replace(/\/api\/v1\/?$/, '');
+  return `${origenBackend}/static/img/productos/${imagen}`;
+}
+
 function celdaMiniatura(producto) {
   if (!producto.imagen) {
     return '<div class="producto-miniatura producto-miniatura-vacia"><i class="ti ti-photo"></i></div>';
   }
-  return `<img class="producto-miniatura" src="${escaparHtml(aplicarTransformacionMiniatura(producto.imagen))}" alt="${escaparHtml(producto.nombre)}" loading="lazy">`;
+  const src = aplicarTransformacionMiniatura(resolverUrlImagen(producto.imagen));
+  return (
+    '<div class="producto-miniatura-wrap">' +
+    `<img class="producto-miniatura" src="${escaparHtml(src)}" alt="${escaparHtml(producto.nombre)}" loading="lazy" ` +
+    'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+    '<div class="producto-miniatura producto-miniatura-vacia" style="display:none;"><i class="ti ti-photo"></i></div>' +
+    '</div>'
+  );
 }
 
 function validarArchivoImagen(archivo) {
@@ -231,13 +256,21 @@ function quitarImagenProducto() {
 }
 
 function mostrarPrevisualizacionImagen(src) {
-  document.getElementById('producto-imagen-preview').src = src;
+  const imagenPreview = document.getElementById('producto-imagen-preview');
+  // Reinicia el estado de error de una previsualización anterior (producto
+  // sin la imagen local, o archivo eliminado del disco) antes de intentar
+  // cargar la nueva.
+  imagenPreview.style.display = '';
+  document.getElementById('producto-imagen-preview-vacia').style.display = 'none';
+  imagenPreview.src = src;
   document.getElementById('producto-imagen-previsualizacion').style.display = '';
 }
 
 function ocultarPrevisualizacionImagen() {
   document.getElementById('producto-imagen-previsualizacion').style.display = 'none';
+  document.getElementById('producto-imagen-preview').style.display = '';
   document.getElementById('producto-imagen-preview').src = '';
+  document.getElementById('producto-imagen-preview-vacia').style.display = 'none';
 }
 
 function abrirModalCrearProducto() {
@@ -273,7 +306,7 @@ function abrirModalEditarProducto(idProducto) {
   imagenProductoUrl = producto.imagen || null;
   document.getElementById('producto-imagen-archivo').value = '';
   if (imagenProductoUrl) {
-    mostrarPrevisualizacionImagen(imagenProductoUrl);
+    mostrarPrevisualizacionImagen(resolverUrlImagen(imagenProductoUrl));
   } else {
     ocultarPrevisualizacionImagen();
   }

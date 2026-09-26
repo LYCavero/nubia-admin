@@ -159,7 +159,10 @@
         <input type="file" id="producto-imagen-archivo" accept=".jpg,.jpeg,.png,.webp">
         <p class="admin-field-help">JPG, PNG o WEBP, máximo 5 MB.</p>
         <div class="producto-imagen-previsualizacion" id="producto-imagen-previsualizacion" style="display:none;">
-          <img id="producto-imagen-preview" src="" alt="Previsualización de la imagen del producto">
+          <div class="producto-imagen-preview-wrap">
+            <img id="producto-imagen-preview" src="" alt="Previsualización de la imagen del producto" onerror="this.style.display='none'; document.getElementById('producto-imagen-preview-vacia').style.display='flex';">
+            <div class="producto-miniatura producto-miniatura-vacia producto-imagen-preview-vacia" id="producto-imagen-preview-vacia" style="display:none;"><i class="ti ti-photo"></i></div>
+          </div>
           <button type="button" class="admin-btn-secondary" id="producto-imagen-quitar">Quitar imagen</button>
         </div>
         <p class="producto-imagen-estado" id="producto-imagen-estado" style="display:none;"></p>
