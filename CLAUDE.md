@@ -203,6 +203,29 @@ naranja, igual que en `/inventario`). Cada fila enlaza a
 `/inventario?producto=<id>`, que preselecciona ese producto. Las tarjetas
 de stock bajo/lotes por vencer del dashboard (S2-T6) también enlazan acá.
 
+## Imagen de producto: `imagen_url` la resuelve el backend (S2 ampliación T6)
+
+`static/js/productos.js` ya no resuelve por su cuenta la URL de la imagen
+de un producto (esa función auxiliar del lado del cliente se eliminó). El
+backend
+guarda en `imagen` solo una ruta —de Cloudinary (`nubia/productos/...`) o
+un nombre de archivo legacy— y arma la URL pública en un único lugar
+(`app/services/imagenes.py:url_publica_imagen`), expuesta como
+`imagen_url` en cada producto de `GET /admin/productos`. La miniatura de
+la tabla (`celdaMiniatura`) y la vista previa del modal de edición usan
+directamente `producto.imagen_url`; el frontend solo le aplica la
+transformación de miniatura de Cloudinary (`c_fill,w_80,h_80/` insertado
+después de `/upload/`, cuando la URL es de `res.cloudinary.com`) y el
+`onerror` que cae al placeholder si la imagen no carga.
+
+Al subir un archivo nuevo, `POST /admin/productos/imagen` devuelve
+`{url, ruta, public_id}`: `ruta` es lo único que se guarda en el estado
+que se envía como `imagen` del producto; `url` no se usa (la vista previa
+inmediata tras elegir el archivo sale de `URL.createObjectURL`, antes de
+que exista la subida). Si el usuario no toca la imagen al editar, se
+reenvía el valor original de `producto.imagen` sin cambios; "Quitar
+imagen" sigue enviando `null`.
+
 ## Correcciones en productos (S2-T9)
 
 `cargarProductos()` en `static/js/productos.js` ahora descarta cualquier

@@ -10,9 +10,16 @@
  *
  * Imagen del producto (S2 ampliación, HU03): el navegador nunca sube
  * directo a Cloudinary. `POST /admin/productos/imagen` (multipart, campo
- * `imagen`) recibe el archivo, lo valida y devuelve `{url, public_id}`; esa
- * `url` es la que se manda en el `imagen` del producto. Si la subida falla,
- * el modal queda abierto y el producto no se guarda (criterio de HU03).
+ * `imagen`) recibe el archivo, lo valida y devuelve `{url, ruta, public_id}`;
+ * `ruta` es la que se manda en el `imagen` del producto (lo único que el
+ * backend guarda), y `url` solo se usa para la vista previa. Si la subida
+ * falla, el modal queda abierto y el producto no se guarda (criterio de
+ * HU03).
+ *
+ * El backend arma la URL pública en un único lugar
+ * (`app/services/imagenes.py:url_publica_imagen`, Sprint 2 ampliación T6) y
+ * la expone como `imagen_url` en cada producto; este frontend ya no resuelve
+ * esa URL por su cuenta, solo la consume para miniaturas y vista previa.
  */
 
 let productosCache = [];
@@ -20,7 +27,10 @@ let categoriasCache = [];
 let marcasCache = [];
 let productoEditandoId = null;
 let archivoImagenSeleccionado = null;
-let imagenProductoUrl = null;
+// Valor que se envía como `imagen` del producto: una ruta de Cloudinary
+// (`nubia/productos/...`), un nombre de archivo legacy, o `null`. Nunca una
+// URL de vista previa.
+let imagenProductoValor = null;
 // Número de secuencia de la última petición de cargarProductos() disparada.
 // Si el usuario escribe en el buscador o cambia un filtro antes de que
 // responda una llamada anterior más lenta, esa respuesta llega "vieja" y no
@@ -186,29 +196,11 @@ function aplicarTransformacionMiniatura(url) {
   return url.replace('/upload/', '/upload/c_fill,w_80,h_80/');
 }
 
-/**
- * Resuelve el `src` real de una imagen de producto (fix E2E, regresión de
- * HU03 con productos sembrados antes de Cloudinary): una URL http(s) se usa
- * tal cual; un nombre de archivo local legacy (sin `/`, `\` ni `..`, ver
- * `validar_url_imagen` en el backend) se resuelve contra
- * `<origen del backend>/static/img/productos/<archivo>`. El origen sale de
- * la misma URL base de la API que ya usa `api.js`, quitándole el sufijo
- * `/api/v1`; nunca se hardcodea acá.
- */
-function resolverUrlImagen(imagen) {
-  if (!imagen) return null;
-  if (imagen.startsWith('http://') || imagen.startsWith('https://')) {
-    return imagen;
-  }
-  const origenBackend = getApiBaseUrl().replace(/\/api\/v1\/?$/, '');
-  return `${origenBackend}/static/img/productos/${imagen}`;
-}
-
 function celdaMiniatura(producto) {
-  if (!producto.imagen) {
+  if (!producto.imagen_url) {
     return '<div class="producto-miniatura producto-miniatura-vacia"><i class="ti ti-photo"></i></div>';
   }
-  const src = aplicarTransformacionMiniatura(resolverUrlImagen(producto.imagen));
+  const src = aplicarTransformacionMiniatura(producto.imagen_url);
   return (
     '<div class="producto-miniatura-wrap">' +
     `<img class="producto-miniatura" src="${escaparHtml(src)}" alt="${escaparHtml(producto.nombre)}" loading="lazy" ` +
@@ -244,13 +236,13 @@ function manejarSeleccionImagen(evento) {
 
   ocultarErrorFormulario('producto-form-error');
   archivoImagenSeleccionado = archivo;
-  imagenProductoUrl = null;
+  imagenProductoValor = null;
   mostrarPrevisualizacionImagen(URL.createObjectURL(archivo));
 }
 
 function quitarImagenProducto() {
   archivoImagenSeleccionado = null;
-  imagenProductoUrl = null;
+  imagenProductoValor = null;
   document.getElementById('producto-imagen-archivo').value = '';
   ocultarPrevisualizacionImagen();
 }
@@ -279,7 +271,7 @@ function abrirModalCrearProducto() {
   document.getElementById('form-producto').reset();
   document.getElementById('producto-stock-actual-grupo').classList.add('d-none');
   archivoImagenSeleccionado = null;
-  imagenProductoUrl = null;
+  imagenProductoValor = null;
   ocultarPrevisualizacionImagen();
   ocultarErrorFormulario('producto-form-error');
   mostrarModal('modal-producto');
@@ -303,10 +295,10 @@ function abrirModalEditarProducto(idProducto) {
   document.getElementById('producto-descripcion').value = producto.descripcion || '';
 
   archivoImagenSeleccionado = null;
-  imagenProductoUrl = producto.imagen || null;
+  imagenProductoValor = producto.imagen || null;
   document.getElementById('producto-imagen-archivo').value = '';
-  if (imagenProductoUrl) {
-    mostrarPrevisualizacionImagen(resolverUrlImagen(imagenProductoUrl));
+  if (producto.imagen_url) {
+    mostrarPrevisualizacionImagen(producto.imagen_url);
   } else {
     ocultarPrevisualizacionImagen();
   }
@@ -342,7 +334,10 @@ async function guardarProducto(evento) {
         return;
       }
 
-      imagenProductoUrl = resultadoImagen.data.url;
+      // `ruta` es lo único que se guarda en el producto; `url` (la vista
+      // previa ya se mostró desde el archivo local en manejarSeleccionImagen)
+      // no se usa para nada más.
+      imagenProductoValor = resultadoImagen.data.ruta;
       archivoImagenSeleccionado = null;
     } catch (error) {
       mostrarErrorFormulario('producto-form-error', 'No pudimos conectar con el servidor para subir la imagen.');
@@ -362,7 +357,7 @@ async function guardarProducto(evento) {
     precio_costo: Number(document.getElementById('producto-precio-costo').value || 0),
     stock_minimo: Number(document.getElementById('producto-stock-minimo').value || 0),
     descripcion: document.getElementById('producto-descripcion').value.trim() || null,
-    imagen: imagenProductoUrl,
+    imagen: imagenProductoValor,
   };
 
   const esEdicion = productoEditandoId !== null;
