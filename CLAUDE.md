@@ -123,9 +123,9 @@ declara `MODULOS_POR_ROL`, el único lugar del frontend con el mapa
 módulo→roles permitidos, espejo de los grupos de permiso del backend
 (`Rol.INTERNOS`/`GESTION_CATALOGO`/`GESTION_USUARIOS` en
 `Integrador-software-Sistema-ecommerce/app/models.py`): Administrador ve
-todo; Personal ve dashboard, productos, marcas/categorías, inventario y
-alertas; Gerencia y Especialista solo ven el dashboard (reportes y agenda
-llegan en Sprint 4/5). Tras `GET /auth/me`, `shell.js` oculta del sidebar
+todo; Personal ve dashboard, productos, marcas/categorías, inventario,
+kardex y alertas; Gerencia y Especialista solo ven el dashboard (reportes
+y agenda llegan en Sprint 4/5). Tras `GET /auth/me`, `shell.js` oculta del sidebar
 los enlaces (`[data-modulo]`) que el rol no puede usar y, si la pantalla
 actual (`<body data-modulo="...">`, igual al endpoint de Flask) no está
 permitida, reemplaza el contenido por un estado "sin acceso" con los
@@ -150,18 +150,47 @@ una sola vez); no golpea la API en cada tecla. Al elegir un producto (clic
 en el desplegable o `?producto=<id>` en la URL, usado por `/alertas`) se
 pintan: sus datos y 3 botones de acción (ingreso de lote, salida, ajuste,
 cada uno en su propio modal `admin-overlay`), tarjetas de stock
-actual/lotes activos/movimientos hoy, la tabla de lotes (badge de días
-para vencer, mismo criterio que HU07: rojo si venció, naranja si ≤30 días)
-y el kardex paginado con filtros de producto/tipo/fechas (los `<input
-type="date">` de esos filtros usan `.admin-input-date`, agregada a
-`admin.css` en el pase de E2E de S2-T10 porque `.admin-filters select` no
-alcanzaba a los inputs de fecha y quedaban con el estilo nativo del
-navegador). El selector de
-producto y el bloque de acciones no encajan en ningún componente
-reutilizable de `admin.css`, así que viven en `static/css/inventario.css`
-propio de esta pantalla; la paginación (`.admin-pagination`) sí se agregó a
-`admin.css` porque es un componente genérico de lista, reutilizable por
-cualquier pantalla futura con resultados paginados.
+actual/lotes activos, y la tabla de lotes (badge de días para vencer,
+mismo criterio que HU07: rojo si venció, naranja si ≤30 días), con un
+enlace "Ver kardex de este producto" hacia `/kardex?producto=<id>`. El
+bloque de acciones no encaja en ningún componente reutilizable de
+`admin.css`, así que vive en `static/css/inventario.css` propio de esta
+pantalla; el buscador de producto (`.admin-buscador-producto` /
+`.admin-dropdown-resultados`) se movió a `admin.css` en la ampliación de
+Sprint 2 (kardex) porque pasó a tener un segundo llamador (`/kardex`).
+
+El modal "Registrar ingreso" (lote) pide también el costo unitario del
+lote (prellenado con el `precio_costo` del producto, editable): el backend
+lo usa para el costeo por promedio ponderado móvil (ver "Kardex valorizado"
+más abajo) y devuelve el `costo_promedio` resultante, que se muestra en el
+toast de éxito.
+
+### Pantalla de kardex (S2 ampliación: HU22, RF16)
+
+`/kardex` (`static/js/kardex.js`, `static/css/kardex.css`) es el historial
+valorizado de movimientos de inventario, extraído de `/inventario` como
+pantalla propia. Filtros: producto (mismo buscador con desplegable que
+`/inventario`), marca (`GET /admin/marcas`), lote (se carga recién cuando
+hay un producto elegido, vía `GET /admin/productos/<id>/lotes`), tipo de
+movimiento y rango de fechas; los botones «Buscar»/«Limpiar» disparan la
+consulta (elegir un producto del buscador también dispara la búsqueda de
+inmediato, igual que hacía el kardex dentro de `/inventario`). La tabla
+(paginada con `.admin-pagination`) trae Fecha, Producto, Lote, Tipo,
+Motivo, Entrada, Salida, Costo unit., Costo total, Saldo (u), Saldo
+valorizado y Usuario; entradas/salidas van en columnas separadas con el
+mismo criterio que `_fila_exportacion` del backend (Ajuste positivo cuenta
+como entrada, el resto como salida). Con un producto filtrado se muestra
+una tarjeta resumen (stock actual, costo promedio, saldo valorizado)
+tomada del movimiento más reciente (primera fila de la página 1). El botón
+"Exportar a Excel" pide `GET /admin/kardex/exportar` con los mismos
+filtros y arma la descarga con `fetch` → `blob` → `<a download>` (el JWT va
+por header, no por query string, así que no se puede usar un `<a href>`
+directo); el nombre del archivo sale de `Content-Disposition` si el
+backend lo expone, o cae a `kardex-YYYY-MM-DD.xlsx`.
+
+Dinero formateado con `formatearMoneda` (`admin-common.js`, S2 ampliación):
+`S/ 1,234.50`, con separador de miles en inglés (`en-US`) porque los
+locales `es-*` invierten los separadores.
 
 ## Pantalla de alertas (S2-T8)
 

@@ -48,7 +48,10 @@
 </div>
 
 <!-- TARJETAS DE ESTADÍSTICA -->
-<div class="admin-stats admin-stats-3" id="stats-inventario" style="display:none;">
+<!-- "Movimientos hoy" se quitó junto con el kardex de esta pantalla (S2
+     ampliación): se calculaba a partir del kardex ya cargado en memoria, que
+     ahora vive en /kardex. -->
+<div class="admin-stats admin-stats-2" id="stats-inventario" style="display:none;">
   <div class="admin-stat-card admin-stat-pink">
     <div class="ic"><i class="ti ti-box-seam"></i></div>
     <p class="num" id="stat-stock-actual">0</p>
@@ -58,11 +61,6 @@
     <div class="ic"><i class="ti ti-stack-2"></i></div>
     <p class="num" id="stat-lotes-activos">0</p>
     <p class="lbl">Lotes activos</p>
-  </div>
-  <div class="admin-stat-card admin-stat-purple">
-    <div class="ic"><i class="ti ti-history"></i></div>
-    <p class="num" id="stat-movimientos-hoy">0</p>
-    <p class="lbl">Movimientos hoy</p>
   </div>
 </div>
 
@@ -89,47 +87,10 @@
       </tbody>
     </table>
   </div>
-</div>
-
-<!-- KARDEX -->
-<div class="admin-card" id="tarjeta-kardex" style="display:none;">
-  <div class="admin-card-head">
-    <h2>Kardex</h2>
-    <span id="contador-kardex">0 movimientos</span>
+  <!-- El kardex se movió a su propia pantalla (S2 ampliación, HU22/RF16). -->
+  <div class="inventario-link-kardex" id="link-kardex-producto" style="display:none;">
+    <a href="#" id="enlace-kardex-producto"><i class="ti ti-list-details"></i> Ver kardex de este producto</a>
   </div>
-  <div class="inventario-kardex-filtros admin-filters">
-    <select id="kardex-filtro-producto">
-      <option value="">Todos los productos</option>
-    </select>
-    <select id="kardex-filtro-tipo">
-      <option value="">Todos los tipos</option>
-      <option value="Entrada">Entrada</option>
-      <option value="Salida">Salida</option>
-      <option value="Ajuste">Ajuste</option>
-    </select>
-    <input type="date" id="kardex-filtro-desde" title="Desde" class="admin-input-date">
-    <input type="date" id="kardex-filtro-hasta" title="Hasta" class="admin-input-date">
-  </div>
-  <div class="table-responsive">
-    <table>
-      <thead>
-        <tr>
-          <th>Fecha</th>
-          <th>Producto</th>
-          <th>Lote</th>
-          <th>Tipo</th>
-          <th>Cantidad</th>
-          <th>Stock ant. → nuevo</th>
-          <th>Motivo</th>
-          <th>Usuario</th>
-        </tr>
-      </thead>
-      <tbody id="tabla-kardex">
-        <tr><td colspan="8" class="admin-empty">Selecciona un producto para ver su kardex.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="admin-pagination" id="paginacion-kardex"></div>
 </div>
 
 <!-- MODAL INGRESO (registro de lote) -->
@@ -156,6 +117,14 @@
           <label for="ingreso-vencimiento">Fecha de vencimiento</label>
           <input type="date" id="ingreso-vencimiento" required>
         </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="ingreso-costo-unitario">Costo unitario (S/)</label>
+        <input type="number" step="0.01" min="0" id="ingreso-costo-unitario" required>
+        <p class="admin-field-help">
+          Se prellena con el precio de costo del producto; puedes ajustarlo si este lote costó distinto.
+        </p>
       </div>
 
       <div class="admin-modal-actions">

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block titulo %}Kardex{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kardex.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i class="ti ti-list-details"></i> Kardex</h1>
+    <p>Historial valorizado de entradas, salidas y ajustes de inventario.</p>
+  </div>
+  <div class="admin-page-actions">
+    <button type="button" class="admin-btn-new" id="btn-exportar-kardex">
+      <i class="ti ti-file-spreadsheet"></i> Exportar a Excel
+    </button>
+  </div>
+</div>
+
+<div class="admin-toolbar kardex-toolbar">
+  <div class="admin-search admin-buscador-producto">
+    <i class="ti ti-search"></i>
+    <input type="text" id="kardex-buscador-producto" placeholder="Buscar producto por nombre o SKU…" autocomplete="off">
+    <div class="admin-dropdown-resultados" id="kardex-resultados-producto"></div>
+  </div>
+  <div class="admin-filters">
+    <select id="kardex-filtro-marca">
+      <option value="">Todas las marcas</option>
+    </select>
+    <select id="kardex-filtro-lote" disabled>
+      <option value="">Todos los lotes</option>
+    </select>
+    <select id="kardex-filtro-tipo">
+      <option value="">Todos los tipos</option>
+      <option value="Entrada">Entrada</option>
+      <option value="Salida">Salida</option>
+      <option value="Ajuste">Ajuste</option>
+    </select>
+    <input type="date" id="kardex-filtro-desde" title="Desde" class="admin-input-date">
+    <input type="date" id="kardex-filtro-hasta" title="Hasta" class="admin-input-date">
+  </div>
+  <div class="kardex-toolbar-acciones">
+    <button type="button" class="admin-btn-primary" id="btn-buscar-kardex">Buscar</button>
+    <button type="button" class="admin-btn-secondary" id="btn-limpiar-kardex">Limpiar</button>
+  </div>
+</div>
+
+<div class="kardex-producto-chip" id="kardex-producto-chip" style="display:none;">
+  <i class="ti ti-box-seam"></i>
+  <span id="kardex-producto-chip-texto"></span>
+  <button type="button" id="kardex-producto-chip-quitar" title="Quitar filtro de producto"><i class="ti ti-x"></i></button>
+</div>
+
+<!-- RESUMEN DEL PRODUCTO FILTRADO -->
+<div class="admin-stats admin-stats-3" id="kardex-resumen" style="display:none;">
+  <div class="admin-stat-card admin-stat-pink">
+    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <p class="num" id="kardex-resumen-stock">0</p>
+    <p class="lbl">Stock actual</p>
+  </div>
+  <div class="admin-stat-card admin-stat-purple">
+    <div class="ic"><i class="ti ti-calculator"></i></div>
+    <p class="num" id="kardex-resumen-costo-promedio">S/ 0.00</p>
+    <p class="lbl">Costo promedio</p>
+  </div>
+  <div class="admin-stat-card admin-stat-green">
+    <div class="ic"><i class="ti ti-report-money"></i></div>
+    <p class="num" id="kardex-resumen-saldo-valorizado">S/ 0.00</p>
+    <p class="lbl">Saldo valorizado</p>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Movimientos</h2>
+    <span id="contador-kardex">0 movimientos</span>
+  </div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Producto</th>
+          <th>Lote</th>
+          <th>Tipo</th>
+          <th>Motivo</th>
+          <th style="text-align:right;">Entrada</th>
+          <th style="text-align:right;">Salida</th>
+          <th style="text-align:right;">Costo unit.</th>
+          <th style="text-align:right;">Costo total</th>
+          <th style="text-align:right;">Saldo (u)</th>
+          <th style="text-align:right;">Saldo valorizado</th>
+          <th>Usuario</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-kardex">
+        <tr><td colspan="12" class="admin-empty">Cargando…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-pagination" id="paginacion-kardex"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/kardex.js') }}"></script>
+{% endblock %}

@@ -38,7 +38,8 @@ Pantallas ya construidas y funcionales:
 | Productos | `/productos` | CRUD de productos |
 | Marcas y categorías | `/marcas-categorias` | CRUD de marcas y de categorías |
 | Usuarios | `/usuarios` | CRUD de usuarios internos |
-| Inventario | `/inventario` | Ingreso de lotes, salidas, ajustes y kardex por producto |
+| Inventario | `/inventario` | Ingreso de lotes (con costo unitario), salidas y ajustes |
+| Kardex | `/kardex` | Historial valorizado de movimientos, con filtros y exportación a Excel |
 | Alertas | `/alertas` | Stock bajo el mínimo y lotes próximos a vencer |
 
 Visibilidad por rol (declarada en `static/js/shell.js`, espejo de los
@@ -47,7 +48,7 @@ grupos de permiso del backend):
 | Rol | Qué ve |
 |---|---|
 | Administrador | Todas las pantallas |
-| Personal | Panel de control, productos, marcas y categorías, inventario, alertas (sin usuarios) |
+| Personal | Panel de control, productos, marcas y categorías, inventario, kardex, alertas (sin usuarios) |
 | Gerencia | Solo panel de control |
 | Especialista | Solo panel de control |
 

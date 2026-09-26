@@ -9,25 +9,20 @@
  * - POST /admin/lotes                              (app/api/admin/rutas.py)
  * - POST /admin/inventario/salidas                 (app/api/admin/inventario.py)
  * - POST /admin/inventario/ajustes                 (app/api/admin/inventario.py)
- * - GET  /admin/kardex                             (app/api/admin/kardex.py)
  *
  * El selector de producto filtra en memoria sobre la lista de productos
  * activos ya cargada (una sola llamada al entrar a la pantalla), igual que
  * las tarjetas de estadística de productos.js: no se golpea la API en cada
  * tecla.
+ *
+ * El kardex (HU22/RF16) se movió a su propia pantalla (`/kardex`,
+ * `static/js/kardex.js`, S2 ampliación); acá solo queda el enlace "Ver
+ * kardex de este producto" del lado de la tarjeta de lotes.
  */
 
 let productosActivosCache = [];
 let productoSeleccionado = null;
 let lotesProductoCache = [];
-let kardexCache = [];
-const KARDEX_POR_PAGINA = 10;
-// Numero de secuencia de la ultima peticion de cargarKardex() disparada. El
-// kardex tiene 4 filtros que pueden cambiar en sucesion rapida (tipo,
-// producto, desde, hasta); sin esto, una respuesta anterior mas lenta puede
-// llegar despues de una mas nueva y pisar el resultado del filtro actual
-// (mismo defecto que S2-T9 ya corrigio en productos.js con secuenciaProductos).
-let secuenciaKardex = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   const buscador = document.getElementById('buscador-producto');
@@ -52,11 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('form-salida').addEventListener('submit', guardarSalida);
   document.getElementById('form-ajuste').addEventListener('submit', guardarAjuste);
 
-  document.getElementById('kardex-filtro-producto').addEventListener('change', () => cargarKardex(1));
-  document.getElementById('kardex-filtro-tipo').addEventListener('change', () => cargarKardex(1));
-  document.getElementById('kardex-filtro-desde').addEventListener('change', () => cargarKardex(1));
-  document.getElementById('kardex-filtro-hasta').addEventListener('change', () => cargarKardex(1));
-
   // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
   // permitido para este modulo (ver shell.js). Los listeners de arriba se
   // registran igual, sin esperar: son gratis y `mostrarSinAcceso()` ya
@@ -72,11 +62,6 @@ async function cargarProductosActivos() {
     const respuesta = await apiFetch('/admin/productos?activo=true');
     const cuerpo = await respuesta.json();
     productosActivosCache = (cuerpo.success && cuerpo.data) || [];
-
-    llenarSelect(
-      document.getElementById('kardex-filtro-producto'),
-      productosActivosCache, 'id_producto', 'nombre', 'Todos los productos'
-    );
 
     const idPreseleccionado = new URLSearchParams(window.location.search).get('producto');
     if (idPreseleccionado) {
@@ -131,8 +116,7 @@ async function seleccionarProducto(idProducto) {
 
     productoSeleccionado = cuerpo.data;
     pintarProductoSeleccionado();
-    document.getElementById('kardex-filtro-producto').value = String(idProducto);
-    await Promise.all([cargarLotes(), cargarKardex(1)]);
+    await cargarLotes();
   } catch (error) {
     mostrarToast('No pudimos conectar con el servidor.', 'error');
   }
@@ -142,13 +126,16 @@ function pintarProductoSeleccionado() {
   document.getElementById('tarjeta-producto-seleccionado').style.display = '';
   document.getElementById('stats-inventario').style.display = '';
   document.getElementById('tarjeta-lotes').style.display = '';
-  document.getElementById('tarjeta-kardex').style.display = '';
 
   document.getElementById('producto-seleccionado-nombre').textContent = productoSeleccionado.nombre;
   document.getElementById('producto-seleccionado-sku').textContent = productoSeleccionado.sku;
   document.getElementById('producto-seleccionado-stock').textContent =
     `${productoSeleccionado.stock_actual} / ${productoSeleccionado.stock_minimo}`;
   document.getElementById('stat-stock-actual').textContent = productoSeleccionado.stock_actual;
+
+  const enlaceKardex = document.getElementById('enlace-kardex-producto');
+  enlaceKardex.href = `/kardex?producto=${productoSeleccionado.id_producto}`;
+  document.getElementById('link-kardex-producto').style.display = '';
 }
 
 async function cargarLotes() {
@@ -214,125 +201,15 @@ function llenarSelectLotesAjuste() {
   llenarSelect(document.getElementById('ajuste-lote'), lotesConStock, 'id_lote', 'codigo_lote', 'Sin lote específico');
 }
 
-function construirQueryKardex(pagina) {
-  const parametros = new URLSearchParams();
-  const idProducto = document.getElementById('kardex-filtro-producto').value;
-  const tipo = document.getElementById('kardex-filtro-tipo').value;
-  const desde = document.getElementById('kardex-filtro-desde').value;
-  const hasta = document.getElementById('kardex-filtro-hasta').value;
-
-  if (idProducto) parametros.set('id_producto', idProducto);
-  if (tipo) parametros.set('tipo', tipo);
-  if (desde) parametros.set('fecha_desde', desde);
-  if (hasta) parametros.set('fecha_hasta', hasta);
-  parametros.set('pagina', pagina);
-  parametros.set('por_pagina', KARDEX_POR_PAGINA);
-
-  return `?${parametros.toString()}`;
-}
-
-async function cargarKardex(pagina) {
-  if (!productoSeleccionado) return;
-  const miSecuencia = ++secuenciaKardex;
-  const tbody = document.getElementById('tabla-kardex');
-  tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">Cargando…</td></tr>';
-
-  try {
-    const respuesta = await apiFetch(`/admin/kardex${construirQueryKardex(pagina)}`);
-    const cuerpo = await respuesta.json();
-    if (miSecuencia !== secuenciaKardex) return; // un filtro mas nuevo ya disparo otra peticion
-
-    if (!respuesta.ok || !cuerpo.success) {
-      tbody.innerHTML = `<tr><td colspan="8" class="admin-empty">${escaparHtml(cuerpo.mensaje || 'No se pudo cargar el kardex.')}</td></tr>`;
-      return;
-    }
-
-    kardexCache = cuerpo.data;
-    renderizarKardex(cuerpo.paginacion);
-  } catch (error) {
-    if (miSecuencia !== secuenciaKardex) return;
-    tbody.innerHTML = '<tr><td colspan="8" class="admin-empty">No pudimos conectar con el servidor.</td></tr>';
-  }
-}
-
-function renderizarKardex(paginacion) {
-  const tbody = document.getElementById('tabla-kardex');
-  document.getElementById('contador-kardex').textContent =
-    paginacion.total + (paginacion.total === 1 ? ' movimiento' : ' movimientos');
-
-  // "Movimientos hoy" se calcula sobre la página de kardex ya cargada (no
-  // con una llamada aparte), igual que el resto de tarjetas del panel: es
-  // exacto mientras los movimientos de hoy entren en una página, que es el
-  // caso normal para un negocio de este tamaño.
-  const hoyIso = new Date().toISOString().slice(0, 10);
-  const movimientosHoy = kardexCache.filter((m) => (m.fecha_movimiento || '').slice(0, 10) === hoyIso).length;
-  document.getElementById('stat-movimientos-hoy').textContent = movimientosHoy;
-
-  if (kardexCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay movimientos con estos filtros.</td></tr>';
-  } else {
-    tbody.innerHTML = kardexCache.map((movimiento) => `
-      <tr>
-        <td>${escaparHtml((movimiento.fecha_movimiento || '').replace('T', ' ').slice(0, 16))}</td>
-        <td>
-          <div class="admin-cell-title">${escaparHtml(movimiento.producto_nombre || '—')}</div>
-          <div class="admin-cell-sub">${escaparHtml(movimiento.producto_sku || '—')}</div>
-        </td>
-        <td>${escaparHtml(movimiento.lote_codigo || '—')}</td>
-        <td>${badgeTipoMovimiento(movimiento.tipo_movimiento)}</td>
-        <td>${formatearCantidadKardex(movimiento)}</td>
-        <td>${escaparHtml(movimiento.stock_anterior)} → ${escaparHtml(movimiento.stock_nuevo)}</td>
-        <td>${escaparHtml(movimiento.motivo || '—')}</td>
-        <td>${escaparHtml(movimiento.usuario_nombre || '—')}</td>
-      </tr>
-    `).join('');
-  }
-
-  renderizarPaginacionKardex(paginacion);
-}
-
-function badgeTipoMovimiento(tipo) {
-  if (tipo === 'Entrada') return '<span class="admin-badge admin-badge-success"><i class="ti ti-arrow-down"></i>Entrada</span>';
-  if (tipo === 'Salida') return '<span class="admin-badge admin-badge-danger"><i class="ti ti-arrow-up"></i>Salida</span>';
-  return '<span class="admin-badge admin-badge-neutral"><i class="ti ti-adjustments"></i>Ajuste</span>';
-}
-
-/**
- * Entrada/Salida guardan la magnitud (siempre positiva); Ajuste guarda el
- * delta con signo (ver docstring de app/services/inventario.py). Se
- * antepone "+" solo para un ajuste positivo, sin inventar un signo que el
- * backend no puso.
- */
-function formatearCantidadKardex(movimiento) {
-  const cantidad = Number(movimiento.cantidad);
-  const signo = movimiento.tipo_movimiento === 'Ajuste' && cantidad > 0 ? '+' : '';
-  return escaparHtml(`${signo}${cantidad}`);
-}
-
-function renderizarPaginacionKardex(paginacion) {
-  const contenedor = document.getElementById('paginacion-kardex');
-  if (paginacion.total === 0) {
-    contenedor.innerHTML = '';
-    return;
-  }
-
-  contenedor.innerHTML = `
-    <span>Página ${paginacion.pagina} de ${paginacion.total_paginas || 1}</span>
-    <button type="button" id="kardex-anterior" ${paginacion.pagina <= 1 ? 'disabled' : ''}>Anterior</button>
-    <button type="button" id="kardex-siguiente" ${paginacion.pagina >= paginacion.total_paginas ? 'disabled' : ''}>Siguiente</button>
-  `;
-
-  const botonAnterior = document.getElementById('kardex-anterior');
-  const botonSiguiente = document.getElementById('kardex-siguiente');
-  if (botonAnterior) botonAnterior.addEventListener('click', () => cargarKardex(paginacion.pagina - 1));
-  if (botonSiguiente) botonSiguiente.addEventListener('click', () => cargarKardex(paginacion.pagina + 1));
-}
-
 function abrirModalIngreso() {
   document.getElementById('form-ingreso').reset();
   ocultarErrorFormulario('ingreso-form-error');
   document.getElementById('ingreso-producto-nombre').textContent =
     `${productoSeleccionado.nombre} (${productoSeleccionado.sku})`;
+  // Se prellena con el precio de costo del producto (S2 ampliación, costeo
+  // por promedio ponderado): el usuario puede ajustarlo si este lote costó
+  // distinto, pero el campo nunca queda vacío.
+  document.getElementById('ingreso-costo-unitario').value = Number(productoSeleccionado.precio_costo || 0).toFixed(2);
   mostrarModal('modal-ingreso');
 }
 
@@ -345,6 +222,7 @@ async function guardarIngreso(evento) {
     codigo_lote: document.getElementById('ingreso-codigo-lote').value.trim(),
     cantidad: Number(document.getElementById('ingreso-cantidad').value),
     fecha_vencimiento: document.getElementById('ingreso-vencimiento').value,
+    costo_unitario: Number(document.getElementById('ingreso-costo-unitario').value),
   };
 
   try {
@@ -357,7 +235,7 @@ async function guardarIngreso(evento) {
     }
 
     ocultarModal('modal-ingreso');
-    mostrarToast('Ingreso registrado.');
+    mostrarToast(`Ingreso registrado. Costo promedio: ${formatearMoneda(resultado.data.costo_promedio)}`);
     await refrescarProductoActual();
   } catch (error) {
     mostrarErrorFormulario('ingreso-form-error', 'No pudimos conectar con el servidor.');
@@ -437,7 +315,7 @@ async function guardarAjuste(evento) {
   }
 }
 
-/** Vuelve a pedir el producto (stock actualizado), sus lotes y su kardex tras cualquier movimiento. */
+/** Vuelve a pedir el producto (stock actualizado) y sus lotes tras cualquier movimiento. */
 async function refrescarProductoActual() {
   if (!productoSeleccionado) return;
   await seleccionarProducto(productoSeleccionado.id_producto);

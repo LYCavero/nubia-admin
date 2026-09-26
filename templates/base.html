@@ -66,6 +66,10 @@
           class="nav-link {{ 'active' if request.endpoint == 'inventario' else '' }}">
           <i class="bi bi-box2-fill"></i><span>Inventario</span>
         </a>
+        <a href="{{ url_for('kardex') }}" data-modulo="kardex"
+          class="nav-link {{ 'active' if request.endpoint == 'kardex' else '' }}">
+          <i class="bi bi-journal-text"></i><span>Kardex</span>
+        </a>
         <a href="{{ url_for('alertas') }}" data-modulo="alertas"
           class="nav-link {{ 'active' if request.endpoint == 'alertas' else '' }}">
           <i class="bi bi-bell-fill"></i><span>Alertas</span>
