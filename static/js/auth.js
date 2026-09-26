@@ -18,6 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const mensajeError = document.getElementById('mensaje-error');
   const botonIngresar = document.getElementById('btn-ingresar');
 
+  // Si llegamos aquí porque la sesión venció (401 en apiFetch), se avisa y,
+  // tras volver a entrar, se regresa a la pantalla en la que estabas. Solo
+  // se aceptan rutas internas del panel.
+  const rutaPrevia = sessionStorage.getItem(NUBIA_SESION_EXPIRADA_KEY);
+  sessionStorage.removeItem(NUBIA_SESION_EXPIRADA_KEY);
+  const destino = rutaPrevia && rutaPrevia.startsWith('/') && !rutaPrevia.startsWith('//')
+    ? rutaPrevia
+    : '/dashboard';
+  if (rutaPrevia) {
+    mensajeError.textContent = 'Tu sesión expiró. Vuelve a iniciar sesión para continuar.';
+    mensajeError.hidden = false;
+  }
+
   formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     mensajeError.hidden = true;
@@ -48,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       setToken(cuerpo.data.access_token);
-      window.location.href = '/dashboard';
+      window.location.href = destino;
     } catch (error) {
       mensajeError.textContent = 'No pudimos conectar con el servidor de Nubia. Intenta nuevamente.';
       mensajeError.hidden = false;
