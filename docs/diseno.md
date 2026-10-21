@@ -3,6 +3,12 @@
 Vale para las dos webs: la tienda (`nubia-web`) y el panel administrativo (`nubia-admin`). Las dos
 tienen una copia idéntica de este archivo en `docs/diseno.md`: si cambias una, cambia la otra.
 
+**Esta guía describe el diseño que ya está aprobado** (las pantallas presentadas en el avance 2,
+con capturas en `docs/capturas-manual/` de la carpeta del proyecto). Estandarizar significa unificar
+fuentes, colores y medidas **sin cambiar la identidad de cada pantalla**: si una regla de esta guía
+obliga a que una pantalla aprobada se vea distinta, la que está mal es la regla, y se corrige aquí.
+Un cambio visible de diseño se acuerda primero con el equipo y después se escribe en esta guía.
+
 Sirve para dos cosas:
 
 1. **Crear pantallas nuevas** que se vean parte de la misma marca.
@@ -27,6 +33,9 @@ hexadecimal ni un radio o sombra "a mano".
   --magenta: #e6007e;
   --magenta-oscuro: #b4005f;
   --magenta-suave: #fce4f1;
+  --ciruela: #7a0040;          /* fondos oscuros de marca: barra lateral del admin */
+  --ciruela-oscuro: #4a0029;
+  --crema: #fdf6f3;            /* fondo cálido del panel de formularios del login */
   --texto: #1a1a1a;
   --texto-suave: #6b6b6b;
   --borde: #ececec;
@@ -105,7 +114,9 @@ usa `--magenta` o peso 700, no cursiva.
 |---|---|
 | `--magenta` | Color de la marca: botón principal, enlaces, precios destacados, íconos activos |
 | `--magenta-oscuro` | Botón principal en hover o presionado; fondo del pie de página |
-| `--magenta-suave` | Fondos de avisos, etiquetas, filas seleccionadas, ítem activo de un menú |
+| `--magenta-suave` | Fondos de avisos, etiquetas, filas seleccionadas |
+| `--ciruela` / `--ciruela-oscuro` | Fondos oscuros de marca: barra lateral del admin (degradado vertical de una a otra) |
+| `--crema` | Fondo del panel del formulario en el login del admin |
 | `--texto` / `--texto-suave` | Texto principal / secundario |
 | `--borde` | Bordes y separadores |
 | `--fondo` / `--fondo-suave` | Fondo de tarjetas y páginas / secciones alternas |
@@ -119,7 +130,10 @@ El admin puede usar violeta, ámbar y menta, pero solo en gráficos y etiquetas 
 
 El logo es la imagen `static/img/logo.png` (la palabra "nubia" en magenta). Se usa esa imagen en
 todos lados: encabezado de la tienda (40 px de alto; 32 px en celular), barra lateral del admin,
-login y boleta. No se escribe "nubia" con una fuente para imitarlo ni se cambia su color.
+login y boleta. No se escribe "nubia" con una fuente para imitarlo.
+
+Sobre un fondo oscuro (barra lateral del admin, lado izquierdo del login) el logo va **en blanco**,
+con `filter: brightness(0) invert(1)` sobre la misma imagen, sin placa blanca detrás.
 
 ## 5. Layout
 
@@ -150,7 +164,9 @@ login y boleta. No se escribe "nubia" con una fuente para imitarlo ni se cambia 
 
 | Pieza | Diseño |
 |---|---|
-| Barra lateral | 260 px de ancho, fondo blanco, borde derecho `--borde`; logo arriba; ítem activo con fondo `--magenta-suave` y texto `--magenta` |
+| Barra lateral | 260 px de ancho, degradado vertical de `--ciruela` a `--ciruela-oscuro`, texto blanco al 82 %. Logo en blanco arriba con "Panel administrativo" debajo (blanco al 60 %). Etiquetas de grupo ("PRINCIPAL", "CATÁLOGO") en blanco al 42 %. Hover: fondo blanco al 8 %. Ítem activo: degradado de `--magenta` a `--magenta-oscuro`, texto blanco y `--sombra-magenta`. La tarjeta de "Cerrar sesión" es translúcida (blanco al 7 %, borde blanco al 10 %) con texto blanco |
+| Login | Mitad izquierda: fondo oscuro ciruela con el logo en blanco y la tarjeta "Panel administrativo · Nubia". Mitad derecha: fondo `--crema` con el formulario; el título es el logo |
+| Indicadores (tarjetas con número) | Línea de color arriba; ícono en un cuadrado suave del color del indicador. Los del panel de control usan el cuadrado de color sólido con el ícono en blanco |
 | Cabecera de pantalla | Título `h1` Sora 700 24 px, subtítulo 14 px `--texto-suave`, acciones (botones) a la derecha |
 
 ### Botones

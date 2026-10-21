@@ -12,6 +12,9 @@
   --magenta: #e6007e;
   --magenta-oscuro: #b4005f;
   --magenta-suave: #fce4f1;
+  --ciruela: #7a0040;          /* fondos oscuros de marca: barra lateral del admin */
+  --ciruela-oscuro: #4a0029;
+  --crema: #fdf6f3;            /* fondo cálido del panel de formularios del login */
   --texto: #1a1a1a;
   --texto-suave: #6b6b6b;
   --borde: #ececec;
