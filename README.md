@@ -26,8 +26,8 @@ MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
 Stack: Flask + Jinja2, patrón B (cáscara + fetch). Flask solo renderiza el
 layout (`app.py`, `templates/base.html` con sidebar y cabecera); todos los
 datos se piden desde el navegador contra la API del backend con `fetch`,
-con el JWT en `localStorage`. Detalle completo en `CLAUDE.md` de este
-repo.
+con el JWT en `localStorage`. Cómo funciona cada pantalla, los permisos
+por rol y los pendientes están en [`docs/`](docs/README.md).
 
 Pantallas ya construidas y funcionales:
 
@@ -53,10 +53,9 @@ grupos de permiso del backend):
 | Especialista | Solo panel de control |
 
 `legacy/` sigue siendo la especificación visual original de Abel para
-estas pantallas, además de la referencia de diseño de la que se derivaron
-los componentes de `static/css/admin.css` (ver "Convenciones de diseño" en
-`CLAUDE.md`); ese código no se ejecuta en este repositorio. Ver
-`legacy/README.md`.
+estas pantallas, además de la referencia de la que se derivaron los
+componentes de `static/css/admin.css` (ver `docs/componentes.md`); ese
+código no se ejecuta en este repositorio. Ver `legacy/README.md`.
 
 ## Requisitos previos
 
@@ -104,6 +103,7 @@ poder iniciar sesión.
 - Ramas de trabajo a partir de `main`; los cambios entran por pull request.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example`.
-- Convenciones de diseño (paleta, componentes `admin-*`, cómo armar una
-  pantalla nueva) documentadas en detalle en `CLAUDE.md` de este repo; toda
-  pantalla nueva debe seguirlas en vez de usar Bootstrap genérico.
+- Diseño: toda pantalla sigue la guía compartida con la tienda,
+  [`docs/diseno.md`](docs/diseno.md) (fuentes, colores, logo y componentes),
+  y usa los componentes `admin-*` de [`docs/componentes.md`](docs/componentes.md).
+  Las reglas para trabajar en el código están en `CLAUDE.md`.
