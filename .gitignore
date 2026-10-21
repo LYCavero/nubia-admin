@@ -33,6 +33,9 @@ htmlcov/
 .idea/
 *.swp
 
+# Recorridos de Playwright: capturas, videos y reportes de cada corrida
+pruebas/resultados/
+
 # OS
 Thumbs.db
 Desktop.ini

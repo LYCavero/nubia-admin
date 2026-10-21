@@ -54,6 +54,7 @@ El detalle está en [roles-y-permisos.md](roles-y-permisos.md).
 | [roles-y-permisos.md](roles-y-permisos.md) | Qué ve cada rol y cómo se aplica en el panel |
 | [componentes.md](componentes.md) | Catálogo de componentes `admin-*` con su HTML listo para copiar |
 | [diseno.md](diseno.md) | Fuentes, colores, logo y componentes (igual para la tienda y el admin) |
+| [recorridos.md](recorridos.md) | Recorridos del panel (A1–A14) que repiten las pruebas de `pruebas/` |
 | [pendientes.md](pendientes.md) | Lo que falta implementar o corregir |
 
 Instalación y variables de entorno: [README del repositorio](../README.md). Convenciones de código:
