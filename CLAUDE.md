@@ -71,6 +71,10 @@ sección 9 de la guía antes de entrar.
   `static/js/admin-common.js`, nunca copiado en cada pantalla.
 - El panel de control usa sus propias tarjetas (`.stat-card`); el resto de las pantallas usa
   `.admin-stat-card`. No se migra una a la otra.
+- Todo elemento con el que se interactúa tiene un nombre accesible: los modales llevan
+  `role="dialog"` y `aria-labelledby` apuntando a su título; los botones de solo ícono y los
+  filtros sin etiqueta visible, `aria-label`; los íconos decorativos, `aria-hidden="true"`. Los
+  recorridos de `pruebas/` encuentran los elementos por ese nombre.
 
 ### Cómo crear una pantalla nueva
 
@@ -90,7 +94,8 @@ sección 9 de la guía antes de entrar.
    `static/css/<pantalla>.css`, cargado desde `{% block estilos %}`; no se agregan reglas de una
    sola pantalla a `admin.css`.
 5. Documentar la pantalla en `docs/pantallas.md` y, si cambia permisos, en
-   `docs/roles-y-permisos.md`.
+   `docs/roles-y-permisos.md`. Agregar su captura a `pruebas/recorridos/test_capturas_docs.py`
+   y referenciarla en "Cómo se ve" de `docs/pantallas.md`.
 
 ## Verificación
 
@@ -126,6 +131,25 @@ backend de `:5050`. Los comandos están en el `README.md`.
 
 Copia de las pantallas originales del monolito. Es solo referencia visual y funcional: no se
 modifica ni se ejecuta.
+
+## Antes de abrir un PR
+
+1. Corre `/nubia-doc-commit` (`.claude/commands/nubia-doc-commit.md`) sobre los commits de la
+   rama. Deja `docs/` al día y registra la rama en `docs/commits-documentados.md`. Esa
+   actualización va como último commit propio de la rama.
+2. Corre los recorridos en modo rápido y, si cambió algo visible, regenera las capturas (paso 4 del comando).
+3. Publica la rama e integra la base con un merge explícito, nunca con rebase:
+
+   ```bash
+   git push -u origin <rama>
+   git pull --no-ff origin main
+   git push
+   ```
+
+   Publicar primero deja el merge como commit propio en el PR: muestra que la rama se puso al
+   día con `main`. Si hay conflictos, se resuelven, se commitea el merge y se vuelve a publicar.
+4. Abre el PR hacia `main` con un título en Conventional Commits y la descripción en español:
+   qué cambia, cómo se probó y capturas si cambió algo visible. El merge lo decide el equipo.
 
 ## Secretos
 
