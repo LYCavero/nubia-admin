@@ -12,10 +12,39 @@ Las funciones de JavaScript que se nombran acá están en `static/js/admin-commo
 | Archivo | Qué tiene |
 |---|---|
 | `tokens.css` | Variables de la guía: fuentes, colores, radios, sombras, espacios. Se carga primero |
-| `dashboard.css` | Barra lateral, cabecera, layout y las tarjetas del panel de control. Sus variables (`--text`, `--border`, `--radius-*`…) son alias de los tokens |
-| `admin.css` | Componentes `admin-*` de todas las pantallas. Sus variables `--pink*`, `--green`, `--orange`, `--red` también son alias de los tokens |
+| `dashboard.css` | Barra lateral, cabecera, layout y las tarjetas del panel de control. Toma el magenta y las fuentes de los tokens; sus grises, radios y sombras (`--text`, `--border`, `--radius-*`, `--shadow-*`) son los del diseño aprobado |
+| `admin.css` | Componentes `admin-*` de todas las pantallas. Sus variables `--pink*` son alias del magenta de los tokens; `--green`, `--orange`, `--red` y `--purple` son colores de estado |
 | `<pantalla>.css` | Estilos que solo usa una pantalla (`productos.css`, `inventario.css`, `kardex.css`) |
-| `login.css` | El login, que no extiende `base.html` |
+| `login.css` | El login, que no extiende `base.html`. Sus tonos decorativos llevan prefijo `--login-` para no pisar los tokens |
+
+Los estilos reproducen el diseño aprobado del avance 2 (capturas en `docs/capturas-manual/` de la
+carpeta del proyecto). La guía solo unificó las fuentes (Sora y Fraunces), el magenta y el logo.
+
+## Barra lateral
+
+- Fondo: degradado vertical de `--ciruela` a `--ciruela-oscuro`, texto blanco al 82 %.
+- Arriba, el logo (`logo.png`) en blanco con `filter: brightness(0) invert(1)`, sin placa, y
+  debajo "Panel administrativo" en blanco al 60 %. El logo enlaza al panel de control.
+- Etiquetas de grupo ("Principal", "Catálogo", "Cuenta") en mayúsculas, blanco al 42 %.
+- Enlaces `.sidebar-nav .nav-link`: hover con fondo blanco al 8 %; el activo, degradado de
+  `--magenta` a `--magenta-oscuro` con `--sombra-magenta`.
+- Abajo, "Cerrar sesión" (`.storage-card`): tarjeta translúcida (blanco al 7 %, borde blanco al
+  10 %) con texto blanco.
+- En celular la barra entra desde la izquierda con el botón de menú de la cabecera y oscurece el
+  fondo (`.overlay`).
+
+## Login
+
+Pantalla dividida en dos: a la izquierda, el panel ciruela con el logo en blanco, la tarjeta
+"Panel administrativo · Nubia" y el eslogan; a la derecha, fondo `--crema` con el formulario. El
+título del formulario es el logo en su magenta. Como `logo.png` trae un margen transparente a la
+izquierda, el logo se corre unos píxeles para quedar alineado con el texto.
+
+## Modales con dos columnas
+
+Un modal con filas `.admin-fields-row` lleva además `.admin-modal-ancho` (560 px, el máximo de la
+guía) para que las etiquetas y el texto de los selectores entren completos. Los recorridos
+comprueban que ningún texto de un modal quede cortado.
 
 Colores de estado: verde (`--green`, éxito o activo), naranja (`--orange`, aviso, pendiente o bajo
 stock) y rojo (`--red`, error, inactivo o eliminar), cada uno con su fondo suave (`-light`). El
@@ -43,7 +72,8 @@ Por la misma razón, el estilo de los enlaces de la barra lateral está limitado
 ## Dos tipos de tarjeta de indicador
 
 - El **panel de control** usa `.stat-card` con `.stat-magenta`, `.stat-amber`, `.stat-mint` o
-  `.stat-violet` (de `dashboard.css`), el diseño original de Abel.
+  `.stat-violet` (de `dashboard.css`), el diseño original de Abel: línea de color arriba e ícono
+  blanco sobre un cuadrado de color sólido.
 - Las **demás pantallas** usan `.admin-stat-card` (de `admin.css`).
 
 Conviven a propósito: no se migra una a la otra.
@@ -168,7 +198,8 @@ también lo cierra.
 </div>
 ```
 
-Dos campos en una fila: `.admin-fields-row`. Texto de ayuda bajo un campo: `.admin-field-help`.
+Dos campos en una fila: `.admin-fields-row`, y entonces el modal lleva también
+`.admin-modal-ancho`. Texto de ayuda bajo un campo: `.admin-field-help`.
 
 ### Botones
 

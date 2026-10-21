@@ -1,10 +1,12 @@
 /**
- * Estilos propios de /inventario: el bloque de acciones del producto
- * seleccionado no encaja en ningún componente reutilizable de `admin.css`,
- * así que va acá (ver "Cómo crear una pantalla nueva" en CLAUDE.md). El resto
- * de la pantalla (tarjetas, tabla, etiquetas, modales) usa los componentes
- * `admin-*` compartidos, igual que el buscador de producto con desplegable
- * (`.admin-buscador-producto`), que también usa `/kardex`.
+ * Estilos propios de /inventario (S2-T7): el bloque de acciones del
+ * producto seleccionado no encaja en ningún componente reutilizable de
+ * `admin.css`, así que va acá (ver "Cómo crear una pantalla nueva" en
+ * CLAUDE.md, paso 4). El resto de la pantalla (tarjetas, tabla, badges,
+ * modales) usa los componentes `admin-*` compartidos. El buscador de
+ * producto con desplegable (`.admin-buscador-producto` /
+ * `.admin-dropdown-resultados`) se movió a `admin.css` en el pase de S2
+ * ampliación (kardex): ahora lo usa también `/kardex`.
  */
 
 .inventario-resumen-producto {
@@ -25,7 +27,7 @@
 .inventario-acciones button {
   flex: none;
   width: auto;
-  padding: 0 var(--espacio-5);
+  padding: 11px 18px;
 }
 
 .inventario-link-kardex {
@@ -35,7 +37,7 @@
 }
 
 .inventario-link-kardex a {
-  color: var(--magenta);
+  color: var(--pink-dark);
   font-weight: 600;
   text-decoration: none;
   display: inline-flex;
