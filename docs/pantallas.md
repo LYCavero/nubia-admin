@@ -106,6 +106,51 @@ Listado con búsqueda y filtros por rol y estado (parámetros `q`, `id_rol`, `ac
 totales, modal de crear o editar, y desactivar o reactivar con confirmación. El listado incluye
 todas las cuentas, también las de clientes de la tienda.
 
+## Cómo se ve
+
+Capturas a 1440 px con los datos de la base de prueba. Se regeneran con el paso 4 de
+`/nubia-doc-commit` (ver "Capturas" en [README.md](README.md)).
+
+### Login
+
+![Login](assets/pantallas/01-login.png)
+
+### Panel de control
+
+![Panel de control](assets/pantallas/02-panel-de-control.png)
+
+### Productos
+
+![Productos](assets/pantallas/03-productos.png)
+
+### Productos: modal "Nuevo producto"
+
+![Productos: modal "Nuevo producto"](assets/pantallas/04-productos-nuevo.png)
+
+### Marcas y categorías
+
+![Marcas y categorías](assets/pantallas/05-marcas-y-categorias.png)
+
+### Inventario
+
+![Inventario](assets/pantallas/06-inventario.png)
+
+### Inventario: modal "Registrar ingreso de lote"
+
+![Inventario: modal "Registrar ingreso de lote"](assets/pantallas/07-inventario-ingreso-de-lote.png)
+
+### Kardex
+
+![Kardex](assets/pantallas/08-kardex.png)
+
+### Alertas
+
+![Alertas](assets/pantallas/09-alertas.png)
+
+### Usuarios
+
+![Usuarios](assets/pantallas/10-usuarios.png)
+
 ## `legacy/`
 
 Copia de las pantallas que Abel diseñó dentro del monolito original (login, panel de control,
