@@ -92,6 +92,29 @@ sección 9 de la guía antes de entrar.
 5. Documentar la pantalla en `docs/pantallas.md` y, si cambia permisos, en
    `docs/roles-y-permisos.md`.
 
+## Verificación
+
+Los **recorridos del panel** (`pruebas/`, descritos en `docs/recorridos.md`) prueban el panel
+como lo usaría el personal: iniciar sesión, buscar y filtrar, crear y editar en los modales,
+mover el inventario, exportar el kardex, en escritorio y en celular. Corren contra la base de
+prueba (`aruma_db_test`) y un backend propio en `:5074`, nunca contra la base de desarrollo ni el
+backend de `:5050`. Los comandos están en el `README.md`.
+
+- Antes de un commit que toque plantillas, CSS o JS, corre los recorridos en modo rápido. Si
+  cambias cómo se comporta una pantalla, **primero** actualiza su recorrido en
+  `docs/recorridos.md` y después el código del recorrido.
+- Los recorridos buscan los elementos por su texto o su función (`pruebas/paginas/`), no por
+  clases CSS: si cambias el nombre visible de un botón, un campo o el título de un modal,
+  corrígelo en ese archivo. Los íconos decorativos llevan `aria-hidden="true"` para que no se
+  mezclen con el nombre del botón.
+- Cada paso revisa además que ningún texto quede cortado (etiquetas partidas en filas de dos
+  columnas, selectores o botones que cortan su texto). Si un recorrido falla por eso, se arregla
+  el diseño, no la prueba.
+- Para **ver** cómo se comporta una pantalla, usa el modo demostración, que va más lento, con la
+  ventana visible y graba video.
+- Se verifica por comportamiento: ninguna pantalla muestra errores en la consola ni pide archivos
+  que respondan 4xx o 5xx, salvo los que el recorrido declara que espera.
+
 ## Plantillas
 
 - Herencia obligatoria: toda pantalla hace `{% extends "base.html" %}` y no arma su propio

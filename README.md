@@ -91,6 +91,55 @@ Orden de arranque: MySQL (`aruma_db`) → backend `:5050` → `nubia-admin`
 del backend (patrón B), así que necesita el backend corriendo antes de
 poder iniciar sesión.
 
+## Pruebas de recorridos
+
+Recorridos del panel con Playwright para Python: inician sesión, buscan y filtran, abren los
+modales, crean y editan, mueven el inventario y exportan el kardex, como lo haría el personal, y
+guardan una captura de cada paso. Qué hace cada recorrido, en lenguaje de usuario, está en
+[`docs/recorridos.md`](docs/recorridos.md); el código, en `pruebas/`.
+
+No usan la base de desarrollo ni el backend de `:5050`: cada corrida aplica las migraciones,
+vacía y vuelve a sembrar `aruma_db_test` (`flask seed`), levanta su propio backend en `:5074`
+(con CORS abierto para el panel) y el panel en `:5075` apuntando a él. Requiere el repositorio
+del backend al lado de este, con su `.venv` y su `.env` (usuario de MySQL con permisos sobre
+`aruma_db_test`).
+
+Instalación, una sola vez:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+```
+
+Modo rápido (sin ventana, sin pausas; todos los recorridos en escritorio y celular):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest pruebas
+```
+
+Modo demostración (navegador visible, despacio, tecleo letra por letra y video):
+
+```powershell
+$env:NUBIA_MODO="demo"; .\.venv\Scripts\python.exe -m pytest pruebas -k "a1_ or a4_" ; Remove-Item Env:NUBIA_MODO
+```
+
+Opciones: `-k a8_` corre un solo recorrido (con el guion bajo, `a1_` no incluye a `a10`);
+`$env:NUBIA_PANTALLA="escritorio"` (o `"celular"`) limita la pantalla; `$env:NUBIA_VIDEO="1"`
+graba video también en modo rápido.
+
+Cada corrida deja su carpeta en `pruebas/resultados/<AAAAMMDD-HHMM>/` (ignorada por git):
+`reporte.html` con cada recorrido, sus pasos y capturas, el video y si pasó o falló; además
+`capturas/`, `videos/`, `descargas/` y los logs de los servidores en `servidores/`.
+
+En cada paso, además de lo que pide el recorrido, se revisa que no haya errores en la consola ni
+respuestas 4xx/5xx inesperadas, que a 390 px no haya scroll horizontal y que ningún texto quede
+cortado (por ejemplo, una etiqueta partida en dos líneas en un modal de dos columnas).
+
+Para mirar el panel a mano con los mismos datos de prueba:
+`.\.venv\Scripts\python.exe pruebas\preparar_entorno.py` deja el backend y el panel corriendo
+hasta Ctrl+C. Con esos servidores arriba, `$env:NUBIA_USAR_SERVIDORES="1"` hace que los
+recorridos los usen en vez de levantar los suyos (sin volver a sembrar la base).
+
 ## Variables de entorno
 
 | Variable | Uso |
