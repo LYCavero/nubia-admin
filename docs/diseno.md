@@ -147,6 +147,10 @@ con `filter: brightness(0) invert(1)` sobre la misma imagen, sin placa blanca de
 
 ## 6. Componentes
 
+La tienda y el admin comparten fuentes, colores y variables, pero **cada uno conserva la forma de
+sus componentes aprobados**. Donde una medida difiere, la tabla lo dice. El catálogo detallado de
+componentes del admin está en `docs/componentes.md` del repositorio `nubia-admin`.
+
 ### Barras y encabezados (tienda)
 
 | Pieza | Diseño |
@@ -173,7 +177,7 @@ con `filter: brightness(0) invert(1)` sobre la misma imagen, sin placa blanca de
 
 | Variante | Diseño |
 |---|---|
-| Principal | Fondo `--magenta`, texto blanco, Sora 600 15 px, `--radio-boton`, alto 44 px, padding horizontal 24 px. Hover: fondo `--magenta-oscuro` y `--sombra-magenta` |
+| Principal | Fondo `--magenta`, texto blanco, Sora 600 15 px, alto 44 px, padding horizontal 24 px. Hover: fondo `--magenta-oscuro` y `--sombra-magenta`. **Tienda**: forma de píldora (`--radio-boton`). **Admin**: esquinas de `--radio-campo` (10 px), como en el diseño aprobado |
 | Secundario | Fondo blanco, borde 1.5 px y texto `--magenta`. Hover: fondo `--magenta-suave` |
 | Texto (enlace) | Sin fondo ni borde, texto `--magenta` Sora 600, subrayado en hover |
 | Peligro | Como el secundario pero con `--error` |
@@ -199,7 +203,7 @@ acción final ocupa todo el ancho.
 | Tarjeta genérica | Fondo `--fondo`, borde 1 px `--borde`, `--radio-tarjeta`, `--sombra-tarjeta`, padding 24 px (16 px en celular) |
 | Tarjeta de producto | Imagen cuadrada (1:1) con fondo `--fondo-suave` y la foto en `object-fit: contain`; debajo: marca 12 px en mayúsculas `--texto-suave`, nombre 15 px Sora 500 (máximo 2 líneas), precio Sora 700 18 px, botón principal chico de ancho completo. Hover: `--sombra-elevada` |
 | Tarjeta de resumen (checkout, perfil) | Tarjeta genérica; filas "concepto — monto" con el total en Sora 700 20 px `--magenta` |
-| Tarjeta de indicador (admin) | Tarjeta genérica con número en Sora 700 28 px y etiqueta 13 px `--texto-suave` |
+| Tarjeta de indicador (admin) | Tarjeta genérica con línea de color arriba, número en Sora 700 22 px y etiqueta 13 px `--texto-suave` |
 
 ### Etiquetas y chips
 
@@ -225,7 +229,7 @@ acción final ocupa todo el ancho.
 
 ### Tablas (admin)
 
-Encabezado con fondo `--fondo-suave`, 13 px Sora 600 `--texto-suave`; filas de 52 px con borde
+Las medidas exactas están en `docs/componentes.md` del admin. En resumen: encabezado con fondo `--fondo-suave`, 13 px Sora 600 `--texto-suave`; filas de 52 px con borde
 inferior `--borde`; hover de fila `--fondo-suave`; acciones al final con botones chicos o íconos.
 
 ### Carruseles
