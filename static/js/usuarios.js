@@ -92,7 +92,7 @@ function renderizarTablaUsuarios() {
   actualizarStatsUsuarios();
 
   if (usuariosCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="admin-empty"><i class="ti ti-mood-empty"></i>No se encontraron usuarios.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No se encontraron usuarios.</td></tr>';
     return;
   }
 
@@ -108,11 +108,11 @@ function renderizarTablaUsuarios() {
       <td>
         <div class="admin-actions-cell">
           <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${usuario.id_usuario}">
-            <i class="ti ti-edit"></i>
+            <i aria-hidden="true" class="ti ti-edit"></i>
           </button>
           ${usuario.activo
-            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${usuario.id_usuario}"><i class="ti ti-ban"></i></button>`
-            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${usuario.id_usuario}"><i class="ti ti-rotate-clockwise"></i></button>`}
+            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${usuario.id_usuario}"><i aria-hidden="true" class="ti ti-ban"></i></button>`
+            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${usuario.id_usuario}"><i aria-hidden="true" class="ti ti-rotate-clockwise"></i></button>`}
         </div>
       </td>
     </tr>

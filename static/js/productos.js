@@ -139,7 +139,7 @@ function renderizarTablaProductos() {
   actualizarStatsProductos();
 
   if (productosCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" class="admin-empty"><i class="ti ti-mood-empty"></i>No se encontraron productos.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No se encontraron productos.</td></tr>';
     return;
   }
 
@@ -157,17 +157,17 @@ function renderizarTablaProductos() {
       <td>S/ ${Number(producto.precio_venta).toFixed(2)}</td>
       <td>
         ${escaparHtml(producto.stock_actual)} / ${escaparHtml(producto.stock_minimo)}
-        ${bajoStock ? '<span class="admin-badge admin-badge-warning"><i class="ti ti-alert-triangle"></i>Bajo</span>' : ''}
+        ${bajoStock ? '<span class="admin-badge admin-badge-warning"><i aria-hidden="true" class="ti ti-alert-triangle"></i>Bajo</span>' : ''}
       </td>
       <td>${badgeEstado(producto.activo)}</td>
       <td>
         <div class="admin-actions-cell">
           <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${producto.id_producto}">
-            <i class="ti ti-edit"></i>
+            <i aria-hidden="true" class="ti ti-edit"></i>
           </button>
           ${producto.activo
-            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${producto.id_producto}"><i class="ti ti-ban"></i></button>`
-            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${producto.id_producto}"><i class="ti ti-rotate-clockwise"></i></button>`}
+            ? `<button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Desactivar" data-accion="desactivar" data-id="${producto.id_producto}"><i aria-hidden="true" class="ti ti-ban"></i></button>`
+            : `<button type="button" class="admin-icon-btn admin-icon-btn-success" title="Reactivar" data-accion="reactivar" data-id="${producto.id_producto}"><i aria-hidden="true" class="ti ti-rotate-clockwise"></i></button>`}
         </div>
       </td>
     </tr>
@@ -198,14 +198,14 @@ function aplicarTransformacionMiniatura(url) {
 
 function celdaMiniatura(producto) {
   if (!producto.imagen_url) {
-    return '<div class="producto-miniatura producto-miniatura-vacia"><i class="ti ti-photo"></i></div>';
+    return '<div class="producto-miniatura producto-miniatura-vacia"><i aria-hidden="true" class="ti ti-photo"></i></div>';
   }
   const src = aplicarTransformacionMiniatura(producto.imagen_url);
   return (
     '<div class="producto-miniatura-wrap">' +
     `<img class="producto-miniatura" src="${escaparHtml(src)}" alt="${escaparHtml(producto.nombre)}" loading="lazy" ` +
     'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
-    '<div class="producto-miniatura producto-miniatura-vacia" style="display:none;"><i class="ti ti-photo"></i></div>' +
+    '<div class="producto-miniatura producto-miniatura-vacia" style="display:none;"><i aria-hidden="true" class="ti ti-photo"></i></div>' +
     '</div>'
   );
 }

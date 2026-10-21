@@ -53,6 +53,10 @@ tarjetas de indicador, gráficos y etiquetas de estado; nunca en botones ni tít
 
 ## Íconos
 
+Todo ícono decorativo lleva `aria-hidden="true"` (`<i aria-hidden="true" class="ti ti-edit">`):
+si no, el lector de pantalla y los recorridos leen su glifo como parte del nombre del botón. Un
+botón que solo tiene ícono se nombra con `title` (por ejemplo, `title="Editar"`).
+
 - **Bootstrap Icons** (`bi bi-*`) en la barra lateral y la cabecera de `base.html`.
 - **Tabler Icons** (`ti ti-*`, versión 2.47.0, desde jsdelivr) en el contenido de cada pantalla:
   título, tarjetas, buscador, tabla, etiquetas, botones, modales y avisos. Se usa jsdelivr porque
@@ -179,8 +183,8 @@ también lo cierra.
 
 ```html
 <div class="admin-overlay" id="modal-x">
-  <div class="admin-modal">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+  <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-x-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-edit"></i></div>
     <h3 id="modal-x-titulo">Nuevo x</h3>
     <p class="admin-desc">Descripción breve.</p>
     <form id="form-x">

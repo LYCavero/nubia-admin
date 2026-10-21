@@ -5,19 +5,19 @@
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
-    <h1><i class="ti ti-tags"></i> Marcas y categorías</h1>
+    <h1><i aria-hidden="true" class="ti ti-tags"></i> Marcas y categorías</h1>
     <p>Gestiona las marcas y categorías que organizan el catálogo de productos.</p>
   </div>
 </div>
 
 <div class="admin-stats admin-stats-2">
   <div class="admin-stat-card admin-stat-pink">
-    <div class="ic"><i class="ti ti-award"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-award"></i></div>
     <p class="num" id="stat-total-marcas">0</p>
     <p class="lbl">Marcas totales</p>
   </div>
   <div class="admin-stat-card admin-stat-purple">
-    <div class="ic"><i class="ti ti-tags"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-tags"></i></div>
     <p class="num" id="stat-total-categorias">0</p>
     <p class="lbl">Categorías totales</p>
   </div>
@@ -43,7 +43,7 @@
   <div class="tab-pane fade show active" id="tab-marcas" role="tabpanel" aria-labelledby="tab-marcas-btn">
     <div class="admin-toolbar-end">
       <button type="button" class="admin-btn-new" id="btn-nueva-marca">
-        <i class="ti ti-plus"></i> Nueva marca
+        <i aria-hidden="true" class="ti ti-plus"></i> Nueva marca
       </button>
     </div>
     <div class="admin-card">
@@ -73,7 +73,7 @@
   <div class="tab-pane fade" id="tab-categorias" role="tabpanel" aria-labelledby="tab-categorias-btn">
     <div class="admin-toolbar-end">
       <button type="button" class="admin-btn-new" id="btn-nueva-categoria">
-        <i class="ti ti-plus"></i> Nueva categoría
+        <i aria-hidden="true" class="ti ti-plus"></i> Nueva categoría
       </button>
     </div>
     <div class="admin-card">
@@ -102,8 +102,8 @@
 
 <!-- MODAL CREAR / EDITAR MARCA -->
 <div class="admin-overlay" id="modal-marca">
-  <div class="admin-modal">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+  <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-marca-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-edit"></i></div>
     <h3 id="modal-marca-titulo">Nueva marca</h3>
     <p class="admin-desc">Completa los datos de la marca y guarda los cambios.</p>
 
@@ -127,8 +127,8 @@
 
 <!-- MODAL CREAR / EDITAR CATEGORÍA -->
 <div class="admin-overlay" id="modal-categoria">
-  <div class="admin-modal">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+  <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-categoria-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-edit"></i></div>
     <h3 id="modal-categoria-titulo">Nueva categoría</h3>
     <p class="admin-desc">Completa los datos de la categoría y guarda los cambios.</p>
 

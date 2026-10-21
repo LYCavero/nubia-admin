@@ -9,16 +9,16 @@
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
-    <h1><i class="ti ti-package"></i> Inventario</h1>
+    <h1><i aria-hidden="true" class="ti ti-package"></i> Inventario</h1>
     <p>Busca un producto para registrar ingresos, salidas y ajustes, y revisar sus lotes y su kardex.</p>
   </div>
 </div>
 
 <div class="admin-toolbar">
   <div class="admin-search admin-buscador-producto">
-    <i class="ti ti-search"></i>
+    <i aria-hidden="true" class="ti ti-search"></i>
     <input type="text" id="buscador-producto" placeholder="Buscar producto por nombre o SKU…" autocomplete="off">
-    <div class="admin-dropdown-resultados" id="resultados-producto"></div>
+    <div class="admin-dropdown-resultados" id="resultados-producto" role="listbox" aria-label="Productos encontrados"></div>
   </div>
 </div>
 
@@ -35,13 +35,13 @@
     </div>
     <div class="inventario-acciones">
       <button type="button" class="admin-btn-new" id="btn-abrir-ingreso">
-        <i class="ti ti-package-import"></i> Registrar ingreso
+        <i aria-hidden="true" class="ti ti-package-import"></i> Registrar ingreso
       </button>
       <button type="button" class="admin-btn-secondary" id="btn-abrir-salida">
-        <i class="ti ti-package-export"></i> Registrar salida
+        <i aria-hidden="true" class="ti ti-package-export"></i> Registrar salida
       </button>
       <button type="button" class="admin-btn-secondary" id="btn-abrir-ajuste">
-        <i class="ti ti-adjustments-horizontal"></i> Registrar ajuste
+        <i aria-hidden="true" class="ti ti-adjustments-horizontal"></i> Registrar ajuste
       </button>
     </div>
   </div>
@@ -53,12 +53,12 @@
      ahora vive en /kardex. -->
 <div class="admin-stats admin-stats-2" id="stats-inventario" style="display:none;">
   <div class="admin-stat-card admin-stat-pink">
-    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-box-seam"></i></div>
     <p class="num" id="stat-stock-actual">0</p>
     <p class="lbl">Stock actual</p>
   </div>
   <div class="admin-stat-card admin-stat-green">
-    <div class="ic"><i class="ti ti-stack-2"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-stack-2"></i></div>
     <p class="num" id="stat-lotes-activos">0</p>
     <p class="lbl">Lotes activos</p>
   </div>
@@ -89,15 +89,15 @@
   </div>
   <!-- El kardex se movió a su propia pantalla (S2 ampliación, HU22/RF16). -->
   <div class="inventario-link-kardex" id="link-kardex-producto" style="display:none;">
-    <a href="#" id="enlace-kardex-producto"><i class="ti ti-list-details"></i> Ver kardex de este producto</a>
+    <a href="#" id="enlace-kardex-producto"><i aria-hidden="true" class="ti ti-list-details"></i> Ver kardex de este producto</a>
   </div>
 </div>
 
 <!-- MODAL INGRESO (registro de lote) -->
 <div class="admin-overlay" id="modal-ingreso">
-  <div class="admin-modal admin-modal-ancho">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-package-import"></i></div>
-    <h3>Registrar ingreso de lote</h3>
+  <div class="admin-modal admin-modal-ancho" role="dialog" aria-modal="true" aria-labelledby="modal-ingreso-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-package-import"></i></div>
+    <h3 id="modal-ingreso-titulo">Registrar ingreso de lote</h3>
     <p class="admin-desc" id="ingreso-producto-nombre">Producto</p>
 
     <form id="form-ingreso">
@@ -137,9 +137,9 @@
 
 <!-- MODAL SALIDA -->
 <div class="admin-overlay" id="modal-salida">
-  <div class="admin-modal admin-modal-ancho">
-    <div class="admin-modal-icon admin-modal-icon-warn"><i class="ti ti-package-export"></i></div>
-    <h3>Registrar salida</h3>
+  <div class="admin-modal admin-modal-ancho" role="dialog" aria-modal="true" aria-labelledby="modal-salida-titulo">
+    <div class="admin-modal-icon admin-modal-icon-warn"><i aria-hidden="true" class="ti ti-package-export"></i></div>
+    <h3 id="modal-salida-titulo">Registrar salida</h3>
     <p class="admin-desc" id="salida-producto-nombre">Producto</p>
 
     <form id="form-salida">
@@ -165,9 +165,9 @@
 
 <!-- MODAL AJUSTE -->
 <div class="admin-overlay" id="modal-ajuste">
-  <div class="admin-modal admin-modal-ancho">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-adjustments-horizontal"></i></div>
-    <h3>Registrar ajuste de inventario</h3>
+  <div class="admin-modal admin-modal-ancho" role="dialog" aria-modal="true" aria-labelledby="modal-ajuste-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-adjustments-horizontal"></i></div>
+    <h3 id="modal-ajuste-titulo">Registrar ajuste de inventario</h3>
     <p class="admin-desc" id="ajuste-producto-nombre">Producto</p>
 
     <form id="form-ajuste">

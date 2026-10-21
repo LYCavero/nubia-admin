@@ -9,49 +9,49 @@
 <section class="row g-3 mb-3">
   <div class="col-6 col-xl-4">
     <div class="stat-card stat-magenta">
-      <div class="stat-icon"><i class="bi bi-person-check-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-person-check-fill"></i></div>
       <p class="stat-title">Usuarios registrados</p>
       <h3 class="stat-value" id="stat-usuarios">—</h3>
     </div>
   </div>
   <div class="col-6 col-xl-4">
     <div class="stat-card stat-amber">
-      <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-people-fill"></i></div>
       <p class="stat-title">Clientes registrados</p>
       <h3 class="stat-value" id="stat-clientes">—</h3>
     </div>
   </div>
   <div class="col-6 col-xl-4">
     <div class="stat-card stat-mint">
-      <div class="stat-icon"><i class="bi bi-shield-lock-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-shield-lock-fill"></i></div>
       <p class="stat-title">Administradores</p>
       <h3 class="stat-value" id="stat-administradores">—</h3>
     </div>
   </div>
   <div class="col-6 col-xl-4">
     <div class="stat-card stat-violet">
-      <div class="stat-icon"><i class="bi bi-box-seam-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-box-seam-fill"></i></div>
       <p class="stat-title">Total de productos</p>
       <h3 class="stat-value" id="stat-productos-total">—</h3>
     </div>
   </div>
   <div class="col-6 col-xl-4">
     <div class="stat-card stat-magenta">
-      <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-check-circle-fill"></i></div>
       <p class="stat-title">Productos activos</p>
       <h3 class="stat-value" id="stat-productos-activos">—</h3>
     </div>
   </div>
   <div class="col-6 col-xl-4">
     <a href="{{ url_for('alertas') }}" class="stat-card stat-amber stat-card-link">
-      <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-exclamation-triangle-fill"></i></div>
       <p class="stat-title">Productos con bajo stock</p>
       <h3 class="stat-value" id="stat-productos-bajo-stock">—</h3>
     </a>
   </div>
   <div class="col-6 col-xl-4">
     <a href="{{ url_for('alertas') }}" class="stat-card stat-mint stat-card-link">
-      <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+      <div class="stat-icon"><i aria-hidden="true" class="bi bi-hourglass-split"></i></div>
       <p class="stat-title">Lotes por vencer (30 días)</p>
       <h3 class="stat-value" id="stat-lotes-por-vencer">—</h3>
     </a>
@@ -70,7 +70,7 @@
 
       <div class="welcome-metrics">
         <div class="wm-item">
-          <div class="wm-icon bg-magenta-soft text-magenta"><i class="bi bi-wallet2"></i></div>
+          <div class="wm-icon bg-magenta-soft text-magenta"><i aria-hidden="true" class="bi bi-wallet2"></i></div>
           <div>
             <p class="mb-0 small text-muted">Caja chica</p>
             <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
@@ -78,7 +78,7 @@
         </div>
 
         <div class="wm-item">
-          <div class="wm-icon bg-amber-soft text-amber"><i class="bi bi-clipboard-check"></i></div>
+          <div class="wm-icon bg-amber-soft text-amber"><i aria-hidden="true" class="bi bi-clipboard-check"></i></div>
           <div>
             <p class="mb-0 small text-muted">Atenciones</p>
             <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 4">Sprint 4</span></p>
@@ -86,7 +86,7 @@
         </div>
 
         <div class="wm-item">
-          <div class="wm-icon bg-mint-soft text-mint"><i class="bi bi-box2-heart"></i></div>
+          <div class="wm-icon bg-mint-soft text-mint"><i aria-hidden="true" class="bi bi-box2-heart"></i></div>
           <div>
             <p class="mb-0 small text-muted">Productos</p>
             <p class="mb-0 fw-bold" id="wm-productos-total">— Total</p>
@@ -94,7 +94,7 @@
         </div>
 
         <div class="wm-item">
-          <div class="wm-icon bg-violet-soft text-violet"><i class="bi bi-cash-stack"></i></div>
+          <div class="wm-icon bg-violet-soft text-violet"><i aria-hidden="true" class="bi bi-cash-stack"></i></div>
           <div>
             <p class="mb-0 small text-muted">Ventas</p>
             <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
@@ -119,7 +119,7 @@
 <section class="panel calendar-panel">
   <div class="calendar-header">
     <div class="d-flex align-items-center gap-2">
-      <i class="bi bi-calendar2-week-fill text-magenta fs-5"></i>
+      <i aria-hidden="true" class="bi bi-calendar2-week-fill text-magenta fs-5"></i>
       <h6 class="mb-0">Calendario de Nubia</h6>
       <span class="text-muted small ms-1">Sin citas todavía · Disponible en Sprint 4 (HU12–HU14)</span>
     </div>
@@ -127,11 +127,11 @@
     <div class="calendar-controls">
       <div class="cal-nav">
         <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
-          <i class="bi bi-chevron-left"></i>
+          <i aria-hidden="true" class="bi bi-chevron-left"></i>
         </button>
         <span class="cal-month" id="cal-mes-actual"></span>
         <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
-          <i class="bi bi-chevron-right"></i>
+          <i aria-hidden="true" class="bi bi-chevron-right"></i>
         </button>
       </div>
       <div class="cal-view-toggle">

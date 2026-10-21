@@ -5,26 +5,26 @@
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
-    <h1><i class="ti ti-user-cog"></i> Usuarios</h1>
+    <h1><i aria-hidden="true" class="ti ti-user-cog"></i> Usuarios</h1>
     <p>Gestiona las cuentas del panel: crea, edita, desactiva y reactiva usuarios.</p>
   </div>
   <div class="admin-page-actions">
     <button type="button" class="admin-btn-new" id="btn-nuevo-usuario">
-      <i class="ti ti-plus"></i> Nuevo usuario
+      <i aria-hidden="true" class="ti ti-plus"></i> Nuevo usuario
     </button>
   </div>
 </div>
 
 <div class="admin-toolbar">
   <div class="admin-search">
-    <i class="ti ti-search"></i>
+    <i aria-hidden="true" class="ti ti-search"></i>
     <input type="text" id="filtro-busqueda" placeholder="Buscar por nombre, apellido o email…">
   </div>
   <div class="admin-filters">
-    <select id="filtro-rol">
+    <select id="filtro-rol" aria-label="Filtrar por rol">
       <option value="">Todos los roles</option>
     </select>
-    <select id="filtro-estado">
+    <select id="filtro-estado" aria-label="Filtrar por estado">
       <option value="">Todos los estados</option>
       <option value="true">Activo</option>
       <option value="false">Inactivo</option>
@@ -34,17 +34,17 @@
 
 <div class="admin-stats admin-stats-3">
   <div class="admin-stat-card admin-stat-pink">
-    <div class="ic"><i class="ti ti-users"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-users"></i></div>
     <p class="num" id="stat-total">0</p>
     <p class="lbl">Usuarios totales</p>
   </div>
   <div class="admin-stat-card admin-stat-green">
-    <div class="ic"><i class="ti ti-circle-check"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-circle-check"></i></div>
     <p class="num" id="stat-activos">0</p>
     <p class="lbl">Activos</p>
   </div>
   <div class="admin-stat-card admin-stat-purple">
-    <div class="ic"><i class="ti ti-shield-check"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-shield-check"></i></div>
     <p class="num" id="stat-administradores">0</p>
     <p class="lbl">Administradores</p>
   </div>
@@ -75,8 +75,8 @@
 
 <!-- MODAL CREAR / EDITAR USUARIO -->
 <div class="admin-overlay" id="modal-usuario">
-  <div class="admin-modal admin-modal-ancho">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+  <div class="admin-modal admin-modal-ancho" role="dialog" aria-modal="true" aria-labelledby="modal-usuario-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-edit"></i></div>
     <h3 id="modal-usuario-titulo">Nuevo usuario</h3>
     <p class="admin-desc">Completa los datos de la cuenta y guarda los cambios.</p>
 

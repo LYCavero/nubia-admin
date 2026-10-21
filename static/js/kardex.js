@@ -117,7 +117,7 @@ function filtrarProductosDropdown() {
     contenedor.innerHTML = '<div class="admin-dropdown-item">Sin resultados.</div>';
   } else {
     contenedor.innerHTML = coincidencias.slice(0, 20).map((producto) => `
-      <div class="admin-dropdown-item" data-id="${escaparHtml(producto.id_producto)}">
+      <div class="admin-dropdown-item" role="option" data-id="${escaparHtml(producto.id_producto)}">
         <div class="nombre">${escaparHtml(producto.nombre)}</div>
         <div class="meta">${escaparHtml(producto.sku)}</div>
       </div>
@@ -282,7 +282,7 @@ function renderizarKardex(paginacion) {
     paginacion.total + (paginacion.total === 1 ? ' movimiento' : ' movimientos');
 
   if (kardexCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="12" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay movimientos con estos filtros.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="12" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No hay movimientos con estos filtros.</td></tr>';
   } else {
     tbody.innerHTML = kardexCache.map((movimiento) => {
       // Mismo criterio que `_fila_exportacion` en app/api/admin/kardex.py:
@@ -318,9 +318,9 @@ function renderizarKardex(paginacion) {
 }
 
 function badgeTipoMovimiento(tipo) {
-  if (tipo === 'Entrada') return '<span class="admin-badge admin-badge-success"><i class="ti ti-arrow-down"></i>Entrada</span>';
-  if (tipo === 'Salida') return '<span class="admin-badge admin-badge-danger"><i class="ti ti-arrow-up"></i>Salida</span>';
-  return '<span class="admin-badge admin-badge-neutral"><i class="ti ti-adjustments"></i>Ajuste</span>';
+  if (tipo === 'Entrada') return '<span class="admin-badge admin-badge-success"><i aria-hidden="true" class="ti ti-arrow-down"></i>Entrada</span>';
+  if (tipo === 'Salida') return '<span class="admin-badge admin-badge-danger"><i aria-hidden="true" class="ti ti-arrow-up"></i>Salida</span>';
+  return '<span class="admin-badge admin-badge-neutral"><i aria-hidden="true" class="ti ti-adjustments"></i>Ajuste</span>';
 }
 
 function renderizarPaginacionKardex(paginacion) {

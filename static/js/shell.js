@@ -148,13 +148,13 @@ function mostrarSinAcceso() {
   contenido.innerHTML = `
     <div class="admin-page-header">
       <div class="admin-page-title">
-        <h1><i class="ti ti-lock"></i> Sin acceso</h1>
+        <h1><i aria-hidden="true" class="ti ti-lock"></i> Sin acceso</h1>
         <p>Tu rol no tiene acceso a este módulo.</p>
       </div>
     </div>
     <div class="admin-card">
       <div class="admin-empty" style="padding:60px 24px;">
-        <i class="ti ti-lock"></i>
+        <i aria-hidden="true" class="ti ti-lock"></i>
         No tienes acceso a este módulo. Si crees que esto es un error, contacta a un administrador.
       </div>
     </div>
