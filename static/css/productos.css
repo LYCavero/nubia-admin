@@ -1,14 +1,14 @@
 /**
- * Estilos propios de /productos (S2 ampliación, HU03): miniatura de imagen
- * en el listado y previsualización dentro del modal de creación/edición. No
- * encajan en ningún componente reutilizable de admin.css (ver "Cómo crear
- * una pantalla nueva" en CLAUDE.md, paso 4).
+ * Estilos propios de /productos: miniatura de imagen en el listado y
+ * previsualización dentro del modal de creación/edición. No encajan en
+ * ningún componente reutilizable de admin.css (ver "Cómo crear una pantalla
+ * nueva" en CLAUDE.md).
  */
 
 .producto-miniatura {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radio-chico);
   object-fit: cover;
   border: 1px solid var(--border);
   background: var(--gray-light);
@@ -23,7 +23,7 @@
   font-size: 18px;
 }
 
-/* Envoltorio de la miniatura del listado (fix E2E): permite superponer el
+/* Envoltorio de la miniatura del listado: permite superponer el
    estado "sin imagen" sobre el <img> cuando este falla al cargar (imagen
    local legacy sin el archivo correspondiente), sin ocupar todo el ancho
    de la celda. */
@@ -45,7 +45,7 @@
 .producto-imagen-previsualizacion img {
   width: 72px;
   height: 72px;
-  border-radius: 10px;
+  border-radius: var(--radio-chico);
   object-fit: cover;
   border: 1px solid var(--border);
 }
@@ -62,12 +62,13 @@
 .producto-imagen-previsualizacion button {
   flex: none;
   width: auto;
-  padding: 8px 14px;
-  font-size: 12.5px;
+  height: 36px;
+  padding: 0 var(--espacio-4);
+  font-size: 14px;
 }
 
 .producto-imagen-estado {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
   margin: 8px 0 0;
 }

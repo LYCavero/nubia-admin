@@ -3,12 +3,12 @@
  *
  * Extraídos y de-duplicados del diseño de Abel en `legacy/` (sobre todo
  * `legacy/templates/admin/clientes.html` + `legacy/static/css/admin/cliente.css`,
- * la referencia canónica). Se carga después de `dashboard.css` en `base.html`,
- * así que reutiliza sus variables de layout (`--text`, `--text-muted`,
- * `--border`, `--radius-*`) y solo declara la paleta de acento de Abel que
- * dashboard.css no tenía todavía.
+ * la referencia canónica) y ajustados a la guía de diseño (`docs/diseno.md`,
+ * sección 6). Se carga después de `tokens.css` y `dashboard.css` en
+ * `base.html`: usa las variables de `tokens.css` y los alias de layout de
+ * `dashboard.css` (`--text`, `--text-muted`, `--border`, `--radius-*`).
  *
- * Namespacing (obligatorio, ver "Convenciones de diseño" en CLAUDE.md): toda
+ * Namespacing (obligatorio, ver CLAUDE.md y docs/componentes.md): toda
  * clase de este archivo usa el prefijo `admin-`. Bootstrap sigue cargado para
  * utilidades (`.d-none`, `.table-responsive`, `.nav-tabs`, grid) y para
  * pantallas que todavía no migraron, así que no podíamos reusar los nombres
@@ -18,18 +18,22 @@
  */
 
 :root {
-  --pink: #E91E8C;
-  --pink-dark: #C5136F;
-  --pink-light: #FBEAF3;
-  --orange: #F5A623;
+  /* Alias de tokens.css: hay un solo magenta (docs/diseno.md, sección 3). */
+  --pink: var(--magenta);
+  --pink-dark: var(--magenta-oscuro);
+  --pink-light: var(--magenta-suave);
+  /* Colores de estado: los fuertes vienen de tokens.css; los suaves son
+     fondos de etiquetas de estado. El violeta solo se usa en tarjetas de
+     indicador, nunca en botones. */
+  --orange: var(--aviso);
   --orange-light: #FEF3E0;
-  --green: #1AAE7C;
+  --green: var(--exito);
   --green-light: #E4F8F0;
   --purple: #6C4CE0;
   --purple-light: #F0ECFD;
-  --red: #E53E5E;
+  --red: var(--error);
   --red-light: #FDEAEE;
-  --gray-light: #F1EEF3;
+  --gray-light: var(--fondo-suave);
 }
 
 /* ============ Encabezado de página ============ */
@@ -38,12 +42,12 @@
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-5);
 }
 
 .admin-page-title h1 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0 0 4px;
   display: flex;
@@ -56,7 +60,7 @@
   height: 34px;
   background: var(--pink);
   color: #fff;
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -66,7 +70,7 @@
 .admin-page-title p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .admin-page-actions {
@@ -95,10 +99,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fff;
+  background: var(--fondo);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 14px;
+  border-radius: var(--radio-campo);
+  height: 44px;
+  padding: 0 14px;
   min-width: 230px;
   flex: 1 1 230px;
   max-width: 420px;
@@ -112,7 +117,8 @@
 .admin-search input {
   border: none;
   outline: none;
-  font-size: 13.5px;
+  font-size: 16px;
+  font-family: inherit;
   width: 100%;
   background: transparent;
   color: var(--text);
@@ -124,54 +130,68 @@
   flex-wrap: wrap;
 }
 
+.admin-search:focus-within,
+.admin-filters select:focus,
+.admin-input-date:focus {
+  outline: none;
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
+}
+
 .admin-filters select {
-  padding: 10px 14px;
-  border-radius: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radio-campo);
   border: 1px solid var(--border);
-  background: #fff;
-  font-size: 13.5px;
+  background: var(--fondo);
+  font-size: 16px;
+  font-family: inherit;
   color: var(--text);
 }
 
-/* Input de fecha dentro de .admin-filters (ej. kardex de /inventario):
+/* Input de fecha dentro de .admin-filters (ej. /kardex):
    `.admin-filters select` no alcanza a los `<input type="date">`, que sin
-   esta clase quedan con el estilo nativo del navegador (S2-T10, defecto #1). */
+   esta clase quedan con el estilo nativo del navegador. */
 .admin-input-date {
-  padding: 9px 14px;
-  border-radius: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radio-campo);
   border: 1px solid var(--border);
-  background: #fff;
-  font-size: 13.5px;
+  background: var(--fondo);
+  font-size: 16px;
   color: var(--text);
   font-family: inherit;
 }
 
 .admin-btn-new {
-  background: var(--pink);
+  background: var(--magenta);
   color: #fff;
   border: none;
-  border-radius: 12px;
-  padding: 11px 18px;
-  font-size: 13.5px;
+  border-radius: var(--radio-boton);
+  height: 44px;
+  padding: 0 var(--espacio-5);
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--espacio-2);
   cursor: pointer;
-  transition: background .15s;
+  transition: background var(--transicion), box-shadow var(--transicion);
   white-space: nowrap;
 }
 
 .admin-btn-new:hover {
-  background: var(--pink-dark);
+  background: var(--magenta-oscuro);
+  box-shadow: var(--sombra-magenta);
 }
 
 /* ============ Tarjetas de resumen ============ */
 .admin-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-5);
 }
 
 .admin-stats-3 {
@@ -184,17 +204,18 @@
 }
 
 .admin-stat-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 16px 18px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
   border-top: 4px solid var(--accent);
-  box-shadow: 0 2px 10px rgba(60, 30, 60, 0.04);
+  border-radius: var(--radio-tarjeta);
+  padding: var(--espacio-5);
+  box-shadow: var(--sombra-tarjeta);
 }
 
 .admin-stat-card .ic {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -205,13 +226,13 @@
 }
 
 .admin-stat-card .num {
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 700;
   margin: 0 0 2px;
 }
 
 .admin-stat-card .lbl {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
   margin: 0;
 }
@@ -224,9 +245,10 @@
 
 /* ============ Tarjeta con tabla ============ */
 .admin-card {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 2px 14px rgba(60, 30, 60, 0.05);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
   overflow: hidden;
 }
 
@@ -234,42 +256,42 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 22px;
+  padding: var(--espacio-4) var(--espacio-5);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
   gap: 10px;
 }
 
 .admin-card-head h2 {
-  font-size: 15.5px;
+  font-size: 18px;
   font-weight: 700;
   margin: 0;
 }
 
 .admin-card-head span {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .admin-card table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .admin-card thead th {
   text-align: left;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  font-size: 13px;
   color: var(--text-muted);
+  background: var(--fondo-suave);
   padding: 12px 22px;
   border-bottom: 1px solid var(--border);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .admin-card tbody td {
-  padding: 14px 22px;
+  height: 52px;
+  padding: 8px 22px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -279,12 +301,12 @@
 }
 
 .admin-card tbody tr:hover {
-  background: #FCF9FD;
+  background: var(--fondo-suave);
 }
 
 .admin-cell-title {
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .admin-cell-sub {
@@ -296,11 +318,11 @@
 .admin-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 20px;
+  gap: var(--espacio-1);
+  padding: 2px 8px;
+  border-radius: var(--radio-chico);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .admin-badge i {
@@ -320,23 +342,23 @@
 }
 
 .admin-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-campo);
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: 15px;
-  transition: transform .1s, filter .1s;
+  transition: transform var(--transicion), filter var(--transicion);
 }
 
 .admin-icon-btn:active {
   transform: scale(0.92);
 }
 
-.admin-icon-btn-edit { background: var(--purple-light); color: var(--purple); }
+.admin-icon-btn-edit { background: var(--magenta-suave); color: var(--magenta); }
 .admin-icon-btn-edit:hover { filter: brightness(0.95); }
 .admin-icon-btn-delete { background: var(--red-light); color: var(--red); }
 .admin-icon-btn-delete:hover { filter: brightness(0.95); }
@@ -360,7 +382,7 @@
 .admin-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(43, 36, 56, 0.45);
+  background: rgba(0, 0, 0, .45);
   display: none;
   align-items: center;
   justify-content: center;
@@ -373,32 +395,32 @@
 }
 
 .admin-modal {
-  background: #fff;
-  border-radius: 18px;
-  padding: 26px;
+  background: var(--fondo);
+  border-radius: var(--radio-tarjeta);
+  padding: var(--espacio-5);
   width: 420px;
-  max-width: 100%;
+  max-width: min(100%, 560px);
   max-height: 88vh;
   overflow-y: auto;
-  box-shadow: 0 12px 40px rgba(43, 36, 56, 0.25);
+  box-shadow: var(--sombra-elevada);
 }
 
 .admin-modal h3 {
   margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .admin-modal .admin-desc {
   margin: 0 0 18px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
 .admin-modal-icon {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: var(--radio-tarjeta);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -406,7 +428,7 @@
   margin-bottom: 12px;
 }
 
-.admin-modal-icon-edit { background: var(--purple-light); color: var(--purple); }
+.admin-modal-icon-edit { background: var(--magenta-suave); color: var(--magenta); }
 .admin-modal-icon-warn { background: var(--red-light); color: var(--red); }
 
 .admin-field {
@@ -415,9 +437,9 @@
 
 .admin-field label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto);
   margin-bottom: 6px;
 }
 
@@ -425,20 +447,30 @@
 .admin-field select,
 .admin-field textarea {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radio-campo);
   border: 1px solid var(--border);
-  font-size: 13.5px;
+  font-size: 16px;
   outline: none;
   color: var(--text);
-  background: #FBFAFC;
+  background: var(--fondo);
   font-family: inherit;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.admin-field input[type="checkbox"],
+.admin-field input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  accent-color: var(--magenta);
 }
 
 .admin-field input:focus,
 .admin-field select:focus,
 .admin-field textarea:focus {
-  border-color: var(--pink);
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 .admin-field input:disabled {
@@ -447,7 +479,7 @@
 }
 
 .admin-field-help {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
   margin: 6px 0 0;
 }
@@ -465,58 +497,78 @@
 .admin-form-error {
   background: var(--red-light);
   color: #C1233F;
-  border-radius: 10px;
+  border-left: 4px solid var(--error);
+  border-radius: var(--radio-campo);
   padding: 10px 12px;
-  font-size: 12.5px;
+  font-size: 14px;
   margin-bottom: 14px;
 }
 
 .admin-modal-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 18px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-5);
+}
+
+/* Botones (docs/diseno.md, sección 6): píldora de 44px, Sora 600 15px. */
+.admin-btn-secondary,
+.admin-btn-primary {
+  height: 44px;
+  padding: 0 var(--espacio-5);
+  border-radius: var(--radio-boton);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  cursor: pointer;
+  transition: background var(--transicion), box-shadow var(--transicion), color var(--transicion);
 }
 
 .admin-btn-secondary {
-  flex: 1;
-  padding: 11px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
+  border: 1.5px solid var(--magenta);
+  background: var(--fondo);
+  color: var(--magenta);
+}
+
+.admin-btn-secondary:hover {
+  background: var(--magenta-suave);
 }
 
 .admin-btn-primary {
-  flex: 1;
-  padding: 11px;
-  border-radius: 10px;
   border: none;
-  background: var(--pink);
+  background: var(--magenta);
   color: #fff;
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
 }
 
 .admin-btn-primary:hover {
-  background: var(--pink-dark);
+  background: var(--magenta-oscuro);
+  box-shadow: var(--sombra-magenta);
 }
 
+/* Peligro: como el secundario, pero con --error. */
+.admin-btn-primary.admin-btn-danger,
 .admin-btn-danger {
-  background: var(--red);
+  border: 1.5px solid var(--error);
+  background: var(--fondo);
+  color: var(--error);
 }
 
+.admin-btn-primary.admin-btn-danger:hover,
 .admin-btn-danger:hover {
-  background: #C1233F;
+  background: var(--red-light);
+  box-shadow: none;
 }
 
 .admin-btn-primary:disabled,
 .admin-btn-secondary:disabled {
-  opacity: .6;
+  opacity: .5;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* ============ Toast ============ */
@@ -528,13 +580,13 @@
   background: var(--text);
   color: #fff;
   padding: 12px 20px;
-  border-radius: 12px;
-  font-size: 13px;
+  border-radius: var(--radio-campo);
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   opacity: 0;
-  transition: opacity .2s, transform .2s;
+  transition: opacity var(--transicion), transform var(--transicion);
   pointer-events: none;
   z-index: 1060;
   max-width: calc(100vw - 32px);
@@ -556,10 +608,7 @@
 }
 
 /* ============ Buscador de producto con desplegable de resultados ============
-   Extraído a admin.css (S2 ampliación, kardex): lo usaban /inventario y
-   /kardex por separado, cada uno con su propia copia; segundo llamador de la
-   misma regla, así que se comparte (regla de extracción #1 del CLAUDE.md del
-   backend, mismo criterio aplicado acá). */
+   Compartido por /inventario y /kardex. */
 .admin-buscador-producto {
   position: relative;
   max-width: 420px;
@@ -570,10 +619,10 @@
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: #fff;
+  background: var(--fondo);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(60, 30, 60, .12);
+  border-radius: var(--radio-campo);
+  box-shadow: var(--sombra-elevada);
   max-height: 280px;
   overflow-y: auto;
   z-index: 20;
@@ -588,7 +637,7 @@
   padding: 10px 14px;
   cursor: pointer;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .admin-dropdown-item:last-child {
@@ -605,7 +654,23 @@
 
 .admin-dropdown-item .meta {
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 12px;
+}
+
+/* ============ Pestañas (utilidad .nav-tabs de Bootstrap) ============
+   Sin esto, Bootstrap pinta las pestañas inactivas con su azul de enlace. */
+.nav-tabs .nav-link {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--magenta);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--magenta);
+  font-weight: 600;
 }
 
 /* ============ Paginación ============ */
@@ -614,20 +679,27 @@
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
-  padding: 16px 22px;
+  padding: var(--espacio-4) 22px;
   border-top: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .admin-pagination button {
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 8px;
-  padding: 6px 12px;
+  border: 1.5px solid var(--magenta);
+  background: var(--fondo);
+  border-radius: var(--radio-boton);
+  height: 36px;
+  padding: 0 var(--espacio-4);
   cursor: pointer;
-  font-size: 12.5px;
-  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--magenta);
+}
+
+.admin-pagination button:hover:not(:disabled) {
+  background: var(--magenta-suave);
 }
 
 .admin-pagination button:disabled {

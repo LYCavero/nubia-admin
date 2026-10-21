@@ -1,15 +1,17 @@
+/* Login del panel. Fuentes, colores, radios y sombras salen de tokens.css
+   (docs/diseno.md); acá solo hay alias y los tonos decorativos del panel
+   visual de la izquierda (ciruela y dorado), que no son colores de marca. */
 
 :root {
-  --magenta-vibrante: #E4007C;
-  --magenta-intenso: #FF2D95;
+  --magenta-vibrante: var(--magenta);
+  --magenta-intenso: var(--magenta);
   --ciruela-oscuro: #3A0E2B;
   --ciruela-profundo: #1F0819;
   --dorado-suave: #F0C68C;
-  --crema: #FDF6F3;
-  --blanco: #FFFFFF;
-  --texto-oscuro: #2B1420;
-  --texto-suave: #8A7580;
-  --borde-suave: #F0DEE6;
+  --crema: var(--fondo-suave);
+  --blanco: var(--fondo);
+  --texto-oscuro: var(--texto);
+  --borde-suave: var(--borde);
 }
 
 * {
@@ -18,18 +20,20 @@
   padding: 0;
 }
 
-.icono-flor-marca {
-    width: 120px;
-    height: auto; 
+/* Logo oficial (static/img/logo.png): se usa la imagen, nunca texto. */
+.logo-login {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 
-.marca-visual img {
-
- width: 120px; 
-    height: auto; 
+button, input, select, textarea {
+  font-family: inherit;
 }
+
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
   color: var(--texto-oscuro);
   background: var(--crema);
   min-height: 100vh;
@@ -59,7 +63,7 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 15% 15%, rgba(255, 45, 149, 0.55), transparent 45%),
+    radial-gradient(circle at 15% 15%, rgba(230, 0, 126, 0.55), transparent 45%),
     radial-gradient(circle at 85% 75%, rgba(240, 198, 140, 0.35), transparent 50%),
     linear-gradient(160deg, var(--ciruela-oscuro) 0%, var(--ciruela-profundo) 70%);
   z-index: 0;
@@ -108,17 +112,17 @@ body {
   color: var(--blanco);
 }
 
-.icono-flor-marca {
-  width: 26px;
-  height: 26px;
-  color: var(--magenta-intenso);
+/* Sobre el fondo oscuro, el logo va dentro de una placa blanca para que el
+   magenta se lea sin cambiarle el color. */
+.panel-visual .marca-visual {
+  background: var(--fondo);
+  border-radius: var(--radio-campo);
+  padding: var(--espacio-2) var(--espacio-4);
+  width: fit-content;
 }
 
-.logotipo {
-  font-family: 'Fraunces', serif;
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+.panel-visual .logo-login {
+  height: 32px;
 }
 
 /* Tarjetas flotantes tipo "glassmorphism" */
@@ -165,10 +169,10 @@ body {
 }
 
 .valor-tarjeta {
-  font-family: 'Fraunces', serif;
+  font-family: var(--fuente-titulo);
   font-size: 28px;
-  color: var(--blanco);
-  font-weight: 500;
+  color: #fff;
+  font-weight: 600;
 }
 
 .variacion-tarjeta {
@@ -209,9 +213,9 @@ body {
 }
 
 .eslogan {
-  font-family: 'Fraunces', serif;
+  font-family: var(--fuente-titulo);
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.4;
   margin-bottom: 10px;
 }
@@ -245,20 +249,6 @@ body {
   margin-bottom: 6px;
 }
 
-.icono-flor {
-  width: 22px;
-  height: 22px;
-  color: var(--magenta-vibrante);
-}
-
-.titulo-marca {
-  font-family: 'Fraunces', serif;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--texto-oscuro);
-}
-
 .subtitulo {
   font-size: 14px;
   color: var(--texto-suave);
@@ -266,12 +256,12 @@ body {
 }
 
 .mensaje-error {
-  background: #FFE7F1;
-  color: var(--magenta-vibrante);
-  border: 1px solid #FBC6DF;
+  background: #FDEAEE;
+  color: #C1233F;
+  border-left: 4px solid var(--error);
   padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  border-radius: var(--radio-campo);
+  font-size: 14px;
   margin-bottom: 18px;
 }
 
@@ -288,8 +278,8 @@ body {
 }
 
 .etiqueta-campo {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--texto-oscuro);
 }
 
@@ -300,10 +290,10 @@ body {
 }
 
 .enlace-olvido {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--magenta-vibrante);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .enlace-olvido:hover {
@@ -312,24 +302,25 @@ body {
 
 .entrada-campo {
   width: 100%;
-  padding: 13px 16px;
-  border-radius: 12px;
-  border: 1.5px solid var(--borde-suave);
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radio-campo);
+  border: 1px solid var(--borde-suave);
   background: var(--blanco);
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-family: var(--fuente-texto);
+  font-size: 16px;
   color: var(--texto-oscuro);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
 .entrada-campo::placeholder {
-  color: #C9B7BF;
+  color: var(--texto-suave);
 }
 
 .entrada-campo:focus {
   outline: none;
-  border-color: var(--magenta-vibrante);
-  box-shadow: 0 0 0 4px rgba(228, 0, 124, 0.12);
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 .envoltorio-contrasena {
@@ -389,24 +380,24 @@ body {
   cursor: pointer;
 }
 
+/* Botón principal grande (acción final, 52px), docs/diseno.md sección 6. */
 .boton-ingresar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--espacio-2);
   width: 100%;
-  padding: 15px 20px;
+  height: 52px;
+  padding: 0 var(--espacio-5);
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(120deg, var(--magenta-vibrante), var(--magenta-intenso));
-  color: var(--blanco);
-  font-family: 'Poppins', sans-serif;
-  font-size: 14.5px;
+  border-radius: var(--radio-boton);
+  background: var(--magenta);
+  color: #fff;
+  font-family: var(--fuente-texto);
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.03em;
   cursor: pointer;
-  box-shadow: 0 14px 26px rgba(228, 0, 124, 0.32);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background var(--transicion), box-shadow var(--transicion);
   margin-top: 6px;
 }
 
@@ -416,17 +407,19 @@ body {
 }
 
 .boton-ingresar:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 30px rgba(228, 0, 124, 0.4);
+  background: var(--magenta-oscuro);
+  box-shadow: var(--sombra-magenta);
 }
 
-.boton-ingresar:active {
-  transform: translateY(0);
+.boton-ingresar:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .texto-nueva-cuenta {
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--texto-suave);
   margin-top: 22px;
 }
@@ -475,11 +468,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--fuente-texto);
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform var(--transicion), border-color var(--transicion);
 }
 
 .boton-red:hover {
@@ -497,8 +490,7 @@ body {
 }
 
 /* Elementos del diseño original sin backend detrás todavía: visibles, pero
-   deshabilitados de verdad (nunca solo visuales). Ver CLAUDE.md, sección
-   "Convenciones de diseño". */
+   deshabilitados de verdad (nunca solo visuales). */
 .boton-red:disabled,
 .casilla-recordar:disabled {
   opacity: .45;
@@ -564,7 +556,6 @@ a[aria-disabled="true"] {
     animation: none;
   }
 
-  .boton-ingresar:hover,
   .boton-red:hover {
     transform: none;
   }
