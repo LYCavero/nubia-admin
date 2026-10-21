@@ -66,7 +66,7 @@ Solo se usan **dos fuentes**, las dos de Google Fonts:
 | Fuente | Para qué | Pesos |
 |---|---|---|
 | **Sora** | Todo: texto, menús, botones, formularios, títulos de sección, precios | 400 texto · 500 etiquetas · 600 botones · 700 títulos y precios |
-| **Fraunces** | Solo títulos destacados: el título grande del hero, frases de marca, el título de una página especial | 600 |
+| **Fraunces** | Solo títulos destacados: el título grande del hero, frases de marca, el título de una página especial | 600 (normal y cursiva) |
 
 Excepción: la **boleta** usa `--fuente-ticket` para imitar un ticket impreso.
 
@@ -78,7 +78,7 @@ que no extiende `base.html`):
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
 ```
 
 | Uso | Tamaño (escritorio / celular) | Fuente y peso |
@@ -93,6 +93,11 @@ que no extiende `base.html`):
 
 Interlineado: 1.5 para texto, 1.2 para títulos. Sin mayúsculas sostenidas en párrafos; solo en
 etiquetas cortas (por ejemplo, "NUEVA COLECCIÓN") con `letter-spacing: .08em`.
+
+**Cursiva**: solo con Fraunces, que se carga también en cursiva (por ejemplo, "menos ruido" dentro
+de un título destacado o el eslogan del pie). Sora **nunca** va en cursiva: no está cargada y el
+navegador la inclinaría de forma artificial. Para resaltar una palabra dentro de un texto en Sora,
+usa `--magenta` o peso 700, no cursiva.
 
 ## 3. Colores
 
