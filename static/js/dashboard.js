@@ -18,8 +18,24 @@
  *   Gerencia no tiene acceso a la agenda: ve el mes sin citas.
  */
 
+// Mes que muestra el calendario: 0 = el actual, -1 = el anterior, 1 = el siguiente.
+let desplazamientoMes = 0;
+
+function mesVisible() {
+  const hoy = new Date();
+  return new Date(hoy.getFullYear(), hoy.getMonth() + desplazamientoMes, 1);
+}
+
+function cambiarMes(delta) {
+  desplazamientoMes += delta;
+  renderizarCalendarioMesActual();
+  cargarCitasDelMes();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderizarCalendarioMesActual();
+  document.getElementById('cal-mes-anterior')?.addEventListener('click', () => cambiarMes(-1));
+  document.getElementById('cal-mes-siguiente')?.addEventListener('click', () => cambiarMes(1));
 
   // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
   // permitido para este modulo (ver shell.js). En la practica "dashboard"
@@ -87,7 +103,7 @@ async function cargarCitasDelMes() {
   } catch (error) {
     return;
   }
-  const ahora = new Date();
+  const ahora = mesVisible();
   const dosDigitos = (n) => String(n).padStart(2, '0');
   const desde = `${ahora.getFullYear()}-${dosDigitos(ahora.getMonth() + 1)}-01`;
   const ultimo = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0).getDate();
@@ -104,7 +120,7 @@ async function cargarCitasDelMes() {
       if (total) td.insertAdjacentHTML('beforeend', `<span class="calendario-citas">${total} ${total === 1 ? 'cita' : 'citas'}</span>`);
     });
     const resumen = document.getElementById('cal-resumen-citas');
-    if (resumen) resumen.textContent = `${activas.length} ${activas.length === 1 ? 'cita activa' : 'citas activas'} este mes`;
+    if (resumen) resumen.textContent = `${activas.length} ${activas.length === 1 ? 'cita activa' : 'citas activas'} en el mes`;
   } catch (error) {
     // Sin conexion: el calendario queda sin citas.
   }
@@ -128,10 +144,11 @@ function pintarResumen(resumen) {
 
 /** Pinta el mes calendario actual; `cargarCitasDelMes` le agrega las citas. */
 function renderizarCalendarioMesActual() {
-  const ahora = new Date();
+  const ahora = mesVisible();
   const anio = ahora.getFullYear();
   const mes = ahora.getMonth();
-  const diaDeHoy = ahora.getDate();
+  const hoyReal = new Date();
+  const diaDeHoy = hoyReal.getFullYear() === anio && hoyReal.getMonth() === mes ? hoyReal.getDate() : -1;
 
   const nombreMes = ahora.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
   const mesEl = document.getElementById('cal-mes-actual');
