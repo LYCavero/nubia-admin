@@ -498,3 +498,8 @@ body.sidebar-collapsed .storage-card{ justify-content:center; }
   .calendar-table td{ height:70px; font-size:.68rem; }
   .event{ font-size:.58rem; }
 }
+/* Citas del dia en el calendario del mes (HU13). */
+.calendar-table td .calendario-citas{
+  display:block; margin-top:4px; padding:2px 6px; border-radius:999px;
+  background: var(--magenta); color:#fff; font-size:.68rem; font-weight:600; width:max-content;
+}

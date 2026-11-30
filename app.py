@@ -79,6 +79,14 @@ def alertas():
     return render_template("alertas.html")
 
 
+@app.route("/citas")
+def citas():
+    """HU13: agenda de citas (semana y lista), cambio de estado y
+    asignacion de especialista. Roles: `Rol.GESTION_CITAS` del backend
+    (Administrador, Personal, Especialista)."""
+    return render_template("citas.html")
+
+
 @app.route("/kardex")
 def kardex():
     """HU22/RF16 (Sprint 2, ampliación): kardex valorizado con filtros y

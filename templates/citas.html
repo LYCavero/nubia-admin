@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block titulo %}Citas{% endblock %}
+
+{% block contenido %}
+<div class="admin-page-header">
+  <div class="admin-page-title">
+    <h1><i aria-hidden="true" class="ti ti-calendar-heart"></i> Agenda de citas</h1>
+    <p>Asesorías y tratamientos reservados desde la tienda. Confirma, completa o asigna especialista.</p>
+  </div>
+</div>
+
+<div class="admin-toolbar citas-toolbar">
+  <div class="citas-semana-nav">
+    <button type="button" class="admin-btn-secondary" id="semana-anterior" aria-label="Semana anterior">
+      <i aria-hidden="true" class="ti ti-chevron-left"></i></button>
+    <strong id="semana-titulo">—</strong>
+    <button type="button" class="admin-btn-secondary" id="semana-siguiente" aria-label="Semana siguiente">
+      <i aria-hidden="true" class="ti ti-chevron-right"></i></button>
+    <button type="button" class="admin-btn-secondary" id="semana-hoy">Hoy</button>
+  </div>
+  <div class="admin-field" style="max-width:220px; margin-bottom:0;">
+    <label for="filtro-estado">Estado</label>
+    <select id="filtro-estado">
+      <option value="">Todos</option>
+      <option>Pendiente</option>
+      <option>Confirmada</option>
+      <option>Completada</option>
+      <option>Cancelada</option>
+    </select>
+  </div>
+</div>
+
+<div class="admin-stats citas-stats">
+  <div class="admin-stat-card admin-stat-orange">
+    <div class="ic"><i aria-hidden="true" class="ti ti-clock"></i></div>
+    <p class="num" id="stat-pendientes">0</p><p class="lbl">Pendientes</p>
+  </div>
+  <div class="admin-stat-card admin-stat-green">
+    <div class="ic"><i aria-hidden="true" class="ti ti-circle-check"></i></div>
+    <p class="num" id="stat-confirmadas">0</p><p class="lbl">Confirmadas</p>
+  </div>
+  <div class="admin-stat-card">
+    <div class="ic"><i aria-hidden="true" class="ti ti-sparkles"></i></div>
+    <p class="num" id="stat-completadas">0</p><p class="lbl">Completadas</p>
+  </div>
+</div>
+
+<div class="admin-card" style="margin-bottom:20px;">
+  <div class="admin-card-head"><h2>Semana</h2><span id="contador-citas">0 citas</span></div>
+  <div class="citas-semana" id="calendario-semana"></div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head"><h2>Detalle</h2></div>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha y hora</th><th>Cliente</th><th>Servicio</th><th>Sede</th><th>Especialista</th><th>Estado</th>
+          <th style="text-align:right;">Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-citas"><tr><td colspan="7" class="admin-empty">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="admin-overlay" id="modal-cita">
+  <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cita-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-calendar-cog"></i></div>
+    <h3 id="modal-cita-titulo">Gestionar cita</h3>
+    <p id="modal-cita-detalle" class="text-muted"></p>
+    <form id="form-cita">
+      <div class="admin-field">
+        <label for="cita-estado">Estado</label>
+        <select id="cita-estado">
+          <option>Pendiente</option><option>Confirmada</option><option>Completada</option><option>Cancelada</option>
+        </select>
+      </div>
+      <div class="admin-field">
+        <label for="cita-especialista">Especialista</label>
+        <select id="cita-especialista"></select>
+      </div>
+      <p class="admin-form-error d-none" id="cita-error"></p>
+      <div class="admin-modal-actions">
+        <button type="button" class="admin-btn-secondary" id="cita-cancelar">Cerrar</button>
+        <button type="submit" class="admin-btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/citas.css') }}">
+<script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/citas.js') }}"></script>
+{% endblock %}

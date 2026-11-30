@@ -20,6 +20,7 @@
  *  - GESTION_CATALOGO (Administrador, Personal): productos, marcas y
  *    categorías, inventario, alertas.
  *  - GESTION_USUARIOS (Administrador): usuarios.
+ *  - GESTION_CITAS (Administrador, Personal, Especialista): citas.
  * Las claves coinciden con el nombre de endpoint de Flask de cada ruta
  * (`request.endpoint`, expuesto en `<body data-modulo="...">` desde
  * base.html), así que no hace falta mantener un segundo mapeo ruta→módulo.
@@ -35,6 +36,7 @@ const MODULOS_POR_ROL = {
   inventario: ['Administrador', 'Personal'],
   kardex: ['Administrador', 'Personal'],
   alertas: ['Administrador', 'Personal'],
+  citas: ['Administrador', 'Personal', 'Especialista'],
   usuarios: ['Administrador'],
 };
 

@@ -11,11 +11,11 @@
  *   restringidos a GESTION_USUARIOS/GESTION_CATALOGO: por eso Gerencia y
  *   Especialista (que solo ven este módulo) ahora sí obtienen datos reales
  *   en vez de tarjetas en "—".
- * - Citas, ingresos y reporte semanal: ningún endpoint existe todavía
- *   (Sprint 4: agenda de citas HU12–HU14; Sprint 5: reportes HU16). Estas
- *   tarjetas y paneles muestran "—" y una nota, nunca un número inventado.
- * - El calendario se pinta con el mes actual real (Date), sin citas: es un
- *   calendario vacío, no una plantilla estática con un mes fijo del pasado.
+ * - Citas de hoy: `citas_hoy` de /admin/resumen (HU13).
+ * - Ingresos: no hay endpoint de reportes (HU16); la tarjeta muestra "—".
+ * - El calendario pinta el mes actual y, para los roles con acceso a la
+ *   agenda, la cantidad de citas activas de cada dia (GET /admin/citas).
+ *   Gerencia no tiene acceso a la agenda: ve el mes sin citas.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!permitido) return;
     cargarSaludoUsuario();
     cargarResumen();
+    cargarCitasDelMes();
   });
 });
 
@@ -66,7 +67,34 @@ async function cargarResumen() {
   }
 }
 
+async function cargarCitasDelMes() {
+  const ahora = new Date();
+  const dosDigitos = (n) => String(n).padStart(2, '0');
+  const desde = `${ahora.getFullYear()}-${dosDigitos(ahora.getMonth() + 1)}-01`;
+  const ultimo = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0).getDate();
+  const hasta = `${ahora.getFullYear()}-${dosDigitos(ahora.getMonth() + 1)}-${dosDigitos(ultimo)}`;
+  try {
+    const respuesta = await apiFetch(`/admin/citas?desde=${desde}&hasta=${hasta}`);
+    if (!respuesta.ok) return; // Gerencia: 404 opaco, calendario sin citas
+    const cuerpo = await respuesta.json();
+    const activas = (cuerpo.data || []).filter((c) => c.estado === 'Pendiente' || c.estado === 'Confirmada');
+    const porDia = {};
+    activas.forEach((c) => { const dia = Number(c.fecha_hora.slice(8, 10)); porDia[dia] = (porDia[dia] || 0) + 1; });
+    document.querySelectorAll('#calendario-cuerpo td[data-dia]').forEach((td) => {
+      const total = porDia[Number(td.dataset.dia)];
+      if (total) td.insertAdjacentHTML('beforeend', `<span class="calendario-citas">${total} ${total === 1 ? 'cita' : 'citas'}</span>`);
+    });
+    const resumen = document.getElementById('cal-resumen-citas');
+    if (resumen) resumen.textContent = `${activas.length} ${activas.length === 1 ? 'cita activa' : 'citas activas'} este mes`;
+  } catch (error) {
+    // Sin conexion: el calendario queda sin citas.
+  }
+}
+
 function pintarResumen(resumen) {
+  const citasHoy = resumen.citas_hoy ?? '—';
+  document.getElementById('stat-citas-hoy').textContent = citasHoy;
+  document.getElementById('wm-citas-hoy').textContent = citasHoy;
   document.getElementById('stat-usuarios').textContent = resumen.usuarios_total;
   document.getElementById('stat-clientes').textContent = resumen.clientes_total;
   document.getElementById('stat-administradores').textContent = resumen.administradores_total;
@@ -77,7 +105,7 @@ function pintarResumen(resumen) {
   document.getElementById('wm-productos-total').textContent = `${resumen.productos_total} Total`;
 }
 
-/** Pinta el mes calendario actual (sin citas: ningún endpoint de agenda existe todavía). */
+/** Pinta el mes calendario actual; `cargarCitasDelMes` le agrega las citas. */
 function renderizarCalendarioMesActual() {
   const ahora = new Date();
   const anio = ahora.getFullYear();
@@ -109,7 +137,7 @@ function renderizarCalendarioMesActual() {
       .map((dia) => {
         if (dia === null) return '<td></td>';
         const esHoy = dia === diaDeHoy;
-        return `<td${esHoy ? ' class="calendario-dia-hoy"' : ''}>${dia}</td>`;
+        return `<td data-dia="${dia}"${esHoy ? ' class="calendario-dia-hoy"' : ''}>${dia}</td>`;
       })
       .join('');
     filas.push(`<tr>${columnas}</tr>`);

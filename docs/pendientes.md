@@ -2,9 +2,6 @@
 
 ## Funciones
 
-- **Agenda de citas**: la API todavía no tiene endpoints de citas. Por eso el calendario del panel
-  de control no muestra eventos, Gerencia y Especialista solo ven el panel de control y la
-  pantalla de citas de `legacy/` no se reconstruyó.
 - **Reportes**: caja chica, atenciones y ventas del panel de control muestran "—" hasta que
   existan sus endpoints. El bloque "Reporte semanal" tampoco tiene datos.
 - **Pantalla de clientes**: la de `legacy/` es estática (filas escritas a mano). Hoy los clientes
