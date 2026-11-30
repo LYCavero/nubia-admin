@@ -126,6 +126,18 @@ function aplicarPermisosPorRol(rol) {
     }
   });
 
+  // Un título de grupo ("Catálogo", "Cuenta"...) sin enlaces visibles debajo
+  // se oculta, para que un rol con pocos módulos no vea títulos vacíos.
+  document.querySelectorAll('.sidebar-nav .nav-label').forEach((titulo) => {
+    let el = titulo.nextElementSibling;
+    let hayVisibles = false;
+    while (el && !el.classList.contains('nav-label')) {
+      if (el.matches('[data-modulo]') && !el.classList.contains('d-none')) hayVisibles = true;
+      el = el.nextElementSibling;
+    }
+    titulo.classList.toggle('d-none', !hayVisibles);
+  });
+
   const moduloPagina = document.body.dataset.modulo;
   if (moduloPagina && Object.prototype.hasOwnProperty.call(MODULOS_POR_ROL, moduloPagina)
     && !modulosPermitidos.has(moduloPagina)) {

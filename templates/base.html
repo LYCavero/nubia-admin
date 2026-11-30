@@ -72,6 +72,8 @@
           class="nav-link {{ 'active' if request.endpoint == 'alertas' else '' }}">
           <i aria-hidden="true" class="bi bi-bell-fill"></i><span>Alertas</span>
         </a>
+
+        <p class="nav-label">Atención</p>
         <a href="{{ url_for('citas') }}" data-modulo="citas"
           class="nav-link {{ 'active' if request.endpoint == 'citas' else '' }}">
           <i aria-hidden="true" class="bi bi-calendar2-heart-fill"></i><span>Citas</span>

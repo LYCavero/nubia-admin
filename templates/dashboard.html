@@ -64,16 +64,15 @@
     <div class="panel welcome-panel">
       <div class="welcome-text">
         <h4>Bienvenido nuevamente, <span id="nombre-usuario-bienvenida">…</span> 👋</h4>
-        <p class="text-muted mb-0">Panel administrativo de Nubia. Desde aquí gestionas productos, marcas,
-          categorías y usuarios.</p>
+        <p class="text-muted mb-0" id="texto-bienvenida-rol">Panel administrativo de Nubia.</p>
       </div>
 
       <div class="welcome-metrics">
         <div class="wm-item">
-          <div class="wm-icon bg-magenta-soft text-magenta"><i aria-hidden="true" class="bi bi-wallet2"></i></div>
+          <div class="wm-icon bg-magenta-soft text-magenta"><i aria-hidden="true" class="bi bi-hourglass-split"></i></div>
           <div>
-            <p class="mb-0 small text-muted">Caja chica</p>
-            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+            <p class="mb-0 small text-muted">Lotes por vencer</p>
+            <p class="mb-0 fw-bold" id="wm-lotes-vencer">—</p>
           </div>
         </div>
 
@@ -94,10 +93,10 @@
         </div>
 
         <div class="wm-item">
-          <div class="wm-icon bg-violet-soft text-violet"><i aria-hidden="true" class="bi bi-cash-stack"></i></div>
+          <div class="wm-icon bg-violet-soft text-violet"><i aria-hidden="true" class="bi bi-exclamation-triangle"></i></div>
           <div>
-            <p class="mb-0 small text-muted">Ventas</p>
-            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+            <p class="mb-0 small text-muted">Stock bajo</p>
+            <p class="mb-0 fw-bold" id="wm-stock-bajo">—</p>
           </div>
         </div>
       </div>
@@ -108,10 +107,10 @@
     <div class="panel weekly-panel">
       <div class="d-flex align-items-center justify-content-between mb-1">
         <h6 class="mb-0">Citas de hoy</h6>
-        <a href="/citas" class="small text-magenta">Ver agenda</a>
+        <a href="/citas" class="small text-magenta" id="enlace-ver-agenda">Ver agenda</a>
       </div>
       <h2 class="weekly-value" id="stat-citas-hoy">—</h2>
-      <p class="text-muted small mb-0">Pendientes y confirmadas (HU13)</p>
+      <p class="text-muted small mb-0">Citas pendientes y confirmadas para hoy</p>
     </div>
   </div>
 </section>

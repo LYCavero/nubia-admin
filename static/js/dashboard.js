@@ -46,6 +46,18 @@ async function cargarSaludoUsuario() {
 
     const nombreCompleto = [cuerpo.data.nombre, cuerpo.data.apellido].filter(Boolean).join(' ');
     saludoEl.textContent = nombreCompleto || cuerpo.data.email;
+    const textoPorRol = {
+      Administrador: 'Desde aquí gestionas el catálogo, el inventario, la agenda de citas y los usuarios.',
+      Personal: 'Desde aquí gestionas el catálogo, el inventario y la agenda de citas.',
+      Gerencia: 'Aquí ves el resumen del negocio: usuarios, productos, stock bajo y lotes por vencer.',
+      Especialista: 'Aquí ves el resumen del día y, en Citas, tu agenda de asesorías.',
+    };
+    const textoEl = document.getElementById('texto-bienvenida-rol');
+    if (textoEl && textoPorRol[cuerpo.data.rol]) textoEl.textContent = textoPorRol[cuerpo.data.rol];
+    if (cuerpo.data.rol === 'Gerencia') {
+      const enlace = document.getElementById('enlace-ver-agenda');
+      if (enlace) enlace.remove();
+    }
   } catch (error) {
     // apiFetch ya redirige a /login en un 401; otros errores no deben
     // romper el resto del panel.
@@ -68,6 +80,13 @@ async function cargarResumen() {
 }
 
 async function cargarCitasDelMes() {
+  // Gerencia no tiene acceso a la agenda (Rol.GESTION_CITAS): no se pide, para no generar un 404.
+  try {
+    const yo = await (await apiFetch('/auth/me')).json();
+    if (!yo.success || !['Administrador', 'Personal', 'Especialista'].includes(yo.data.rol)) return;
+  } catch (error) {
+    return;
+  }
   const ahora = new Date();
   const dosDigitos = (n) => String(n).padStart(2, '0');
   const desde = `${ahora.getFullYear()}-${dosDigitos(ahora.getMonth() + 1)}-01`;
@@ -95,6 +114,8 @@ function pintarResumen(resumen) {
   const citasHoy = resumen.citas_hoy ?? '—';
   document.getElementById('stat-citas-hoy').textContent = citasHoy;
   document.getElementById('wm-citas-hoy').textContent = citasHoy;
+  document.getElementById('wm-lotes-vencer').textContent = resumen.lotes_por_vencer;
+  document.getElementById('wm-stock-bajo').textContent = resumen.productos_bajo_stock;
   document.getElementById('stat-usuarios').textContent = resumen.usuarios_total;
   document.getElementById('stat-clientes').textContent = resumen.clientes_total;
   document.getElementById('stat-administradores').textContent = resumen.administradores_total;
