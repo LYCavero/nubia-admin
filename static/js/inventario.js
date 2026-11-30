@@ -45,6 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('form-ingreso').addEventListener('submit', guardarIngreso);
   document.getElementById('form-salida').addEventListener('submit', guardarSalida);
+  document.getElementById('salida-cantidad').addEventListener('input', (e) => {
+    document.getElementById('salida-preview').innerHTML = describirConsumoFefo(Number(e.target.value));
+  });
+  document.getElementById('ajuste-lote').addEventListener('change', actualizarNotaAjuste);
+  document.querySelectorAll('input[name="ajuste-tipo"]').forEach((r) => r.addEventListener('change', actualizarNotaAjuste));
   document.getElementById('form-ajuste').addEventListener('submit', guardarAjuste);
 
   // Defecto #2 (S2-T10): no pedir datos mientras el rol todavia no se sabe
@@ -162,18 +167,28 @@ async function cargarLotes() {
 
 function renderizarLotes() {
   const tbody = document.getElementById('tabla-lotes');
-  const activos = lotesProductoCache.filter((lote) => lote.cantidad_actual > 0).length;
+  const conStock = lotesProductoCache.filter((lote) => lote.cantidad_actual > 0);
+  const vencidos = conStock.filter((lote) => lote.dias_para_vencer < 0);
 
-  document.getElementById('stat-lotes-activos').textContent = activos;
+  document.getElementById('stat-lotes-activos').textContent = conStock.length - vencidos.length;
+  document.getElementById('stat-lotes-vencidos').textContent = vencidos.length;
   document.getElementById('contador-lotes').textContent =
     lotesProductoCache.length + (lotesProductoCache.length === 1 ? ' lote' : ' lotes');
 
   if (lotesProductoCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>Este producto no tiene lotes registrados.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>Este producto no tiene lotes registrados.</td></tr>';
     return;
   }
 
-  tbody.innerHTML = lotesProductoCache.map((lote) => `
+  tbody.innerHTML = lotesProductoCache.map((lote) => {
+    let accion = '';
+    if (lote.cantidad_actual > 0) {
+      const vencido = lote.dias_para_vencer < 0;
+      accion = `<button type="button" class="${vencido ? 'admin-btn-primary' : 'admin-btn-secondary'} btn-baja-lote"
+        data-id="${lote.id_lote}" title="Registra un ajuste que da de baja las unidades de este lote">
+        ${vencido ? 'Dar de baja (vencido)' : 'Dar de baja'}</button>`;
+    }
+    return `
     <tr>
       <td>${escaparHtml(lote.codigo_lote)}</td>
       <td>${escaparHtml(lote.fecha_ingreso)}</td>
@@ -181,8 +196,39 @@ function renderizarLotes() {
       <td>${escaparHtml(lote.cantidad_inicial)}</td>
       <td>${escaparHtml(lote.cantidad_actual)}</td>
       <td>${badgeDiasParaVencer(lote.dias_para_vencer)}</td>
-    </tr>
-  `).join('');
+      <td style="text-align:right;">${accion}</td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('.btn-baja-lote').forEach((b) =>
+    b.addEventListener('click', () => abrirBajaDeLote(Number(b.dataset.id))));
+}
+
+/** Lotes con stock en el orden en que el backend los consume (FEFO: vence antes, sale antes). */
+function lotesEnOrdenFefo() {
+  return lotesProductoCache
+    .filter((lote) => lote.cantidad_actual > 0)
+    .sort((a, b) => (a.fecha_vencimiento < b.fecha_vencimiento ? -1 : a.fecha_vencimiento > b.fecha_vencimiento ? 1 : a.id_lote - b.id_lote));
+}
+
+/** Texto "Se descontará de: L-01 (2 u., vence ...)" para la cantidad indicada. */
+function describirConsumoFefo(cantidad) {
+  if (!cantidad || cantidad < 1) return 'Se descuenta primero del lote que vence antes.';
+  let resto = cantidad;
+  const partes = [];
+  for (const lote of lotesEnOrdenFefo()) {
+    if (resto <= 0) break;
+    const toma = Math.min(resto, lote.cantidad_actual);
+    const aviso = lote.dias_para_vencer < 0 ? ', VENCIDO' : '';
+    partes.push(`${escaparHtml(lote.codigo_lote)}: ${toma} u. (vence ${escaparHtml(lote.fecha_vencimiento)}${aviso})`);
+    resto -= toma;
+  }
+  if (partes.length === 0) return 'Este producto no tiene lotes con stock: se descuenta del stock general.';
+  const sinLote = resto > 0 ? ` y ${resto} u. del stock sin lote` : '';
+  const hayVencidos = lotesEnOrdenFefo().some((lote) => lote.dias_para_vencer < 0);
+  const aviso = hayVencidos
+    ? '<br><span style="color:#C1233F">Atención: este producto tiene lotes vencidos. Dalos de baja antes con el botón "Dar de baja" de la tabla, para no despachar unidades vencidas.</span>'
+    : '';
+  return `<strong>Se descontará de:</strong> ${partes.join(' · ')}${sinLote}.${aviso}`;
 }
 
 /** Mismo criterio visual que las alertas (HU07): vencido en rojo, ≤30 días en naranja, el resto sin badge. */
@@ -197,8 +243,38 @@ function badgeDiasParaVencer(dias) {
 }
 
 function llenarSelectLotesAjuste() {
-  const lotesConStock = lotesProductoCache.filter((lote) => lote.cantidad_actual > 0);
-  llenarSelect(document.getElementById('ajuste-lote'), lotesConStock, 'id_lote', 'codigo_lote', 'Sin lote específico');
+  const select = document.getElementById('ajuste-lote');
+  const opciones = lotesEnOrdenFefo().map((lote) => {
+    const estado = lote.dias_para_vencer < 0 ? 'vencido' : `vence ${lote.fecha_vencimiento}`;
+    return `<option value="${lote.id_lote}">${escaparHtml(lote.codigo_lote)} · ${lote.cantidad_actual} u. · ${escaparHtml(estado)}</option>`;
+  });
+  select.innerHTML = '<option value="">Sin lote específico</option>' + opciones.join('');
+}
+
+function actualizarNotaAjuste() {
+  const tipo = document.querySelector('input[name="ajuste-tipo"]:checked').value;
+  const conLote = document.getElementById('ajuste-lote').value !== '';
+  let nota;
+  if (tipo === 'baja') {
+    nota = conLote ? 'Se restan las unidades de ese lote.' : 'Si no eliges lote, se descuenta del que vence primero.';
+  } else {
+    nota = conLote ? 'Las unidades se suman a ese lote.' : 'Las unidades se suman al stock del producto, sin lote.';
+  }
+  document.getElementById('ajuste-nota-lote').textContent = nota;
+}
+
+/** Botón "Dar de baja" de la tabla de lotes: abre el ajuste con ese lote y su cantidad. */
+function abrirBajaDeLote(idLote) {
+  const lote = lotesProductoCache.find((l) => l.id_lote === idLote);
+  if (!lote) return;
+  abrirModalAjuste();
+  document.querySelector('input[name="ajuste-tipo"][value="baja"]').checked = true;
+  document.getElementById('ajuste-lote').value = String(idLote);
+  document.getElementById('ajuste-cantidad').value = lote.cantidad_actual;
+  document.getElementById('ajuste-motivo').value = lote.dias_para_vencer < 0
+    ? `Baja del lote ${lote.codigo_lote}: vencido el ${lote.fecha_vencimiento}`
+    : `Baja del lote ${lote.codigo_lote}: `;
+  actualizarNotaAjuste();
 }
 
 function abrirModalIngreso() {
@@ -247,6 +323,7 @@ function abrirModalSalida() {
   ocultarErrorFormulario('salida-form-error');
   document.getElementById('salida-producto-nombre').textContent =
     `${productoSeleccionado.nombre} (${productoSeleccionado.sku}) · Stock actual: ${productoSeleccionado.stock_actual}`;
+  document.getElementById('salida-preview').innerHTML = describirConsumoFefo(0);
   mostrarModal('modal-salida');
 }
 
@@ -283,6 +360,7 @@ function abrirModalAjuste() {
   document.getElementById('ajuste-producto-nombre').textContent =
     `${productoSeleccionado.nombre} (${productoSeleccionado.sku}) · Stock actual: ${productoSeleccionado.stock_actual}`;
   llenarSelectLotesAjuste();
+  actualizarNotaAjuste();
   mostrarModal('modal-ajuste');
 }
 
@@ -291,9 +369,12 @@ async function guardarAjuste(evento) {
   ocultarErrorFormulario('ajuste-form-error');
 
   const idLote = document.getElementById('ajuste-lote').value;
+  const unidades = Number(document.getElementById('ajuste-cantidad').value);
+  const tipo = document.querySelector('input[name="ajuste-tipo"]:checked').value;
   const cuerpo = {
     id_producto: productoSeleccionado.id_producto,
-    cantidad: Number(document.getElementById('ajuste-cantidad').value),
+    // El backend recibe la cantidad con signo: negativa resta (baja), positiva suma (sobrante).
+    cantidad: tipo === 'baja' ? -unidades : unidades,
     motivo: document.getElementById('ajuste-motivo').value.trim(),
     id_lote: idLote ? Number(idLote) : null,
   };
