@@ -7,23 +7,22 @@
   <meta name="api-base-url" content="{{ api_base_url }}">
   <title>Nubia Admin · {% block titulo %}Panel de control{% endblock %}</title>
 
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+  <!-- Fuentes y variables de diseño (docs/diseno.md) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
   <!-- Bootstrap 5 -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
   <!-- Iconos: Bootstrap Icons para la cáscara (sidebar/topbar), Tabler Icons
-       para el contenido de cada pantalla (ver "Convenciones de diseño" en
-       CLAUDE.md) -->
+       para el contenido de cada pantalla (ver docs/componentes.md) -->
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
-  <!-- cdnjs ya no sirve tabler-icons 2.47.0 (verificado 23/09/2026: 404); se
-       fija la misma versión que usa legacy/ vía jsdelivr, que sí la sirve. -->
+  <!-- cdnjs ya no sirve tabler-icons 2.47.0 (responde 404); se fija la misma
+       versión que usa legacy/ vía jsdelivr, que sí la sirve. -->
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
-  <!-- Tipografía -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
-
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
   {% block estilos %}{% endblock %}
@@ -36,13 +35,12 @@
     <!-- ===================== SIDEBAR ===================== -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-mark"><i class="bi bi-gem"></i></div>
-        <div class="brand-text">
-          <span class="brand-name">NUBIA</span>
+        <a class="brand-text" href="{{ url_for('dashboard') }}">
+          <img class="brand-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia" width="80" height="32">
           <span class="brand-sub">Panel administrativo</span>
-        </div>
+        </a>
         <button class="btn-collapse d-none d-lg-inline-flex" id="btnCollapse" aria-label="Contraer menú">
-          <i class="bi bi-chevron-left"></i>
+          <i aria-hidden="true" class="bi bi-chevron-left"></i>
         </button>
       </div>
 
@@ -50,41 +48,41 @@
         <p class="nav-label">Principal</p>
         <a href="{{ url_for('dashboard') }}" data-modulo="dashboard"
           class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}">
-          <i class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
+          <i aria-hidden="true" class="bi bi-grid-1x2-fill"></i><span>Panel de control</span>
         </a>
 
         <p class="nav-label">Catálogo</p>
         <a href="{{ url_for('productos') }}" data-modulo="productos"
           class="nav-link {{ 'active' if request.endpoint == 'productos' else '' }}">
-          <i class="bi bi-box-seam-fill"></i><span>Productos</span>
+          <i aria-hidden="true" class="bi bi-box-seam-fill"></i><span>Productos</span>
         </a>
         <a href="{{ url_for('marcas_categorias') }}" data-modulo="marcas_categorias"
           class="nav-link {{ 'active' if request.endpoint == 'marcas_categorias' else '' }}">
-          <i class="bi bi-tags-fill"></i><span>Marcas y categorías</span>
+          <i aria-hidden="true" class="bi bi-tags-fill"></i><span>Marcas y categorías</span>
         </a>
         <a href="{{ url_for('inventario') }}" data-modulo="inventario"
           class="nav-link {{ 'active' if request.endpoint == 'inventario' else '' }}">
-          <i class="bi bi-box2-fill"></i><span>Inventario</span>
+          <i aria-hidden="true" class="bi bi-box2-fill"></i><span>Inventario</span>
         </a>
         <a href="{{ url_for('kardex') }}" data-modulo="kardex"
           class="nav-link {{ 'active' if request.endpoint == 'kardex' else '' }}">
-          <i class="bi bi-journal-text"></i><span>Kardex</span>
+          <i aria-hidden="true" class="bi bi-journal-text"></i><span>Kardex</span>
         </a>
         <a href="{{ url_for('alertas') }}" data-modulo="alertas"
           class="nav-link {{ 'active' if request.endpoint == 'alertas' else '' }}">
-          <i class="bi bi-bell-fill"></i><span>Alertas</span>
+          <i aria-hidden="true" class="bi bi-bell-fill"></i><span>Alertas</span>
         </a>
 
         <p class="nav-label">Cuenta</p>
         <a href="{{ url_for('usuarios') }}" data-modulo="usuarios"
           class="nav-link {{ 'active' if request.endpoint == 'usuarios' else '' }}">
-          <i class="bi bi-person-badge-fill"></i><span>Usuarios</span>
+          <i aria-hidden="true" class="bi bi-person-badge-fill"></i><span>Usuarios</span>
         </a>
       </nav>
 
       <div class="sidebar-footer">
         <button class="storage-card" id="btn-logout" type="button" style="width:100%; border:none; cursor:pointer;">
-          <i class="bi bi-box-arrow-right"></i>
+          <i aria-hidden="true" class="bi bi-box-arrow-right"></i>
           <div>
             <p class="mb-0 fw-semibold">Cerrar sesión</p>
             <p class="mb-0 small opacity-75">Salir del panel</p>
@@ -100,12 +98,12 @@
 
       <!-- Topbar -->
       <header class="topbar">
-        <button class="btn-burger d-lg-none" id="btnBurger"><i class="bi bi-list"></i></button>
+        <button class="btn-burger d-lg-none" id="btnBurger" aria-label="Abrir menú"><i aria-hidden="true" class="bi bi-list"></i></button>
 
         <div class="topbar-actions">
           <div class="vsep d-none d-sm-block"></div>
           <div class="user-chip">
-            <i class="bi bi-person-circle" style="font-size:2.2rem; color:var(--magenta);"></i>
+            <i aria-hidden="true" class="bi bi-person-circle" style="font-size:2.2rem; color:var(--magenta);"></i>
             <div class="d-none d-sm-block">
               <p class="mb-0 fw-semibold" id="nombre-usuario">Cargando…</p>
               <p class="mb-0 small text-muted" id="email-usuario"></p>
@@ -126,12 +124,12 @@
   </div>
 
   <!-- Toast compartido por las pantallas de administración (ver admin-common.js) -->
-  <div class="admin-toast" id="admin-toast"><i class="ti ti-circle-check"></i><span id="admin-toast-msg">Guardado</span></div>
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"><i aria-hidden="true" class="ti ti-circle-check"></i><span id="admin-toast-msg">Guardado</span></div>
 
   <!-- Modal de confirmación compartido (ver admin-common.js: confirmarAccion), reemplazo del confirm() nativo -->
   <div class="admin-overlay" id="admin-confirmacion">
-    <div class="admin-modal">
-      <div class="admin-modal-icon admin-modal-icon-warn" id="admin-confirmacion-icono"><i class="ti ti-alert-triangle"></i></div>
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-confirmacion-titulo">
+      <div class="admin-modal-icon admin-modal-icon-warn" id="admin-confirmacion-icono"><i aria-hidden="true" class="ti ti-alert-triangle"></i></div>
       <h3 id="admin-confirmacion-titulo">Confirmar acción</h3>
       <p class="admin-desc" id="admin-confirmacion-mensaje"></p>
       <div class="admin-modal-actions">

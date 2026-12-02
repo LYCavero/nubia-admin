@@ -86,7 +86,7 @@ function filtrarProductosDropdown() {
     contenedor.innerHTML = '<div class="admin-dropdown-item">Sin resultados.</div>';
   } else {
     contenedor.innerHTML = coincidencias.slice(0, 20).map((producto) => `
-      <div class="admin-dropdown-item" data-id="${escaparHtml(producto.id_producto)}">
+      <div class="admin-dropdown-item" role="option" data-id="${escaparHtml(producto.id_producto)}">
         <div class="nombre">${escaparHtml(producto.nombre)}</div>
         <div class="meta">${escaparHtml(producto.sku)} · Stock ${escaparHtml(producto.stock_actual)}/${escaparHtml(producto.stock_minimo)}</div>
       </div>
@@ -169,7 +169,7 @@ function renderizarLotes() {
     lotesProductoCache.length + (lotesProductoCache.length === 1 ? ' lote' : ' lotes');
 
   if (lotesProductoCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="admin-empty"><i class="ti ti-mood-empty"></i>Este producto no tiene lotes registrados.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>Este producto no tiene lotes registrados.</td></tr>';
     return;
   }
 
@@ -188,10 +188,10 @@ function renderizarLotes() {
 /** Mismo criterio visual que las alertas (HU07): vencido en rojo, ≤30 días en naranja, el resto sin badge. */
 function badgeDiasParaVencer(dias) {
   if (dias < 0) {
-    return '<span class="admin-badge admin-badge-danger"><i class="ti ti-alert-circle"></i>Vencido</span>';
+    return '<span class="admin-badge admin-badge-danger"><i aria-hidden="true" class="ti ti-alert-circle"></i>Vencido</span>';
   }
   if (dias <= 30) {
-    return `<span class="admin-badge admin-badge-warning"><i class="ti ti-clock"></i>${escaparHtml(dias)} días</span>`;
+    return `<span class="admin-badge admin-badge-warning"><i aria-hidden="true" class="ti ti-clock"></i>${escaparHtml(dias)} días</span>`;
   }
   return `<span class="admin-badge admin-badge-neutral">${escaparHtml(dias)} días</span>`;
 }

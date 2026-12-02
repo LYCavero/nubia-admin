@@ -9,30 +9,30 @@
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
-    <h1><i class="ti ti-list-details"></i> Kardex</h1>
+    <h1><i aria-hidden="true" class="ti ti-list-details"></i> Kardex</h1>
     <p>Historial valorizado de entradas, salidas y ajustes de inventario.</p>
   </div>
   <div class="admin-page-actions">
     <button type="button" class="admin-btn-new" id="btn-exportar-kardex">
-      <i class="ti ti-file-spreadsheet"></i> Exportar a Excel
+      <i aria-hidden="true" class="ti ti-file-spreadsheet"></i> Exportar a Excel
     </button>
   </div>
 </div>
 
 <div class="admin-toolbar kardex-toolbar">
   <div class="admin-search admin-buscador-producto">
-    <i class="ti ti-search"></i>
-    <input type="text" id="kardex-buscador-producto" placeholder="Buscar producto por nombre o SKU…" autocomplete="off">
-    <div class="admin-dropdown-resultados" id="kardex-resultados-producto"></div>
+    <i aria-hidden="true" class="ti ti-search"></i>
+    <input type="text" id="kardex-buscador-producto" placeholder="Buscar por nombre o SKU…" aria-label="Buscar producto por nombre o SKU" autocomplete="off">
+    <div class="admin-dropdown-resultados" id="kardex-resultados-producto" role="listbox" aria-label="Productos encontrados"></div>
   </div>
   <div class="admin-filters">
-    <select id="kardex-filtro-marca">
+    <select id="kardex-filtro-marca" aria-label="Filtrar por marca">
       <option value="">Todas las marcas</option>
     </select>
-    <select id="kardex-filtro-lote" disabled>
+    <select id="kardex-filtro-lote" aria-label="Filtrar por lote" disabled>
       <option value="">Todos los lotes</option>
     </select>
-    <select id="kardex-filtro-tipo">
+    <select id="kardex-filtro-tipo" aria-label="Filtrar por tipo de movimiento">
       <option value="">Todos los tipos</option>
       <option value="Entrada">Entrada</option>
       <option value="Salida">Salida</option>
@@ -48,25 +48,25 @@
 </div>
 
 <div class="kardex-producto-chip" id="kardex-producto-chip" style="display:none;">
-  <i class="ti ti-box-seam"></i>
+  <i aria-hidden="true" class="ti ti-box-seam"></i>
   <span id="kardex-producto-chip-texto"></span>
-  <button type="button" id="kardex-producto-chip-quitar" title="Quitar filtro de producto"><i class="ti ti-x"></i></button>
+  <button type="button" id="kardex-producto-chip-quitar" title="Quitar filtro de producto"><i aria-hidden="true" class="ti ti-x"></i></button>
 </div>
 
 <!-- RESUMEN DEL PRODUCTO FILTRADO -->
 <div class="admin-stats admin-stats-3" id="kardex-resumen" style="display:none;">
   <div class="admin-stat-card admin-stat-pink">
-    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-box-seam"></i></div>
     <p class="num" id="kardex-resumen-stock">0</p>
     <p class="lbl">Stock actual</p>
   </div>
   <div class="admin-stat-card admin-stat-purple">
-    <div class="ic"><i class="ti ti-calculator"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-calculator"></i></div>
     <p class="num" id="kardex-resumen-costo-promedio">S/ 0.00</p>
     <p class="lbl">Costo promedio</p>
   </div>
   <div class="admin-stat-card admin-stat-green">
-    <div class="ic"><i class="ti ti-report-money"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-report-money"></i></div>
     <p class="num" id="kardex-resumen-saldo-valorizado">S/ 0.00</p>
     <p class="lbl">Saldo valorizado</p>
   </div>

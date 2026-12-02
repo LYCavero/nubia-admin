@@ -1,0 +1,47 @@
+/* Variables de diseño de Nubia: fuentes, colores, radios, sombras y espacios.
+   Copia exacta de la sección 1 de docs/diseno.md. Se carga antes que cualquier
+   otro CSS; el resto de los archivos solo usa var(--...). */
+
+:root {
+  /* Fuentes */
+  --fuente-texto: 'Sora', system-ui, sans-serif;
+  --fuente-titulo: 'Fraunces', Georgia, serif;
+  --fuente-ticket: 'Courier New', monospace;
+
+  /* Colores */
+  --magenta: #e6007e;
+  --magenta-oscuro: #b4005f;
+  --magenta-suave: #fce4f1;
+  --ciruela: #7a0040;          /* fondos oscuros de marca: barra lateral del admin */
+  --ciruela-oscuro: #4a0029;
+  --crema: #fdf6f3;            /* fondo cálido del panel de formularios del login */
+  --texto: #1a1a1a;
+  --texto-suave: #6b6b6b;
+  --borde: #ececec;
+  --fondo: #ffffff;
+  --fondo-suave: #fafafa;
+  --exito: #10b981;
+  --aviso: #f59e0b;
+  --error: #e53e5e;
+
+  /* Bordes redondeados */
+  --radio-chico: 8px;     /* etiquetas, miniaturas */
+  --radio-campo: 10px;    /* campos de formulario, selectores */
+  --radio-tarjeta: 16px;  /* tarjetas, paneles, modales */
+  --radio-boton: 999px;   /* botones y chips: forma de píldora */
+
+  /* Sombras */
+  --sombra-tarjeta: 0 2px 10px rgba(0, 0, 0, .06);
+  --sombra-elevada: 0 8px 24px rgba(0, 0, 0, .10);       /* hover, menús, modales */
+  --sombra-magenta: 0 6px 18px rgba(230, 0, 126, .30);   /* solo botón principal en hover */
+
+  /* Espacios: múltiplos de 4 */
+  --espacio-1: 4px;  --espacio-2: 8px;  --espacio-3: 12px; --espacio-4: 16px;
+  --espacio-5: 24px; --espacio-6: 32px; --espacio-7: 48px; --espacio-8: 64px;
+
+  /* Layout */
+  --ancho-max: 1280px;
+  --transicion: .2s ease;
+}
+
+body { font-family: var(--fuente-texto); color: var(--texto); background: var(--fondo); }

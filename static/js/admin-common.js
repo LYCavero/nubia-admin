@@ -68,8 +68,8 @@ function mostrarToast(mensaje, tipo = 'exito') {
 /** Badge del sistema de diseño de Abel para el estado activo/inactivo. No recibe datos de la API. */
 function badgeEstado(activo) {
   return activo
-    ? '<span class="admin-badge admin-badge-success"><i class="ti ti-circle-check"></i>Activo</span>'
-    : '<span class="admin-badge admin-badge-neutral"><i class="ti ti-circle-x"></i>Inactivo</span>';
+    ? '<span class="admin-badge admin-badge-success"><i aria-hidden="true" class="ti ti-circle-check"></i>Activo</span>'
+    : '<span class="admin-badge admin-badge-neutral"><i aria-hidden="true" class="ti ti-circle-x"></i>Inactivo</span>';
 }
 
 /** Muestra el modal (`.admin-overlay`) con el id dado. */

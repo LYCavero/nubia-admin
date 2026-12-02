@@ -6,10 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="api-base-url" content="{{ api_base_url }}">
   <title>Nubia Admin · Iniciar sesión</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+  <!-- Fuentes y variables de diseño (docs/diseno.md) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 
@@ -29,14 +31,14 @@
         <defs>
           <linearGradient id="gradienteListón" x1="0" y1="0" x2="500" y2="700" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#F6C9A0" />
-            <stop offset="55%" stop-color="#FF4FA0" />
+            <stop offset="55%" style="stop-color: var(--magenta)" />
             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.6" />
           </linearGradient>
         </defs>
       </svg>
 
       <header class="marca-visual">
-        <span class="logotipo">nubia</span>
+        <img class="logo-login" src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia" width="80" height="32">
       </header>
 
       <div class="tarjetas-flotantes">
@@ -46,7 +48,7 @@
             <span class="valor-tarjeta">Nubia</span>
           </div>
           <svg class="mini-grafico" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
-            <polyline points="0,28 15,22 30,26 45,14 60,18 75,6 100,2" fill="none" stroke="#FF2D95" stroke-width="2.5"
+            <polyline points="0,28 15,22 30,26 45,14 60,18 75,6 100,2" fill="none" style="stroke: var(--magenta)" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </article>
@@ -62,11 +64,11 @@
       <div class="contenido-formulario">
 
         <div class="marca-formulario marca-visual">
-          <span class="titulo-marca">NUBIA</span>
+          <img class="logo-login" src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia" width="100" height="40">
         </div>
         <p class="subtitulo">Ingresa con tu cuenta de administrador</p>
 
-        <p class="mensaje-error" id="mensaje-error" hidden></p>
+        <p class="mensaje-error" id="mensaje-error" role="alert" hidden></p>
 
         <form class="formulario" id="formulario-login" novalidate>
           <div class="grupo-campo">

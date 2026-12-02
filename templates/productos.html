@@ -9,29 +9,29 @@
 {% block contenido %}
 <div class="admin-page-header">
   <div class="admin-page-title">
-    <h1><i class="ti ti-box-seam"></i> Productos</h1>
+    <h1><i aria-hidden="true" class="ti ti-box-seam"></i> Productos</h1>
     <p>Gestiona el catálogo: crea, edita, desactiva y reactiva productos.</p>
   </div>
   <div class="admin-page-actions">
     <button type="button" class="admin-btn-new" id="btn-nuevo-producto">
-      <i class="ti ti-plus"></i> Nuevo producto
+      <i aria-hidden="true" class="ti ti-plus"></i> Nuevo producto
     </button>
   </div>
 </div>
 
 <div class="admin-toolbar">
   <div class="admin-search">
-    <i class="ti ti-search"></i>
+    <i aria-hidden="true" class="ti ti-search"></i>
     <input type="text" id="filtro-busqueda" placeholder="Buscar por nombre o SKU…">
   </div>
   <div class="admin-filters">
-    <select id="filtro-categoria">
+    <select id="filtro-categoria" aria-label="Filtrar por categoría">
       <option value="">Todas las categorías</option>
     </select>
-    <select id="filtro-marca">
+    <select id="filtro-marca" aria-label="Filtrar por marca">
       <option value="">Todas las marcas</option>
     </select>
-    <select id="filtro-estado">
+    <select id="filtro-estado" aria-label="Filtrar por estado">
       <option value="">Todos los estados</option>
       <option value="true">Activo</option>
       <option value="false">Inactivo</option>
@@ -41,22 +41,22 @@
 
 <div class="admin-stats">
   <div class="admin-stat-card admin-stat-pink">
-    <div class="ic"><i class="ti ti-box-seam"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-box-seam"></i></div>
     <p class="num" id="stat-total">0</p>
     <p class="lbl">Productos totales</p>
   </div>
   <div class="admin-stat-card admin-stat-green">
-    <div class="ic"><i class="ti ti-circle-check"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-circle-check"></i></div>
     <p class="num" id="stat-activos">0</p>
     <p class="lbl">Activos</p>
   </div>
   <div class="admin-stat-card admin-stat-red">
-    <div class="ic"><i class="ti ti-circle-x"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-circle-x"></i></div>
     <p class="num" id="stat-inactivos">0</p>
     <p class="lbl">Inactivos</p>
   </div>
   <div class="admin-stat-card admin-stat-orange">
-    <div class="ic"><i class="ti ti-alert-triangle"></i></div>
+    <div class="ic"><i aria-hidden="true" class="ti ti-alert-triangle"></i></div>
     <p class="num" id="stat-bajo-stock">0</p>
     <p class="lbl">Bajo stock</p>
   </div>
@@ -90,8 +90,8 @@
 
 <!-- MODAL CREAR / EDITAR PRODUCTO -->
 <div class="admin-overlay" id="modal-producto">
-  <div class="admin-modal">
-    <div class="admin-modal-icon admin-modal-icon-edit"><i class="ti ti-edit"></i></div>
+  <div class="admin-modal admin-modal-ancho" role="dialog" aria-modal="true" aria-labelledby="modal-producto-titulo">
+    <div class="admin-modal-icon admin-modal-icon-edit"><i aria-hidden="true" class="ti ti-edit"></i></div>
     <h3 id="modal-producto-titulo">Nuevo producto</h3>
     <p class="admin-desc">Completa los datos del producto y guarda los cambios.</p>
 
@@ -161,7 +161,7 @@
         <div class="producto-imagen-previsualizacion" id="producto-imagen-previsualizacion" style="display:none;">
           <div class="producto-imagen-preview-wrap">
             <img id="producto-imagen-preview" src="" alt="Previsualización de la imagen del producto" onerror="this.style.display='none'; document.getElementById('producto-imagen-preview-vacia').style.display='flex';">
-            <div class="producto-miniatura producto-miniatura-vacia producto-imagen-preview-vacia" id="producto-imagen-preview-vacia" style="display:none;"><i class="ti ti-photo"></i></div>
+            <div class="producto-miniatura producto-miniatura-vacia producto-imagen-preview-vacia" id="producto-imagen-preview-vacia" style="display:none;"><i aria-hidden="true" class="ti ti-photo"></i></div>
           </div>
           <button type="button" class="admin-btn-secondary" id="producto-imagen-quitar">Quitar imagen</button>
         </div>

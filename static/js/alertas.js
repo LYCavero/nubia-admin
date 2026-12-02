@@ -58,7 +58,7 @@ function pintarStockBajo(stockBajo) {
 
   const tbody = document.getElementById('tabla-stock-bajo');
   if (stockBajo.productos.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i class="ti ti-mood-empty"></i>Ningún producto está bajo su stock mínimo.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>Ningún producto está bajo su stock mínimo.</td></tr>';
     return;
   }
 
@@ -73,7 +73,7 @@ function pintarStockBajo(stockBajo) {
       <td style="text-align:right;">
         <a class="admin-icon-btn admin-icon-btn-edit" title="Ver en inventario"
           href="/inventario?producto=${escaparHtml(producto.id_producto)}">
-          <i class="ti ti-arrow-right"></i>
+          <i aria-hidden="true" class="ti ti-arrow-right"></i>
         </a>
       </td>
     </tr>
@@ -87,7 +87,7 @@ function pintarPorVencer(porVencer) {
 
   const tbody = document.getElementById('tabla-por-vencer');
   if (porVencer.lotes.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay lotes por vencer en esta ventana.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No hay lotes por vencer en esta ventana.</td></tr>';
     return;
   }
 
@@ -104,7 +104,7 @@ function pintarPorVencer(porVencer) {
       <td style="text-align:right;">
         <a class="admin-icon-btn admin-icon-btn-edit" title="Ver en inventario"
           href="/inventario?producto=${escaparHtml(lote.id_producto)}">
-          <i class="ti ti-arrow-right"></i>
+          <i aria-hidden="true" class="ti ti-arrow-right"></i>
         </a>
       </td>
     </tr>
@@ -113,10 +113,10 @@ function pintarPorVencer(porVencer) {
 
 function badgeVencimiento(lote) {
   if (lote.vencido) {
-    return '<span class="admin-badge admin-badge-danger"><i class="ti ti-alert-circle"></i>Vencido</span>';
+    return '<span class="admin-badge admin-badge-danger"><i aria-hidden="true" class="ti ti-alert-circle"></i>Vencido</span>';
   }
   if (lote.dias_para_vencer <= 30) {
-    return `<span class="admin-badge admin-badge-warning"><i class="ti ti-clock"></i>${escaparHtml(lote.dias_para_vencer)} días</span>`;
+    return `<span class="admin-badge admin-badge-warning"><i aria-hidden="true" class="ti ti-clock"></i>${escaparHtml(lote.dias_para_vencer)} días</span>`;
   }
   return `<span class="admin-badge admin-badge-neutral">${escaparHtml(lote.dias_para_vencer)} días</span>`;
 }

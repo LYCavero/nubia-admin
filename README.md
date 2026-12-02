@@ -26,8 +26,8 @@ MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
 Stack: Flask + Jinja2, patrón B (cáscara + fetch). Flask solo renderiza el
 layout (`app.py`, `templates/base.html` con sidebar y cabecera); todos los
 datos se piden desde el navegador contra la API del backend con `fetch`,
-con el JWT en `localStorage`. Detalle completo en `CLAUDE.md` de este
-repo.
+con el JWT en `localStorage`. Cómo funciona cada pantalla, los permisos
+por rol y los pendientes están en [`docs/`](docs/README.md).
 
 Pantallas ya construidas y funcionales:
 
@@ -53,10 +53,9 @@ grupos de permiso del backend):
 | Especialista | Solo panel de control |
 
 `legacy/` sigue siendo la especificación visual original de Abel para
-estas pantallas, además de la referencia de diseño de la que se derivaron
-los componentes de `static/css/admin.css` (ver "Convenciones de diseño" en
-`CLAUDE.md`); ese código no se ejecuta en este repositorio. Ver
-`legacy/README.md`.
+estas pantallas, además de la referencia de la que se derivaron los
+componentes de `static/css/admin.css` (ver `docs/componentes.md`); ese
+código no se ejecuta en este repositorio. Ver `legacy/README.md`.
 
 ## Requisitos previos
 
@@ -92,6 +91,55 @@ Orden de arranque: MySQL (`aruma_db`) → backend `:5050` → `nubia-admin`
 del backend (patrón B), así que necesita el backend corriendo antes de
 poder iniciar sesión.
 
+## Pruebas de recorridos
+
+Recorridos del panel con Playwright para Python: inician sesión, buscan y filtran, abren los
+modales, crean y editan, mueven el inventario y exportan el kardex, como lo haría el personal, y
+guardan una captura de cada paso. Qué hace cada recorrido, en lenguaje de usuario, está en
+[`docs/recorridos.md`](docs/recorridos.md); el código, en `pruebas/`.
+
+No usan la base de desarrollo ni el backend de `:5050`: cada corrida aplica las migraciones,
+vacía y vuelve a sembrar `aruma_db_test` (`flask seed`), levanta su propio backend en `:5074`
+(con CORS abierto para el panel) y el panel en `:5075` apuntando a él. Requiere el repositorio
+del backend al lado de este, con su `.venv` y su `.env` (usuario de MySQL con permisos sobre
+`aruma_db_test`).
+
+Instalación, una sola vez:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+```
+
+Modo rápido (sin ventana, sin pausas; todos los recorridos en escritorio y celular):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest pruebas
+```
+
+Modo demostración (navegador visible, despacio, tecleo letra por letra y video):
+
+```powershell
+$env:NUBIA_MODO="demo"; .\.venv\Scripts\python.exe -m pytest pruebas -k "a1_ or a4_" ; Remove-Item Env:NUBIA_MODO
+```
+
+Opciones: `-k a8_` corre un solo recorrido (con el guion bajo, `a1_` no incluye a `a10`);
+`$env:NUBIA_PANTALLA="escritorio"` (o `"celular"`) limita la pantalla; `$env:NUBIA_VIDEO="1"`
+graba video también en modo rápido.
+
+Cada corrida deja su carpeta en `pruebas/resultados/<AAAAMMDD-HHMM>/` (ignorada por git):
+`reporte.html` con cada recorrido, sus pasos y capturas, el video y si pasó o falló; además
+`capturas/`, `videos/`, `descargas/` y los logs de los servidores en `servidores/`.
+
+En cada paso, además de lo que pide el recorrido, se revisa que no haya errores en la consola ni
+respuestas 4xx/5xx inesperadas, que a 390 px no haya scroll horizontal y que ningún texto quede
+cortado (por ejemplo, una etiqueta partida en dos líneas en un modal de dos columnas).
+
+Para mirar el panel a mano con los mismos datos de prueba:
+`.\.venv\Scripts\python.exe pruebas\preparar_entorno.py` deja el backend y el panel corriendo
+hasta Ctrl+C. Con esos servidores arriba, `$env:NUBIA_USAR_SERVIDORES="1"` hace que los
+recorridos los usen en vez de levantar los suyos (sin volver a sembrar la base).
+
 ## Variables de entorno
 
 | Variable | Uso |
@@ -104,6 +152,7 @@ poder iniciar sesión.
 - Ramas de trabajo a partir de `main`; los cambios entran por pull request.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example`.
-- Convenciones de diseño (paleta, componentes `admin-*`, cómo armar una
-  pantalla nueva) documentadas en detalle en `CLAUDE.md` de este repo; toda
-  pantalla nueva debe seguirlas en vez de usar Bootstrap genérico.
+- Diseño: toda pantalla sigue la guía compartida con la tienda,
+  [`docs/diseno.md`](docs/diseno.md) (fuentes, colores, logo y componentes),
+  y usa los componentes `admin-*` de [`docs/componentes.md`](docs/componentes.md).
+  Las reglas para trabajar en el código están en `CLAUDE.md`.

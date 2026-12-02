@@ -69,14 +69,19 @@
   white-space: nowrap;
 }
 
-/* Relleno propio de esta tabla, más ajustado que el genérico de
-   .admin-card (22px), para ganar el resto del ancho que falta a 1440px. */
+/* Relleno y letra propios de esta tabla, más ajustados que los genéricos
+   de .admin-card (22px, 13.5px), para que sus doce columnas entren a 1440px
+   con Sora, que es más ancha que la fuente original. */
+.admin-card .kardex-tabla {
+  font-size: 13px;
+}
+
 .admin-card .kardex-tabla thead th {
-  padding: 12px 14px;
+  padding: 12px 8px;
 }
 
 .admin-card .kardex-tabla tbody td {
-  padding: 12px 14px;
+  padding: 12px 8px;
 }
 
 @media (max-width: 480px) {

@@ -1,0 +1,6 @@
+# Dependencias para correr los recorridos de pruebas/ (pytest + Playwright).
+# El panel en sí solo necesita requirements.txt.
+-r requirements.txt
+pytest==9.1.1
+pytest-playwright==0.10.0
+playwright==1.64.0

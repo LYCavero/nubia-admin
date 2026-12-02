@@ -18,9 +18,10 @@
  */
 
 :root {
-  --pink: #E91E8C;
-  --pink-dark: #C5136F;
-  --pink-light: #FBEAF3;
+  /* Alias de tokens.css: hay un solo magenta (docs/diseno.md, sección 3). */
+  --pink: var(--magenta);
+  --pink-dark: var(--magenta-oscuro);
+  --pink-light: var(--magenta-suave);
   --orange: #F5A623;
   --orange-light: #FEF3E0;
   --green: #1AAE7C;
@@ -460,6 +461,13 @@
 .admin-fields-row .admin-field {
   flex: 1;
   min-width: 0;
+}
+
+/* Modal con formulario de dos columnas (.admin-fields-row): usa el ancho
+   máximo de la guía (docs/diseno.md, sección 6) para que las etiquetas y
+   los textos de los selectores entren completos. */
+.admin-modal.admin-modal-ancho {
+  width: 560px;
 }
 
 .admin-form-error {

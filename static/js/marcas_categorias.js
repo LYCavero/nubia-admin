@@ -66,7 +66,7 @@ function renderizarTablaMarcas() {
     marcasCache.length + (marcasCache.length === 1 ? ' resultado' : ' resultados');
 
   if (marcasCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay marcas registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No hay marcas registradas.</td></tr>';
     return;
   }
 
@@ -78,10 +78,10 @@ function renderizarTablaMarcas() {
       <td>
         <div class="admin-actions-cell">
           <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${marca.id_marca}">
-            <i class="ti ti-edit"></i>
+            <i aria-hidden="true" class="ti ti-edit"></i>
           </button>
           <button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Eliminar" data-accion="eliminar" data-id="${marca.id_marca}">
-            <i class="ti ti-trash"></i>
+            <i aria-hidden="true" class="ti ti-trash"></i>
           </button>
         </div>
       </td>
@@ -198,7 +198,7 @@ function renderizarTablaCategorias() {
     categoriasCache.length + (categoriasCache.length === 1 ? ' resultado' : ' resultados');
 
   if (categoriasCache.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i class="ti ti-mood-empty"></i>No hay categorías registradas.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-empty"><i aria-hidden="true" class="ti ti-mood-empty"></i>No hay categorías registradas.</td></tr>';
     return;
   }
 
@@ -210,10 +210,10 @@ function renderizarTablaCategorias() {
       <td>
         <div class="admin-actions-cell">
           <button type="button" class="admin-icon-btn admin-icon-btn-edit" title="Editar" data-accion="editar" data-id="${categoria.id_categoria}">
-            <i class="ti ti-edit"></i>
+            <i aria-hidden="true" class="ti ti-edit"></i>
           </button>
           <button type="button" class="admin-icon-btn admin-icon-btn-delete" title="Eliminar" data-accion="eliminar" data-id="${categoria.id_categoria}">
-            <i class="ti ti-trash"></i>
+            <i aria-hidden="true" class="ti ti-trash"></i>
           </button>
         </div>
       </td>
