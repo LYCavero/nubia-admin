@@ -71,9 +71,8 @@ function pintarStockBajo(stockBajo) {
       <td>${escaparHtml(producto.stock_actual)}</td>
       <td>${escaparHtml(producto.stock_minimo)}</td>
       <td style="text-align:right;">
-        <a class="admin-icon-btn admin-icon-btn-edit" title="Ver en inventario"
-          href="/inventario?producto=${escaparHtml(producto.id_producto)}">
-          <i aria-hidden="true" class="ti ti-arrow-right"></i>
+        <a class="admin-btn-secondary alerta-accion" href="/inventario?producto=${escaparHtml(producto.id_producto)}">
+          Reponer stock <i aria-hidden="true" class="ti ti-arrow-right"></i>
         </a>
       </td>
     </tr>
@@ -102,9 +101,8 @@ function pintarPorVencer(porVencer) {
       <td>${escaparHtml(lote.cantidad_actual)}</td>
       <td>${badgeVencimiento(lote)}</td>
       <td style="text-align:right;">
-        <a class="admin-icon-btn admin-icon-btn-edit" title="Ver en inventario"
-          href="/inventario?producto=${escaparHtml(lote.id_producto)}">
-          <i aria-hidden="true" class="ti ti-arrow-right"></i>
+        <a class="admin-btn-secondary alerta-accion" href="/inventario?producto=${escaparHtml(lote.id_producto)}">
+          ${lote.dias_para_vencer < 0 ? 'Dar de baja' : 'Ver lote'} <i aria-hidden="true" class="ti ti-arrow-right"></i>
         </a>
       </td>
     </tr>

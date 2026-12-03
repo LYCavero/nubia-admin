@@ -149,7 +149,7 @@ function quitarProductoSeleccionado() {
   document.getElementById('kardex-producto-chip').style.display = 'none';
 
   const selectLote = document.getElementById('kardex-filtro-lote');
-  llenarSelect(selectLote, [], 'id_lote', 'codigo_lote', 'Todos los lotes');
+  llenarSelect(selectLote, [], 'id_lote', 'codigo_lote', 'Lote: primero elige un producto');
   selectLote.disabled = true;
 
   cargarKardex(1);
@@ -175,7 +175,7 @@ function limpiarFiltros() {
   document.getElementById('kardex-filtro-marca').value = '';
 
   const selectLote = document.getElementById('kardex-filtro-lote');
-  llenarSelect(selectLote, [], 'id_lote', 'codigo_lote', 'Todos los lotes');
+  llenarSelect(selectLote, [], 'id_lote', 'codigo_lote', 'Lote: primero elige un producto');
   selectLote.disabled = true;
 
   document.getElementById('kardex-filtro-tipo').value = '';

@@ -51,7 +51,7 @@
 <!-- "Movimientos hoy" se quitó junto con el kardex de esta pantalla (S2
      ampliación): se calculaba a partir del kardex ya cargado en memoria, que
      ahora vive en /kardex. -->
-<div class="admin-stats admin-stats-2" id="stats-inventario" style="display:none;">
+<div class="admin-stats" id="stats-inventario" style="display:none; grid-template-columns:repeat(3,minmax(0,1fr));">
   <div class="admin-stat-card admin-stat-pink">
     <div class="ic"><i aria-hidden="true" class="ti ti-box-seam"></i></div>
     <p class="num" id="stat-stock-actual">0</p>
@@ -60,7 +60,12 @@
   <div class="admin-stat-card admin-stat-green">
     <div class="ic"><i aria-hidden="true" class="ti ti-stack-2"></i></div>
     <p class="num" id="stat-lotes-activos">0</p>
-    <p class="lbl">Lotes activos</p>
+    <p class="lbl">Lotes vigentes con stock</p>
+  </div>
+  <div class="admin-stat-card admin-stat-red">
+    <div class="ic"><i aria-hidden="true" class="ti ti-alert-circle"></i></div>
+    <p class="num" id="stat-lotes-vencidos">0</p>
+    <p class="lbl">Lotes vencidos con stock (dar de baja)</p>
   </div>
 </div>
 
@@ -80,6 +85,7 @@
           <th>Cant. inicial</th>
           <th>Cant. actual</th>
           <th>Vence en</th>
+          <th style="text-align:right;">Acción</th>
         </tr>
       </thead>
       <tbody id="tabla-lotes">
@@ -142,17 +148,25 @@
     <h3 id="modal-salida-titulo">Registrar salida</h3>
     <p class="admin-desc" id="salida-producto-nombre">Producto</p>
 
+    <div class="inv-ayuda">
+      <strong>¿Cuándo usar una salida?</strong> Cuando el producto sale del almacén por la operación
+      normal: venta en mostrador, uso en una asesoría o muestra entregada. Las ventas de la tienda en
+      línea ya descuentan el stock solas.
+    </div>
+
     <form id="form-salida">
       <div class="admin-form-error d-none" id="salida-form-error"></div>
 
       <div class="admin-field">
-        <label for="salida-cantidad">Cantidad</label>
-        <input type="number" step="1" min="1" id="salida-cantidad" required>
+        <label for="salida-cantidad">Cantidad que sale</label>
+        <input type="number" step="1" min="1" id="salida-cantidad" placeholder="Ej.: 2" required>
       </div>
+
+      <div class="inv-lotes-preview" id="salida-preview">Se descuenta primero del lote que vence antes.</div>
 
       <div class="admin-field">
         <label for="salida-motivo">Motivo</label>
-        <textarea id="salida-motivo" rows="2" required></textarea>
+        <textarea id="salida-motivo" rows="2" placeholder="Ej.: Venta en mostrador, boleta 0012" required></textarea>
       </div>
 
       <div class="admin-modal-actions">
@@ -170,25 +184,40 @@
     <h3 id="modal-ajuste-titulo">Registrar ajuste de inventario</h3>
     <p class="admin-desc" id="ajuste-producto-nombre">Producto</p>
 
+    <div class="inv-ayuda">
+      <strong>¿Cuándo usar un ajuste?</strong> Cuando el stock del sistema no coincide con lo que hay
+      en el almacén (conteo físico) o cuando hay que dar de baja unidades dañadas o vencidas. No es
+      para ventas: para eso está "Registrar salida".
+    </div>
+
     <form id="form-ajuste">
       <div class="admin-form-error d-none" id="ajuste-form-error"></div>
 
-      <div class="admin-fields-row">
+      <fieldset class="inv-tipo-ajuste">
+        <legend>¿Qué pasó?</legend>
+        <label class="inv-opcion"><input type="radio" name="ajuste-tipo" value="baja" checked>
+          <span><strong>Faltan unidades o hay que darlas de baja</strong><small>Merma, producto dañado o lote vencido. Resta del stock.</small></span></label>
+        <label class="inv-opcion"><input type="radio" name="ajuste-tipo" value="sobrante">
+          <span><strong>Sobran unidades en el conteo</strong><small>Se encontraron más unidades de las registradas. Suma al stock.</small></span></label>
+      </fieldset>
+
+      <div>
         <div class="admin-field">
-          <label for="ajuste-cantidad">Cantidad (+ hallazgo, − merma)</label>
-          <input type="number" step="1" id="ajuste-cantidad" required>
+          <label for="ajuste-cantidad">Cantidad de unidades</label>
+          <input type="number" step="1" min="1" id="ajuste-cantidad" placeholder="Ej.: 3" required>
         </div>
         <div class="admin-field">
-          <label for="ajuste-lote">Lote (opcional)</label>
+          <label for="ajuste-lote">¿De qué lote?</label>
           <select id="ajuste-lote">
             <option value="">Sin lote específico</option>
           </select>
         </div>
       </div>
+      <p class="inv-nota" id="ajuste-nota-lote">Si no eliges lote, se descuenta del que vence primero.</p>
 
       <div class="admin-field">
         <label for="ajuste-motivo">Motivo (mínimo 5 caracteres)</label>
-        <textarea id="ajuste-motivo" rows="2" required></textarea>
+        <textarea id="ajuste-motivo" rows="2" placeholder="Ej.: Conteo físico del 30/11: faltan 2 unidades" required></textarea>
       </div>
 
       <div class="admin-modal-actions">
@@ -201,6 +230,17 @@
 {% endblock %}
 
 {% block scripts %}
+<style>
+  .inv-ayuda { background: #fdf2f8; border-left: 4px solid #E8007E; border-radius: 8px; padding: 10px 12px; font-size: .85rem; color: #4a2340; margin: 4px 0 14px; line-height: 1.45; }
+  .inv-lotes-preview { background: #f5f5f7; border-radius: 8px; padding: 8px 12px; font-size: .82rem; color: #444; margin: -4px 0 12px; }
+  .inv-tipo-ajuste { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+  .inv-tipo-ajuste legend { font-weight: 600; font-size: .85rem; margin-bottom: 6px; }
+  .inv-opcion { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #e4e4ea; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .inv-opcion:has(input:checked) { border-color: #E8007E; background: #fdf2f8; }
+  .inv-opcion span { display: grid; gap: 2px; font-size: .85rem; }
+  .inv-opcion small { color: #666; }
+  .inv-nota { font-size: .78rem; color: #666; margin: -6px 0 12px; }
+</style>
 <script src="{{ url_for('static', filename='js/admin-common.js') }}"></script>
 <script src="{{ url_for('static', filename='js/inventario.js') }}"></script>
 {% endblock %}

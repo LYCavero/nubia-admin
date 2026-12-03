@@ -76,7 +76,7 @@
           <th>Categoría</th>
           <th>Marca</th>
           <th>Precio venta</th>
-          <th>Stock</th>
+          <th title="Stock actual / stock mínimo">Stock (actual / mín.)</th>
           <th>Estado</th>
           <th style="text-align:right;">Acciones</th>
         </tr>
@@ -139,6 +139,10 @@
           <input type="number" step="1" min="0" id="producto-stock-minimo">
         </div>
       </div>
+      <p class="admin-field-help" id="producto-nota-stock">
+        El producto se crea con stock 0. Las unidades se cargan después en Inventario → "Registrar ingreso
+        de lote", con su fecha de vencimiento. El stock mínimo es el que activa la alerta de stock bajo.
+      </p>
 
       <div class="admin-field d-none" id="producto-stock-actual-grupo">
         <label for="producto-stock-actual">Stock actual</label>

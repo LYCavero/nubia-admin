@@ -64,24 +64,23 @@
     <div class="panel welcome-panel">
       <div class="welcome-text">
         <h4>Bienvenido nuevamente, <span id="nombre-usuario-bienvenida">…</span> 👋</h4>
-        <p class="text-muted mb-0">Panel administrativo de Nubia. Desde aquí gestionas productos, marcas,
-          categorías y usuarios.</p>
+        <p class="text-muted mb-0" id="texto-bienvenida-rol">Panel administrativo de Nubia.</p>
       </div>
 
       <div class="welcome-metrics">
         <div class="wm-item">
-          <div class="wm-icon bg-magenta-soft text-magenta"><i aria-hidden="true" class="bi bi-wallet2"></i></div>
+          <div class="wm-icon bg-magenta-soft text-magenta"><i aria-hidden="true" class="bi bi-hourglass-split"></i></div>
           <div>
-            <p class="mb-0 small text-muted">Caja chica</p>
-            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+            <p class="mb-0 small text-muted">Lotes por vencer</p>
+            <p class="mb-0 fw-bold" id="wm-lotes-vencer">—</p>
           </div>
         </div>
 
         <div class="wm-item">
           <div class="wm-icon bg-amber-soft text-amber"><i aria-hidden="true" class="bi bi-clipboard-check"></i></div>
           <div>
-            <p class="mb-0 small text-muted">Atenciones</p>
-            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 4">Sprint 4</span></p>
+            <p class="mb-0 small text-muted">Citas de hoy</p>
+            <p class="mb-0 fw-bold" id="wm-citas-hoy">—</p>
           </div>
         </div>
 
@@ -94,10 +93,10 @@
         </div>
 
         <div class="wm-item">
-          <div class="wm-icon bg-violet-soft text-violet"><i aria-hidden="true" class="bi bi-cash-stack"></i></div>
+          <div class="wm-icon bg-violet-soft text-violet"><i aria-hidden="true" class="bi bi-exclamation-triangle"></i></div>
           <div>
-            <p class="mb-0 small text-muted">Ventas</p>
-            <p class="mb-0 fw-bold">— <span class="text-muted small fw-normal" title="Disponible en Sprint 5">Sprint 5</span></p>
+            <p class="mb-0 small text-muted">Stock bajo</p>
+            <p class="mb-0 fw-bold" id="wm-stock-bajo">—</p>
           </div>
         </div>
       </div>
@@ -107,10 +106,11 @@
   <div class="col-12 col-xl-4">
     <div class="panel weekly-panel">
       <div class="d-flex align-items-center justify-content-between mb-1">
-        <h6 class="mb-0">Reporte semanal</h6>
+        <h6 class="mb-0">Citas de hoy</h6>
+        <a href="/citas" class="small text-magenta" id="enlace-ver-agenda">Ver agenda</a>
       </div>
-      <h2 class="weekly-value">—</h2>
-      <p class="text-muted small mb-0">Disponible en Sprint 4 (agenda de citas, HU12–HU14)</p>
+      <h2 class="weekly-value" id="stat-citas-hoy">—</h2>
+      <p class="text-muted small mb-0">Citas pendientes y confirmadas para hoy</p>
     </div>
   </div>
 </section>
@@ -121,23 +121,18 @@
     <div class="d-flex align-items-center gap-2">
       <i aria-hidden="true" class="bi bi-calendar2-week-fill text-magenta fs-5"></i>
       <h6 class="mb-0">Calendario de Nubia</h6>
-      <span class="text-muted small ms-1">Sin citas todavía · Disponible en Sprint 4 (HU12–HU14)</span>
+      <span class="text-muted small ms-1" id="cal-resumen-citas">Citas del mes</span>
     </div>
 
     <div class="calendar-controls">
       <div class="cal-nav">
-        <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
+        <button class="cal-btn" id="cal-mes-anterior" type="button" aria-label="Mes anterior">
           <i aria-hidden="true" class="bi bi-chevron-left"></i>
         </button>
         <span class="cal-month" id="cal-mes-actual"></span>
-        <button class="cal-btn" disabled title="Próximamente" aria-disabled="true">
+        <button class="cal-btn" id="cal-mes-siguiente" type="button" aria-label="Mes siguiente">
           <i aria-hidden="true" class="bi bi-chevron-right"></i>
         </button>
-      </div>
-      <div class="cal-view-toggle">
-        <button class="active" disabled title="Próximamente" aria-disabled="true">Mes</button>
-        <button disabled title="Próximamente" aria-disabled="true">Semana</button>
-        <button disabled title="Próximamente" aria-disabled="true">Día</button>
       </div>
     </div>
   </div>
